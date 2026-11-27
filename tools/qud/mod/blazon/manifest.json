@@ -1,0 +1,8 @@
+{
+  "ID": "Blazon",
+  "Title": "{{Y|Blazon}}",
+  "Description": "The Caves of Qud Source for the Blazon screen reader: emits semantic pieces (message log, popups, look, conversation) over a Unix datagram socket. Inert unless the BLAZON_SOCKET environment variable is set.",
+  "Author": "Patrick Smyth",
+  "Version": "0.1.0",
+  "Tags": "Accessibility"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.talk-option",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.dialogue-focus",
+    "collection_kind": "mm7.dialogue_focus.state",
+    "subject_kind": "npc",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 4, iterate-and-smoke)",
+      "basis": "the highlighted dialogue option, GUIWindow::pCurrentPosActiveItem, which follows the pointer; emitted only when it changes after the window opened, so opening a dialogue does not speak the first option over the body",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII",
+      "confirmations": [
+        {"kind": "source-audit", "record": "GUI_UpdateWindows sends KEY_PAGEDOWN each frame to highlight the option under the cursor; GUIWindow_Dialogue::Update colours pCurrentPosActiveItem"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "option",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "label of the highlighted option button",
+          "context": "dialogue option under the pointer",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_Dialogue::Update"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "dialogue.option",
+    "trigger": "automatic",
+    "command": "dialogue_option",
+    "dependencies": [
+      "fields.option.value.display",
+      "fields.option.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.option.value.display}",
+    "semantic_key": "{fields.option.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "moving over options speaks just the option; the read key does not re-read a bare option, it re-reads the dialogue",
+      "context": "dialogue option focus",
+      "confirmations": [{"kind": "impetus", "record": "Patrick 2026-08-27"}]
+    }
+  }
+}

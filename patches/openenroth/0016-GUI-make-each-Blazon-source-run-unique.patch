@@ -1,0 +1,45 @@
+From 8f743be6100928f5ccf356a0da271b81df1a2fff Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 10:42:10 -0400
+Subject: [PATCH] GUI: make each Blazon source run unique
+
+Append a random 64-bit hexadecimal token to the timestamp and process identity. Container launches can reuse the same process ID, so the token prevents a new game from being mistaken for an earlier run.
+---
+ src/GUI/UI/UIBlazon.cpp | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 179e12e..e99bb38 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -9,6 +9,7 @@
+ #include <cstdlib>
+ #include <cstring>
+ #include <ctime>
++#include <random>
+ #include <string>
+ #include <vector>
+ 
+@@ -17,6 +18,7 @@
+ #include "GUI/GUIWindow.h"
+ 
+ #include "Library/Logger/Logger.h"
++#include "Utility/String/Format.h"
+ 
+ namespace {
+ 
+@@ -172,7 +174,10 @@ BlazonBridge::BlazonBridge() {
+     gmtime_r(&now, &utc);
+     char stamp[32];
+     std::strftime(stamp, sizeof(stamp), "%Y%m%dT%H%M%S", &utc);
+-    _sourceRun = std::string("openenroth-mm7:") + stamp + ":pid" + std::to_string(getpid());
++    std::random_device randomDevice;
++    std::uniform_int_distribution<uint64_t> tokenDistribution;
++    std::string token = fmt::format("{:016x}", tokenDistribution(randomDevice));
++    _sourceRun = std::string("openenroth-mm7:") + stamp + ":pid" + std::to_string(getpid()) + ":random" + token;
+     _startedAt = now;
+     // BLAZON_HEARTBEAT_SECONDS=0 silences the liveness pings once the loop is stable.
+     if (const char *heartbeat = std::getenv("BLAZON_HEARTBEAT_SECONDS"))
+-- 
+2.50.1
+

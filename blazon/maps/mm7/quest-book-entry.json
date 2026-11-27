@@ -1,0 +1,88 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.quest-book-entry",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.quest-book.entry",
+    "collection_kind": "mm7.book.quest.entry.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "plunger-0829",
+      "basis": "the shared book composer emits the localized title, active quest count, current page, and total page count once per quest-book lifetime",
+      "context": "Might and Magic VII SCREEN_BOOKS quest-log entry",
+      "confirmations": [
+        {"kind": "impetus", "record": "Mapper: MM7 quest log"},
+        {"kind": "source-audit", "record": "BlazonBridge::emitBookEntry and GUIWindow_QuestBook::Update"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Quests",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "GUIWindow_QuestBook active quest-bit vector size",
+          "context": "quest-book entry",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_QuestBook constructor"}]
+        }
+      },
+      {
+        "key": "page",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Page",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "GUIWindow_QuestBook zero-based current page plus one",
+          "context": "quest-book entry",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_QuestBook::_currentPage"}]
+        }
+      },
+      {
+        "key": "page_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Page count",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "the page partition produced by the quest book font layout",
+          "context": "quest-book entry",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_QuestBook::questsOnPage"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "quest-book.announce-entry",
+    "trigger": "automatic",
+    "command": "quest_book_entry",
+    "automatic_followup": {
+      "map": "mm7.en.quest-book-page",
+      "delivery": "queue_no_repeat"
+    },
+    "dependencies": [
+      "subject.id",
+      "subject.name",
+      "fields.count.value.display",
+      "fields.count.value.integer",
+      "fields.page.value.display",
+      "fields.page.value.integer",
+      "fields.page_count.value.display",
+      "fields.page_count.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}, {fields.count.value.display}, page {fields.page.value.display} of {fields.page_count.value.display}.",
+    "semantic_key": "{subject.id}:{fields.count.value.integer}:{fields.page.value.integer}:{fields.page_count.value.integer}",
+    "delivery": "interrupt_no_repeat",
+    "category": "navigation",
+    "provenance": {
+      "author": "plunger-0829",
+      "basis": "entry gives the book context and paging position once, then queues the retained current page so opening the book speaks its contents",
+      "context": "quest-book entry",
+      "confirmations": [{"kind": "impetus", "record": "Mapper: MM7 quest log"}]
+    }
+  }
+}

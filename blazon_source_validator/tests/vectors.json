@@ -1,0 +1,8054 @@
+[
+  {
+    "id": "envelope__minimal_success",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "header_upsert__minimal_success",
+    "rule": "header_upsert",
+    "stage": "header",
+    "input": {
+      "op": "upsert"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "header_replace__minimal_success",
+    "rule": "header_replace",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "header_end__minimal_success",
+    "rule": "header_end",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "pieces__minimal_success",
+    "rule": "pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": [
+        {}
+      ]
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "base__minimal_success",
+    "rule": "base",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": null
+  },
+  {
+    "id": "replacement__minimal_success",
+    "rule": "replacement",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": null
+  },
+  {
+    "id": "envelope__type__missing",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "required",
+      "expected": "transaction",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__type__null",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": null,
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "type",
+      "expected": "transaction",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__type__integer",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": 4,
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "type",
+      "expected": "transaction",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__type__boolean",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": true,
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "type",
+      "expected": "transaction",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__type__list",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": [],
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "type",
+      "expected": "transaction",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "envelope__type__object",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": {},
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "type",
+      "expected": "transaction",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "envelope__type__empty",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": "",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "unsupported_type",
+      "expected": "transaction",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__type__unsupported",
+    "rule": "envelope.type",
+    "stage": "envelope",
+    "input": {
+      "type": "unknown",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "unsupported_type",
+      "expected": "transaction",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__schema__missing",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "required",
+      "expected": "draft1_schema",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__schema__null",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": null,
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "type",
+      "expected": "draft1_schema",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__schema__integer",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": 4,
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "type",
+      "expected": "draft1_schema",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__schema__boolean",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": true,
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "type",
+      "expected": "draft1_schema",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__schema__list",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": [],
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "type",
+      "expected": "draft1_schema",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "envelope__schema__object",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": {},
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "type",
+      "expected": "draft1_schema",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "envelope__schema__empty",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "unsupported_schema",
+      "expected": "draft1_schema",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__schema__unsupported",
+    "rule": "envelope.schema",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "unknown",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "unsupported_schema",
+      "expected": "draft1_schema",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__source_run__missing",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__source_run__null",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": null,
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__source_run__integer",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": 4,
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__source_run__boolean",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": true,
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__source_run__list",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": [],
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "envelope__source_run__object",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": {},
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "envelope__source_run__empty",
+    "rule": "envelope.source_run",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__missing",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__null",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": null,
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__integer",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": 4,
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__boolean",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": true,
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__list",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": [],
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__object",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": {},
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "envelope__transaction_id__empty",
+    "rule": "envelope.transaction_id",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__sequence__missing",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "required",
+      "expected": "positive_integer",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__sequence__null",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": null,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "type",
+      "expected": "positive_integer",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__sequence__bool",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": true,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "type",
+      "expected": "positive_integer",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__sequence__float",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1.0,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "type",
+      "expected": "positive_integer",
+      "actual_kind": "number"
+    }
+  },
+  {
+    "id": "envelope__sequence__string",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": "1",
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "type",
+      "expected": "positive_integer",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__sequence__zero",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 0,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "minimum",
+      "expected": "positive_integer",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__sequence__negative",
+    "rule": "envelope.sequence",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": -1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "minimum",
+      "expected": "positive_integer",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "envelope__operations__missing",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "required",
+      "expected": "nonempty_list",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__operations__null",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": null
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__operations__object",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": {}
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "envelope__operations__string",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": "x"
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__operations__boolean",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": true
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__operations__empty",
+    "rule": "envelope.operations",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": []
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "operations"
+      ],
+      "pointer": "/operations",
+      "code": "nonempty",
+      "expected": "nonempty_list",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_upsert__op__missing",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {},
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "required",
+      "expected": "operation",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_upsert__op__null",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "type",
+      "expected": "operation",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_upsert__op__integer",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": 4
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "type",
+      "expected": "operation",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_upsert__op__boolean",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": true
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "type",
+      "expected": "operation",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_upsert__op__list",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": []
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "type",
+      "expected": "operation",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_upsert__op__object",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": {}
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "type",
+      "expected": "operation",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_upsert__op__empty",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": ""
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "unsupported_operation",
+      "expected": "operation",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_upsert__op__unsupported",
+    "rule": "header_upsert.op",
+    "stage": "header",
+    "input": {
+      "op": "unknown"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "op"
+      ],
+      "pointer": "/operations/2/op",
+      "code": "unsupported_operation",
+      "expected": "operation",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection__missing",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "required",
+      "expected": "dict",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection__null",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection__list",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": []
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection__integer",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": 1
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection__boolean",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": true
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection__string",
+    "rule": "header_replace.collection",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": "x"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection"
+      ],
+      "pointer": "/operations/2/collection",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__missing",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__null",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": null,
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__integer",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": 4,
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__boolean",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": true,
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__list",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": [],
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__object",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": {},
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_replace__collection_id__empty",
+    "rule": "header_replace.collection.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__missing",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__null",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": null,
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__integer",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": 4,
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__boolean",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": true,
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__list",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": [],
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__object",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": {},
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_replace__collection_kind__empty",
+    "rule": "header_replace.collection.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__missing",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "required",
+      "expected": "literal_true",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__null",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": null,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__false",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": false,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__integer",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": 1,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__float",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": 1.0,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "number"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__list",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": [],
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__object",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": {},
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__empty",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": "",
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_complete__wrong",
+    "rule": "header_replace.collection.complete",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": "bad",
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "literal",
+      "expected": "literal_true",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__missing",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__null",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": null
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__list",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": []
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__integer",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": 1
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__boolean",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": true
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime__string",
+    "rule": "header_replace.collection.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": "x"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime"
+      ],
+      "pointer": "/operations/2/collection/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__missing",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__null",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": null,
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__integer",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": 4,
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__boolean",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": true,
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__list",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": [],
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__object",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": {},
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_kind__empty",
+    "rule": "header_replace.collection.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__missing",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__null",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": null
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__integer",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": 4
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__boolean",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": true
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__list",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": []
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__object",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": {}
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_replace__collection_lifetime_id__empty",
+    "rule": "header_replace.collection.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": ""
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/lifetime/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_end__lifetime__missing",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_end__lifetime__null",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_end__lifetime__list",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": []
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_end__lifetime__integer",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": 1
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_end__lifetime__boolean",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": true
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_end__lifetime__string",
+    "rule": "header_end.lifetime",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": "x"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__missing",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__null",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": null,
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__integer",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": 4,
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__boolean",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": true,
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__list",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": [],
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__object",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": {},
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_end__lifetime_kind__empty",
+    "rule": "header_end.lifetime.kind",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "",
+        "id": "l"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__missing",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__null",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": null
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__integer",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": 4
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__boolean",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": true
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__list",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": []
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__object",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": {}
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "header_end__lifetime_id__empty",
+    "rule": "header_end.lifetime.id",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": ""
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/lifetime/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "pieces__pieces__missing",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {},
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "required",
+      "expected": "nonempty_list",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "pieces__pieces__null",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "pieces__pieces__object",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": {}
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "pieces__pieces__string",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": "x"
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "pieces__pieces__boolean",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": true
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "type",
+      "expected": "nonempty_list",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "pieces__pieces__empty",
+    "rule": "pieces.pieces",
+    "stage": "pieces",
+    "input": {
+      "pieces": []
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces"
+      ],
+      "pointer": "/operations/2/pieces",
+      "code": "nonempty",
+      "expected": "nonempty_list",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__id__missing",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__id__null",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": null,
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__id__integer",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": 4,
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__id__boolean",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": true,
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__id__list",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": [],
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__id__object",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": {},
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__id__empty",
+    "rule": "base.id",
+    "stage": "base",
+    "input": {
+      "id": "",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__kind__missing",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__kind__null",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": null,
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__kind__integer",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": 4,
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__kind__boolean",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": true,
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__kind__list",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": [],
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__kind__object",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": {},
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__kind__empty",
+    "rule": "base.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__lifetime__missing",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__lifetime__null",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": null,
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__lifetime__list",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": [],
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__lifetime__integer",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": 1,
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__lifetime__boolean",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": true,
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__lifetime__string",
+    "rule": "base.lifetime",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": "x",
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__missing",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__null",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": null,
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__integer",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": 4,
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__boolean",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": true,
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__list",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": [],
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__object",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": {},
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__lifetime_kind__empty",
+    "rule": "base.lifetime.kind",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__lifetime_id__missing",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__lifetime_id__null",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": null
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__lifetime_id__integer",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": 4
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__lifetime_id__boolean",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": true
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__lifetime_id__list",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": []
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__lifetime_id__object",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": {}
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__lifetime_id__empty",
+    "rule": "base.lifetime.id",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": ""
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__origin__missing",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__origin__null",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": null,
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__origin__integer",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": 4,
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__origin__boolean",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": true,
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__origin__list",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": [],
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__origin__object",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": {},
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__origin__empty",
+    "rule": "base.origin",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__authority__missing",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__authority__null",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": null,
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__authority__integer",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": 4,
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__authority__boolean",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": true,
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__authority__list",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": [],
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__authority__object",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": {},
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__authority__empty",
+    "rule": "base.authority",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__currency__missing",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "required",
+      "expected": "literal_current",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__currency__null",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": null,
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__currency__false",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": false,
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__currency__integer",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": 1,
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__currency__float",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": 1.0,
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "number"
+    }
+  },
+  {
+    "id": "base__currency__list",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": [],
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__currency__object",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": {},
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "base__currency__empty",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__currency__wrong",
+    "rule": "base.currency",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "bad",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "literal",
+      "expected": "literal_current",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__provenance__missing",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__provenance__null",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": null,
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__provenance__list",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": [],
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__provenance__integer",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": 1,
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__provenance__boolean",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": true,
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__provenance__string",
+    "rule": "base.provenance",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": "x",
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__value__missing",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__value__null",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": null
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__value__list",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": []
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__value__integer",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": 1
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__value__boolean",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": true
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__value__string",
+    "rule": "base.value",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": "x"
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "value"
+      ],
+      "pointer": "/operations/2/pieces/3/value",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__id__missing",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "replacement__id__null",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": null,
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "replacement__id__integer",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": 4,
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "replacement__id__boolean",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": true,
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "replacement__id__list",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": [],
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "replacement__id__object",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": {},
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "type",
+      "expected": "nonempty_string",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "replacement__id__empty",
+    "rule": "replacement.id",
+    "stage": "replacement",
+    "input": {
+      "id": "",
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "nonempty",
+      "expected": "nonempty_string",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__relationships__missing",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p"
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "replacement__relationships__null",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": null
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "replacement__relationships__list",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": []
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "replacement__relationships__integer",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": 1
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "replacement__relationships__boolean",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": true
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "replacement__relationships__string",
+    "rule": "replacement.relationships",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": "x"
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__missing",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "required",
+      "expected": "replacement_collection",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__null",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": null
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__false",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": false
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__integer",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": 1
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__float",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": 1.0
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "number"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__list",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": []
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__object",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": {}
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "object"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__empty",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": ""
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__relationships_collection__wrong",
+    "rule": "replacement.relationships.collection",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": "bad"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__root_null",
+    "rule": "envelope.root",
+    "stage": "envelope",
+    "input": null,
+    "kwargs": {},
+    "expected": {
+      "path": [],
+      "pointer": "",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "envelope__root_list",
+    "rule": "envelope.root",
+    "stage": "envelope",
+    "input": [],
+    "kwargs": {},
+    "expected": {
+      "path": [],
+      "pointer": "",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "envelope__root_str",
+    "rule": "envelope.root",
+    "stage": "envelope",
+    "input": "x",
+    "kwargs": {},
+    "expected": {
+      "path": [],
+      "pointer": "",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "envelope__root_bool",
+    "rule": "envelope.root",
+    "stage": "envelope",
+    "input": true,
+    "kwargs": {},
+    "expected": {
+      "path": [],
+      "pointer": "",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "envelope__root_int",
+    "rule": "envelope.root",
+    "stage": "envelope",
+    "input": 1,
+    "kwargs": {},
+    "expected": {
+      "path": [],
+      "pointer": "",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "header_upsert__root_null",
+    "rule": "header_upsert.root",
+    "stage": "header",
+    "input": null,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "header_upsert__root_list",
+    "rule": "header_upsert.root",
+    "stage": "header",
+    "input": [],
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "header_upsert__root_str",
+    "rule": "header_upsert.root",
+    "stage": "header",
+    "input": "x",
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "header_upsert__root_bool",
+    "rule": "header_upsert.root",
+    "stage": "header",
+    "input": true,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "header_upsert__root_int",
+    "rule": "header_upsert.root",
+    "stage": "header",
+    "input": 1,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "pieces__root_null",
+    "rule": "pieces.root",
+    "stage": "pieces",
+    "input": null,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "pieces__root_list",
+    "rule": "pieces.root",
+    "stage": "pieces",
+    "input": [],
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "pieces__root_str",
+    "rule": "pieces.root",
+    "stage": "pieces",
+    "input": "x",
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "pieces__root_bool",
+    "rule": "pieces.root",
+    "stage": "pieces",
+    "input": true,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "pieces__root_int",
+    "rule": "pieces.root",
+    "stage": "pieces",
+    "input": 1,
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2
+      ],
+      "pointer": "/operations/2",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "base__root_null",
+    "rule": "base.root",
+    "stage": "base",
+    "input": null,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "base__root_list",
+    "rule": "base.root",
+    "stage": "base",
+    "input": [],
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "base__root_str",
+    "rule": "base.root",
+    "stage": "base",
+    "input": "x",
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "base__root_bool",
+    "rule": "base.root",
+    "stage": "base",
+    "input": true,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "base__root_int",
+    "rule": "base.root",
+    "stage": "base",
+    "input": 1,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "replacement__root_null",
+    "rule": "replacement.root",
+    "stage": "replacement",
+    "input": null,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "replacement__root_list",
+    "rule": "replacement.root",
+    "stage": "replacement",
+    "input": [],
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "array"
+    }
+  },
+  {
+    "id": "replacement__root_str",
+    "rule": "replacement.root",
+    "stage": "replacement",
+    "input": "x",
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__root_bool",
+    "rule": "replacement.root",
+    "stage": "replacement",
+    "input": true,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "boolean"
+    }
+  },
+  {
+    "id": "replacement__root_int",
+    "rule": "replacement.root",
+    "stage": "replacement",
+    "input": 1,
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3
+      ],
+      "pointer": "/operations/2/pieces/3",
+      "code": "type",
+      "expected": "object",
+      "actual_kind": "integer"
+    }
+  },
+  {
+    "id": "pieces__preflight_wins",
+    "rule": "pieces.preflight",
+    "stage": "pieces",
+    "input": {
+      "pieces": [
+        {},
+        null
+      ]
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        1
+      ],
+      "pointer": "/operations/2/pieces/1",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "pieces__first_container_wins",
+    "rule": "pieces.preflight",
+    "stage": "pieces",
+    "input": {
+      "pieces": [
+        null,
+        1
+      ]
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        0
+      ],
+      "pointer": "/operations/2/pieces/0",
+      "code": "type",
+      "expected": "dict",
+      "actual_kind": "null"
+    }
+  },
+  {
+    "id": "pieces__header_and_fields_ignored",
+    "rule": "pieces",
+    "stage": "pieces",
+    "input": {
+      "op": null,
+      "collection": null,
+      "pieces": [
+        {},
+        {}
+      ]
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "header_upsert__pieces_ignored",
+    "rule": "header_upsert",
+    "stage": "header",
+    "input": {
+      "op": "upsert",
+      "pieces": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "header_replace__pieces_ignored",
+    "rule": "header_replace",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      },
+      "pieces": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "header_end__pieces_ignored",
+    "rule": "header_end",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {
+        "kind": "k",
+        "id": "l"
+      },
+      "pieces": null
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": null
+  },
+  {
+    "id": "replacement__duplicate",
+    "rule": "replacement.duplicate",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": [
+        "p"
+      ]
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "duplicate",
+      "expected": "unique_replacement_id",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__relationship_before_duplicate",
+    "rule": "replacement.order",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "relationships": {
+        "collection": "wrong"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": [
+        "p"
+      ]
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "relationships",
+        "collection"
+      ],
+      "pointer": "/operations/2/pieces/3/relationships/collection",
+      "code": "relationship",
+      "expected": "replacement_collection",
+      "actual_kind": "string"
+    }
+  },
+  {
+    "id": "replacement__base_fields_ignored",
+    "rule": "replacement",
+    "stage": "replacement",
+    "input": {
+      "id": "p",
+      "kind": null,
+      "value": null,
+      "provenance": null,
+      "relationships": {
+        "collection": "c"
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3,
+      "collection_id": "c",
+      "previous_member_ids": []
+    },
+    "expected": null
+  },
+  {
+    "id": "base__relationships_and_extras_ignored",
+    "rule": "base",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {},
+      "relationships": null,
+      "authority_scope": [],
+      "subject": null
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": null
+  },
+  {
+    "id": "base__opaque_value_provenance_and_lifetime",
+    "rule": "base",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "other",
+        "id": "different"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {
+        "source": null
+      },
+      "value": {
+        "type": "unknown",
+        "text": 1
+      }
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": null
+  },
+  {
+    "id": "envelope__source_run_space",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": " ",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__source_run_nul",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "\u0000",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__source_run_unicode",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "e\u0301/\u96ea~\ud800",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__transaction_id_space",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": " ",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__transaction_id_nul",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "\u0000",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__transaction_id_unicode",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "e\u0301/\u96ea~\ud800",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__big_sequence",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1208925819614629174706176,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__resync_string",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ],
+      "resync": "yes"
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__resync_int",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ],
+      "resync": 1
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__resync_null",
+    "rule": "envelope",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ],
+      "resync": null
+    },
+    "kwargs": {},
+    "expected": null
+  },
+  {
+    "id": "envelope__order_type_before_schema",
+    "rule": "envelope.order",
+    "stage": "envelope",
+    "input": {
+      "source_run": "r",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "type"
+      ],
+      "pointer": "/type",
+      "code": "required",
+      "expected": "transaction",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__order_schema_before_source_run",
+    "rule": "envelope.order",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "transaction_id": "t",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "schema"
+      ],
+      "pointer": "/schema",
+      "code": "required",
+      "expected": "draft1_schema",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__order_source_run_before_transaction_id",
+    "rule": "envelope.order",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "sequence": 1,
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "source_run"
+      ],
+      "pointer": "/source_run",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__order_transaction_id_before_sequence",
+    "rule": "envelope.order",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "operations": [
+        null
+      ]
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "transaction_id"
+      ],
+      "pointer": "/transaction_id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "envelope__order_sequence_before_operations",
+    "rule": "envelope.order",
+    "stage": "envelope",
+    "input": {
+      "type": "transaction",
+      "schema": "blazon.semantic-pieces/draft-1",
+      "source_run": "r",
+      "transaction_id": "t"
+    },
+    "kwargs": {},
+    "expected": {
+      "path": [
+        "sequence"
+      ],
+      "pointer": "/sequence",
+      "code": "required",
+      "expected": "positive_integer",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__order_collection_id_before_collection_kind",
+    "rule": "header_replace.order",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "complete": true,
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "id"
+      ],
+      "pointer": "/operations/2/collection/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__order_collection_kind_before_collection_complete",
+    "rule": "header_replace.order",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "lifetime": {
+          "kind": "dialogue",
+          "id": "l"
+        }
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__order_collection_complete_before_collection_lifetime",
+    "rule": "header_replace.order",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue"
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "complete"
+      ],
+      "pointer": "/operations/2/collection/complete",
+      "code": "required",
+      "expected": "literal_true",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_replace__order_collection_lifetime_kind_before_collection_lifetime_id",
+    "rule": "header_replace.order",
+    "stage": "header",
+    "input": {
+      "op": "replace",
+      "collection": {
+        "id": "c",
+        "kind": "dialogue",
+        "complete": true,
+        "lifetime": {}
+      }
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "collection",
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/collection/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "header_end__order_lifetime_kind_before_lifetime_id",
+    "rule": "header_end.order",
+    "stage": "header",
+    "input": {
+      "op": "end_lifetime",
+      "lifetime": {}
+    },
+    "kwargs": {
+      "index": 2
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_id_before_kind",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_kind_before_lifetime",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_lifetime_kind_before_lifetime_id",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {},
+      "origin": "o",
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "kind"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/kind",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_lifetime_id_before_origin",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue"
+      },
+      "authority": "a",
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "lifetime",
+        "id"
+      ],
+      "pointer": "/operations/2/pieces/3/lifetime/id",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_origin_before_authority",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "currency": "current",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "origin"
+      ],
+      "pointer": "/operations/2/pieces/3/origin",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_authority_before_currency",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "provenance": {},
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "authority"
+      ],
+      "pointer": "/operations/2/pieces/3/authority",
+      "code": "required",
+      "expected": "nonempty_string",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_currency_before_provenance",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "value": {}
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "currency"
+      ],
+      "pointer": "/operations/2/pieces/3/currency",
+      "code": "required",
+      "expected": "literal_current",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "base__order_provenance_before_value",
+    "rule": "base.order",
+    "stage": "base",
+    "input": {
+      "id": "p",
+      "kind": "unknown",
+      "lifetime": {
+        "kind": "dialogue",
+        "id": "l"
+      },
+      "origin": "o",
+      "authority": "a",
+      "currency": "current"
+    },
+    "kwargs": {
+      "index": 2,
+      "member_index": 3
+    },
+    "expected": {
+      "path": [
+        "operations",
+        2,
+        "pieces",
+        3,
+        "provenance"
+      ],
+      "pointer": "/operations/2/pieces/3/provenance",
+      "code": "required",
+      "expected": "object",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "fable__pointer_chunk__one_billion",
+    "rule": "diagnostic.pointer.chunking",
+    "stage": "header",
+    "attribution": "Decimal index formatting case chunk.10_pow_9",
+    "input": {},
+    "kwargs": {"index": 1000000000},
+    "expected": {
+      "path": ["operations", 1000000000, "op"],
+      "pointer": "/operations/1000000000/op",
+      "code": "required",
+      "expected": "operation",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "fable__pointer_chunk__one_billion_plus_one",
+    "rule": "diagnostic.pointer.chunking",
+    "stage": "header",
+    "attribution": "Decimal index formatting case chunk.10_pow_9_plus_1",
+    "input": {},
+    "kwargs": {"index": 1000000001},
+    "expected": {
+      "path": ["operations", 1000000001, "op"],
+      "pointer": "/operations/1000000001/op",
+      "code": "required",
+      "expected": "operation",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "fable__pointer_chunk__one_quintillion_plus_five",
+    "rule": "diagnostic.pointer.chunking",
+    "stage": "header",
+    "attribution": "Decimal index formatting case chunk.10_pow_18_plus_5",
+    "input": {},
+    "kwargs": {"index": 1000000000000000005},
+    "expected": {
+      "path": ["operations", 1000000000000000005, "op"],
+      "pointer": "/operations/1000000000000000005/op",
+      "code": "required",
+      "expected": "operation",
+      "actual_kind": "missing"
+    }
+  },
+  {
+    "id": "fable__pointer_chunk__ten_pow_27_plus_seven",
+    "rule": "diagnostic.pointer.chunking",
+    "stage": "header",
+    "attribution": "Decimal index formatting case chunk.10_pow_27_plus_7",
+    "input": {},
+    "kwargs": {"index": 1000000000000000000000000007},
+    "expected": {
+      "path": ["operations", 1000000000000000000000000007, "op"],
+      "pointer": "/operations/1000000000000000000000000007/op",
+      "code": "required",
+      "expected": "operation",
+      "actual_kind": "missing"
+    }
+  }
+]

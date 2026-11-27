@@ -1,0 +1,48 @@
+{
+  "authority": "Unix datagram sender test design, revision 4, SHA256 6980df428d45c31e0eabb72cd0908437305ecfb7b90cf356d4a67f78eac84b95",
+  "phase": "Phase 2: semantic primary mutations specified, NOT executed against an implementation",
+  "injected_host_families": [
+    {"tests": "mapping.{CreateSocket,SetNonblocking,Send,Close}.*", "input": "Every defined SocketError plus undefined 123456, including Success thrown as an exception", "expected": "literal mapping table; all remaining enum values IoError; exact actual stage and exception evidence; create failure zero disposals, setup failure one; normal Send refusal stays open"},
+    {"tests": "recognized.*; platform.initializer; platform.recognized", "input": "PlatformNotSupportedException and ObjectDisposedException at every host stage; TypeInitializationException at platform query", "expected": "PNSE UnsupportedPlatform at actual stage; ODE IoError outside Send, terminal Closed at Send; initializer original exception with no socket acquisition"},
+    {"tests": "open.cleanup.{setter,getter}.p{0,1,2}.c{0,1,2}", "input": "verification refusal, handled AccessDenied, unexpected setup exception crossed with normal, handled NoBufferSpaceAvailable, unexpected disposal", "expected": "18 cells: handled/handled exposes primary plus CleanupFailure; handled/unexpected throws cleanup and returns no Opened; unexpected primary always wins; one disposal"},
+    {"tests": "send.terminal.p{0,1}.c{0,1,2}", "input": "mapped ObjectDisposedException or unexpected primary, crossed with normal/handled/unexpected cleanup", "expected": "six cells: mapped Send returns Closed even when cleanup throws; unexpected Send preserves original; later Close/Dispose returns/rethrows cached cleanup; no further host send/disposal"},
+    {"tests": "close.sequence.*; close.parallel.*; using.*; close.cached-exception-original-stack", "input": "normal, handled Interrupted, unexpected disposal; all repeated call orders, parallel close/dispose, using normal and throwing body", "expected": "one disposal; CloseResult identity or original exceptional outcome cached; Dispose discards handled failure; unexpected Dispose replaces body exception; original stack retained"},
+    {"tests": "race.{send-first,close-first}.c{0,1,2}", "input": "barrier-controlled blocked host send or disposal, then competing operation", "expected": "second operation cannot finish before first released; MaxActive exactly one; Close-first prevents host send; send-first completes before close; terminal after every cleanup outcome"},
+    {"tests": "send.count.*; send.empty.*; send.argument.*; unexpected.synthetic-oom.*", "input": "-1, 0, n-1, n, n+1 counts; endpoint ArgumentException/ArgumentOutOfRangeException; synthetic OOM", "expected": "only exact count Accepted; empty zero attempts and accepts; no completion/retry; endpoint errors InvalidEndpoint without fabricated validation reason; OOM remains exception, primary wins cleanup"}
+  ],
+  "primary_mutations_for_phase3": [
+    {"semantic_change": "Accept positive short host return", "case": "send.count.4", "assertion": "accepted-iff-full-count"},
+    {"semantic_change": "Treat zero-length array as successful no-op", "case": "send.empty.0", "assertion": "host-attempted"},
+    {"semantic_change": "Drop embedded-NUL rejection", "case": "path.nul", "assertion": "failed-open-no-transport"},
+    {"semantic_change": "Use characters or 107-byte bound instead of 106 UTF-8 bytes", "case": "path.bytes-107-width-2", "assertion": "failed-open-no-transport"},
+    {"semantic_change": "Stop scalar scan once byte bound is exceeded", "case": "path.long-before-late-invalid", "assertion": "argument-reason"},
+    {"semantic_change": "Encode arbitrary overlong input before checking length", "case": "path.constant-auxiliary-allocation", "assertion": "constant-auxiliary-space"},
+    {"semantic_change": "Normalize Unicode or canonicalize pathname spelling", "case": "endpoint.decomposed; endpoint.spelling", "assertion": "literal-path-byte"},
+    {"semantic_change": "Reuse mutable SocketAddress serialization", "case": "endpoint.pair", "assertion": "fresh-socketaddress; host-mutation-isolation"},
+    {"semantic_change": "Connect once instead of addressing each Send", "case": "run_private.restart; run_private.symlink-retarget", "assertion": "send-accepted; receiver-exact-datagram-bytes"},
+    {"semantic_change": "Leave Blocking true or omit verification", "case": "path.bytes-105-width-1; open.sticky-blocking; run_private.pressure", "assertion": "one-set; verify-nonblocking; failed-open-no-transport; managed-external-deadline"},
+    {"semantic_change": "Retry WouldBlock inside Send", "case": "mapping.Send.WouldBlock; run_private.pressure", "assertion": "one-send-no-retry; refused-label-not-retried"},
+    {"semantic_change": "Split or truncate a datagram", "case": "run_private.bytes-zero-close", "assertion": "receiver-exact-datagram-bytes; no-extra-datagram"},
+    {"semantic_change": "Dispose an owned socket more than once", "case": "close.sequence.0.CCDD; close.parallel.0", "assertion": "cached-close-identity; one-disposal; parallel-one-disposal"},
+    {"semantic_change": "Unlink receiver path on sender close", "case": "run_private.bytes-zero-close; run_private.restart", "assertion": "sender-preserves-receiver-inode"},
+    {"semantic_change": "Map by raw errno or diagnostic message", "case": "mapping.*; run_private.missing", "assertion": "failure-code; evidence-managed-enum; evidence-reported-not-invented-errno"},
+    {"semantic_change": "Flatten unexpected Open cleanup into a handled result", "case": "open.cleanup.setter.p1.c2", "assertion": "handled-open-unexpected-cleanup-wins:missing-throw"},
+    {"semantic_change": "Let unexpected cleanup override unexpected Send primary", "case": "send.terminal.p1.c2", "assertion": "unexpected-send-primary-wins:exception-identity"},
+    {"semantic_change": "Throw cleanup from mapped Send ObjectDisposedException", "case": "send.terminal.p0.c2", "assertion": "mapped Send must return before cached-close-exception assertion"},
+    {"semantic_change": "Make Dispose suppress cached unexpected failure", "case": "close.sequence.2.CCDD", "assertion": "cached-exception-every-call:missing-throw"},
+    {"semantic_change": "Close before active Send completes", "case": "race.send-first.c0", "assertion": "competing-operation-waits-for-owner; race-exclusive-ownership"},
+    {"semantic_change": "Permit Send after terminal Close", "case": "race.close-first.c2; send.null-before-closed", "assertion": "host-attempted; race-host-send-count"},
+    {"semantic_change": "Copy or retain caller message", "case": "send.count.5; send.no-retained-payload", "assertion": "borrow-without-copy; payload-not-retained-by-transport-or-result; payload-copy-not-retained (bounded instance state including wrappers, external rig excluded)"},
+    {"semantic_change": "Impose codec one-MiB cap", "case": "send.large-not-protocol-capped", "assertion": "accepted-iff-full-count; large-one-call"},
+    {"semantic_change": "Terminalize Send PlatformNotSupportedException", "case": "recognized.Send.0", "assertion": "recognized-refusal-remains-open; recognized-explicit-followup-send; recognized-no-replacement"},
+    {"semantic_change": "Invent platform evidence for NullMessage", "case": "send.null-before-closed", "assertion": "null-message-no-evidence"},
+    {"semantic_change": "Invent platform evidence for local Closed after clean successful Open/Close", "case": "send.null-before-closed", "assertion": "clean-local-closed-no-evidence; no blanket restriction after real prior host failures"}
+  ],
+  "executed_controls": {
+    "shadow": "Program.Negative: 28 named controls per target: prior 25 plus terminal-on-PNSE, invented NullMessage evidence and invented clean-history local Closed evidence. Routed origin helper is compiled only into the private negative-control library, not the canonical scaffold.",
+    "native_harness": "run_private.py --mode negative: split, connected rebind, wrong bytes, duplicate, missing delivery, inode mismatch, actual blocking child deadline, receiver deletion",
+    "manifest_harness": "test_harness.py: 28 tests including strict inventories, semantic aggregation and setup preservation, actual child completion/forced kill/absence exits, primary-plus-cleanup evidence, managed refusal enum/length, one-attempt retained ENOBUFS, dependent native failure/setup branches through the actual host runner, externally removed registered socket with root cleanup, specific CPython 108-byte refusal, 72 original terminal cleanup cells and 104 recovery/terminal/combined cells using test-only stand-ins",
+    "declaration_and_runner_controls": "run_fault_controls.py: thirteen copied-source scenarios: eight compiled API corruptions, survived compiled and native split detectors, unexpected negative child exit, complete-summary and partial-inventory hanging compiled children. Real runners and shared command aggregator retain exit 1 with raw evidence alongside expected absence 3. Every changed copied file digest is checked against the executed-tree manifest; authoritative bytes remain unchanged. No primary behavior mutation kills.",
+    "canonical_projects": "qualify_projects.py: offline canonical builds for both targets, evaluated/actual net48 references, source+DLL package equality, and two corrupted-project controls"
+  }
+}

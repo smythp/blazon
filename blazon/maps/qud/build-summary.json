@@ -1,0 +1,88 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.ui-build-summary",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.build-summary",
+    "collection_kind": "qud.build-summary.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "one complete character-build summary from QudBuildSummaryModuleWindow.GetSelections: every enabled module's non-null SummaryBlockData in the SortOrder the window renders. SummaryBlockControl disables each block's navigation context, so this has its own bounded lifetime instead of pretending to be a selectable list",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.CharacterBuilds.Qud.UI/QudBuildSummaryModuleWindow.cs and XRL.UI.Framework/SummaryBlockControl.cs"
+        },
+        {
+          "kind": "live-capture",
+          "record": "finding-20260910-aezu, capture input 15: only Back/Next semantic state while the raw stream showed overall build, attributes, and mutations"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Summary blocks",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "number of nonempty SummaryBlockData entries included in body; bounded by the four GetSummaryBlock producers in build 24626113: attributes, overall build, mutations, and cybernetics",
+          "context": "summary block count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Build summary",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "SummaryBlockData Title and Description in GetSelections SortOrder; markup and decorative glyphs stripped, description lines joined as sentences, untitled overall data retained. The bridge adds punctuation only; the spoken Build summary heading lives in this map",
+          "context": "complete visible build summary",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBuildSummary.cs Compose"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "build-summary.open",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "Build summary. {fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "the summary speaks once and in full on entry, after the overlay's Next button settles; the read key repeats the same live summary. The map identity sorts after popup, talk, and tutorial so modal or coach-mark content wins, but before ui-focus and ui-list so the complete summary beats its own Back/Next overlay. A new presentation receives a new lifetime, and WindowBase.Visible retiring on Hide ends it",
+      "context": "character-build summary entry and explicit read",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260910-f0i7 and finding-20260910-aezu"
+        }
+      ]
+    }
+  }
+}

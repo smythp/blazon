@@ -1,0 +1,26 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.legacy-description",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.legacy.description",
+    "collection_kind": "cultist.legacy.description",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "The selected legacy panel is fully visible and settled; displayed title and description match the selected available-list Legacy.", "context": "Cultist 2026.1.g.2; hidden and fading panels refuse.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs; NewGameScreenController.UpdateSelectedLegacyInfo"}]},
+    "fields": [
+      {"key": "label", "value_type": "text", "source_label": false, "supplied_label": "Legacy label", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Localized Legacy.Label verified against the bound displayed title.", "context": "Settled selected panel.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs"}]}},
+      {"key": "description", "value_type": "text", "source_label": false, "supplied_label": "Description", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Localized Legacy.Description verified against the bound displayed description.", "context": "Settled selected panel.", "confirmations": [{"kind": "source-audit", "record": "NewGameScreenController.UpdateSelectedLegacyInfo"}]}},
+      {"key": "reason", "value_type": "text", "source_label": false, "supplied_label": "Availability reason", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Displayed availableBecause text, or whitespace guarded by has_reason=0.", "context": "Settled selected panel.", "confirmations": [{"kind": "source-audit", "record": "NewGameScreenController.UpdateSelectedLegacyInfo"}]}},
+      {"key": "has_reason", "value_type": "integer", "source_label": false, "supplied_label": "Reason displayed", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "One only for visible nonempty availableBecause text.", "context": "Settled selected panel.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs"}]}}
+    ]
+  },
+  "voice": {
+    "id": "legacy.description.read", "trigger": "command", "command": "read_collection",
+    "dependencies": ["collection.lifetime", "fields.label.value.display", "fields.description.value.display", "fields.reason.value.display", "fields.has_reason.value.integer"],
+    "bounded_iterations": {}, "render": "{fields.label.value.display}. {fields.description.value.display}",
+    "semantic_key": "{collection.lifetime}", "delivery": "supplant", "category": "cultist.interaction",
+    "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Hover and F4 share the current settled selected-description snapshot.", "context": "Native hover pending root integration.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/tests/legacy_maps.py"}]},
+    "variants": [{"id": "reason", "when": {"path": "fields.has_reason.value.integer", "equals": 1}, "render": "{fields.label.value.display}. {fields.description.value.display} {fields.reason.value.display}"}]
+  }
+}

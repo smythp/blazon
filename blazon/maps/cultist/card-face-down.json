@@ -1,0 +1,66 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.card-face-down",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.card.face_down",
+    "collection_kind": "cultist.card.face_down",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist card slice",
+      "basis": "ElementStack card text captured after top uGUI hit and validity checks; IsShrouded tested before text getters. No game identity is emitted.",
+      "context": "Cultist 2026.1.g.2; offline tested, pending paired native card smoke.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/CultistPlugin.cs; SecretHistories.UI/Token.cs, ElementStack.cs, TokenDetailsWindow.cs; SecretHistories.Manifestations/CardManifestation.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "shrouded",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Face down",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "ElementStack card text captured after top uGUI hit and validity checks; IsShrouded tested before text getters. No game identity is emitted.",
+          "context": "Cultist 2026.1.g.2; offline tested, pending paired native card smoke.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/CultistPlugin.cs; SecretHistories.UI/Token.cs, ElementStack.cs, TokenDetailsWindow.cs; SecretHistories.Manifestations/CardManifestation.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "card.read-face-down",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.shrouded.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Face down.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist card slice",
+      "basis": "ElementStack card text captured after top uGUI hit and validity checks; IsShrouded tested before text getters. No game identity is emitted.",
+      "context": "Cultist 2026.1.g.2; offline tested, pending paired native card smoke.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/CultistPlugin.cs; SecretHistories.UI/Token.cs, ElementStack.cs, TokenDetailsWindow.cs; SecretHistories.Manifestations/CardManifestation.cs"
+        }
+      ]
+    }
+  }
+}

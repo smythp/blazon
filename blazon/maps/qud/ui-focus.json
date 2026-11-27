@@ -1,0 +1,88 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.ui-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.ui-focus",
+    "collection_kind": "qud.ui-focus.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "the admitted scroller's highlighted entry, emitted only when the selection changes after the list opened: the emission at open carries the initial selection inside qud.ui-list.state and sets the focus baseline, so the initial highlight never speaks twice. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs UpdateUiFocus compares index:label against the baseline recorded at BeginUiList"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused entry",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the highlighted entry's text, resolved by the same typed adapter as the list labels and markup stripped",
+          "context": "list focus label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs resolves the focused element through the typed label path"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Index",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the highlighted entry's position, aligned with option_N. The Voice depends on it for the semantic key alone: two identically labelled entries at different positions are different moves",
+          "context": "list focus index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs UpdateUiFocus emits the scroller's selected position"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "ui-focus.change",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.index.value.integer",
+      "fields.label.value.display",
+      "fields.label.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "semantic_key": "{fields.index.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt",
+    "category": "menu",
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "moving the highlight speaks just the newly focused entry and cuts everything earlier, exactly as popup-focus does. An unchanged highlight stays silent twice over: the mod emits only a changed index:label, and the semantic key pairs the same index with the label, so the Reader's ledger suppresses a restatement within the list lifetime. Delivery is therefore plain interrupt: the Speaker's text-only no-repeat rejected a move between two identically labelled rows (two snapjaw corpses) while the first still spoke, so the move neither cut nor restarted",
+      "context": "list focus changes",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 3: change-only focus with stable identities"
+        },
+        {
+          "kind": "source-audit",
+          "record": "blazon/reader.py DedupeLedger suppresses an automatic key equal to its scope's last pending or spoken key; blazon/speaker.py DeliveryController.deliver compares *_no_repeat text alone, ahead of the interrupt (finding-20260911-lk83, issue-20260911-1y3o)"
+        }
+      ]
+    }
+  }
+}

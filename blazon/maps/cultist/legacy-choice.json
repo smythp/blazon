@@ -1,0 +1,42 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.legacy-choice",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.legacy.choice",
+    "collection_kind": "cultist.legacy.choice",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist legacy-selection slice",
+      "basis": "Fresh first uGUI hit resolves to one NewGameScreenController legacy Toggle whose array index is bound to the same entry in AvailableLegaciesForEnding.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native hover pending root integration.",
+      "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs; NewGameScreenController.cs"}]
+    },
+    "fields": [
+      {"key": "label", "value_type": "text", "source_label": false, "supplied_label": "Legacy label", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Localized Legacy.Label from the available-list entry bound to the hovered Toggle index.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs"}]}},
+      {"key": "position", "value_type": "integer", "source_label": false, "supplied_label": "Position", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "One-based index in the bounded available legacy list.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "NewGameScreenController.InitLegacyButtons"}]}},
+      {"key": "count", "value_type": "integer", "source_label": false, "supplied_label": "Choice count", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Bounded AvailableLegaciesForEnding count.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs"}]}},
+      {"key": "selected", "value_type": "integer", "source_label": false, "supplied_label": "Selected", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "The Toggle index equals selectedLegacy and the Toggle is on; an initially checked Toggle with selectedLegacy=-1 is not selected.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "NewGameScreenController.SelectLegacy/DoShowLegacy"}]}},
+      {"key": "available", "value_type": "integer", "source_label": false, "supplied_label": "Available", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Visible controller-bound Toggle.IsInteractable.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs"}]}},
+      {"key": "state", "value_type": "integer", "source_label": false, "supplied_label": "Presentation state", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Bounded derivation of selected and available booleans for map-only English variants.", "context": "0 normal, 1 selected, 2 unavailable, 3 selected and unavailable.", "confirmations": [{"kind": "source-audit", "record": "CultistPlugin.ObserveInterface"}]}}
+    ]
+  },
+  "voice": {
+    "id": "legacy.choice.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": ["collection.lifetime", "fields.label.value.display", "fields.position.value.integer", "fields.count.value.integer", "fields.selected.value.integer", "fields.available.value.integer", "fields.state.value.integer"],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}. {fields.position.value.integer} of {fields.count.value.integer}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Hover and F4 share the current typed legacy choice snapshot.", "context": "Native hover pending root integration.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/tests/legacy_maps.py"}]},
+    "variants": [
+      {"id": "selected-unavailable", "when": {"path": "fields.state.value.integer", "equals": 3}, "render": "{fields.label.value.display}. Selected. Unavailable. {fields.position.value.integer} of {fields.count.value.integer}."},
+      {"id": "unavailable", "when": {"path": "fields.state.value.integer", "equals": 2}, "render": "{fields.label.value.display}. Unavailable. {fields.position.value.integer} of {fields.count.value.integer}."},
+      {"id": "selected", "when": {"path": "fields.state.value.integer", "equals": 1}, "render": "{fields.label.value.display}. Selected. {fields.position.value.integer} of {fields.count.value.integer}."}
+    ]
+  }
+}

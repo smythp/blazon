@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>7.2</LangVersion>
+    <NuGetAudit>false</NuGetAudit><RestoreFallbackFolders></RestoreFallbackFolders><RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride Condition="'$(TargetFramework)' == 'net48'">/usr/lib/mono/4.8-api</FrameworkPathOverride>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="Contract.cs" /><None Include="Contract.cs" Pack="true" PackagePath="contentFiles/cs/any" /></ItemGroup>
+</Project>

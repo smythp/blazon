@@ -1,0 +1,22 @@
+From f0dec9af55dd6a5cee300863c18951d24ad56e5e Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Sat, 29 Aug 2026 10:40:51 -0400
+Subject: [PATCH] Include string for quest book identities
+
+---
+ src/GUI/UI/Books/QuestBook.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/GUI/UI/Books/QuestBook.cpp b/src/GUI/UI/Books/QuestBook.cpp
+index 1273b8f..d69120b 100644
+--- a/src/GUI/UI/Books/QuestBook.cpp
++++ b/src/GUI/UI/Books/QuestBook.cpp
+@@ -1,4 +1,5 @@
+ #include <memory>
++#include <string>
+ 
+ #include "Engine/AssetsManager.h"
+ #include "Engine/Localization.h"
+-- 
+2.50.1
+

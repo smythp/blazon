@@ -1,0 +1,152 @@
+From 73887b0c67f183acc405282dd124a8daa3cced6b Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 14:00:38 -0400
+Subject: [PATCH] GUI: correct party creation focus and changes
+
+---
+ src/GUI/UI/CMakeLists.txt                     | 12 +++++++
+ src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp | 25 +++++++++++++++
+ src/GUI/UI/UIBlazon.cpp                       | 17 ++++------
+ src/GUI/UI/UIBlazonPartyCreation.h            | 31 +++++++++++++++++++
+ 4 files changed, 74 insertions(+), 11 deletions(-)
+ create mode 100644 src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+ create mode 100644 src/GUI/UI/UIBlazonPartyCreation.h
+
+diff --git a/src/GUI/UI/CMakeLists.txt b/src/GUI/UI/CMakeLists.txt
+index 4726417..637a7c2 100644
+--- a/src/GUI/UI/CMakeLists.txt
++++ b/src/GUI/UI/CMakeLists.txt
+@@ -50,6 +50,7 @@ set(GUI_UI_HEADERS
+         UISpell.h
+         UIStatusBar.h
+         UIBlazon.h
++        UIBlazonPartyCreation.h
+         UITransition.h
+         UIMessageScroll.h)
+ 
+@@ -68,3 +69,14 @@ target_link_libraries(gui_ui
+ 
+ add_subdirectory(Books)
+ add_subdirectory(Houses)
++
++if(OE_BUILD_TESTS)
++    set(TEST_GUI_UI_SOURCES Tests/UIBlazonPartyCreation_ut.cpp)
++
++    add_library(test_gui_ui OBJECT ${TEST_GUI_UI_SOURCES})
++    target_link_libraries(test_gui_ui PUBLIC testing_unit)
++
++    target_check_style(test_gui_ui)
++
++    target_link_libraries(OpenEnroth_UnitTest PUBLIC test_gui_ui)
++endif()
+diff --git a/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+new file mode 100644
+index 0000000..9c88696
+--- /dev/null
++++ b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+@@ -0,0 +1,25 @@
++#include "Testing/Unit/UnitTest.h"
++
++#include "GUI/UI/UIBlazonPartyCreation.h"
++
++UNIT_TEST(UIBlazonPartyCreation, StatSlot) {
++    EXPECT_EQ(BlazonPartyCreation::statSlot(0), 0);
++    EXPECT_EQ(BlazonPartyCreation::statSlot(2), 0);
++    EXPECT_EQ(BlazonPartyCreation::statSlot(7), 1);
++    EXPECT_EQ(BlazonPartyCreation::statSlot(19), 2);
++    EXPECT_EQ(BlazonPartyCreation::statSlot(27), 3);
++}
++
++UNIT_TEST(UIBlazonPartyCreation, SkillRemovedBeforeNonePlaceholder) {
++    std::array<std::string, 4> before = {"Sword", "Leather", "Bow", "Armsmaster"};
++    std::array<std::string, 4> after = {"Sword", "Leather", "Bow", "None"};
++
++    EXPECT_EQ(BlazonPartyCreation::skillChange(before, after, "None"), "Skill Armsmaster removed");
++}
++
++UNIT_TEST(UIBlazonPartyCreation, SkillChosenAfterNonePlaceholder) {
++    std::array<std::string, 4> before = {"Sword", "Leather", "Bow", "None"};
++    std::array<std::string, 4> after = {"Sword", "Leather", "Bow", "Repair Item"};
++
++    EXPECT_EQ(BlazonPartyCreation::skillChange(before, after, "None"), "Skill Repair Item chosen");
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 1085b23..9133904 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -1,4 +1,5 @@
+ #include "UIBlazon.h"
++#include "UIBlazonPartyCreation.h"
+ 
+ #include <fcntl.h>
+ #include <sys/socket.h>
+@@ -653,6 +654,7 @@ BlazonBridge::PartyCreationFocus BlazonBridge::partyCreationPointerFocus(
+         }
+         case UIMSG_0: {
+             int attribute = button->msg_param % 7;
++            slot = BlazonPartyCreation::statSlot(button->msg_param);
+             std::string label = localization->attributeName(static_cast<Attribute>(attribute));
+             return {fmt::format("stat:{}:{}", slot, attribute),
+                     fmt::format("{} {}", label, state.characters[slot].stats[attribute])};
+@@ -755,17 +757,10 @@ std::string BlazonBridge::partyCreationChange(const PartyCreationState &before,
+     if (oldCharacter.className != character.className)
+         return prefix + "Class " + character.className;
+ 
+-    auto containsSkill = [](const std::array<std::string, 4> &skills, const std::string &skill) {
+-        return std::find(skills.begin(), skills.end(), skill) != skills.end();
+-    };
+-    for (const std::string &skill : character.skills) {
+-        if (!containsSkill(oldCharacter.skills, skill))
+-            return prefix + "Skill " + skill + " chosen";
+-    }
+-    for (const std::string &skill : oldCharacter.skills) {
+-        if (!containsSkill(character.skills, skill))
+-            return prefix + "Skill " + skill + " removed";
+-    }
++    std::string skillChange = BlazonPartyCreation::skillChange(
++        oldCharacter.skills, character.skills, localization->skillName(SKILL_INVALID));
++    if (!skillChange.empty())
++        return prefix + skillChange;
+     if (oldCharacter.name != character.name)
+         return prefix + "Name " + character.name;
+     for (int attribute = 0; attribute < character.stats.size(); ++attribute) {
+diff --git a/src/GUI/UI/UIBlazonPartyCreation.h b/src/GUI/UI/UIBlazonPartyCreation.h
+new file mode 100644
+index 0000000..1b4cf9f
+--- /dev/null
++++ b/src/GUI/UI/UIBlazonPartyCreation.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <string>
++#include <string_view>
++
++namespace BlazonPartyCreation {
++
++inline int statSlot(int messageParam) {
++    return std::clamp(messageParam / 7, 0, 3);
++}
++
++inline std::string skillChange(const std::array<std::string, 4> &before,
++                               const std::array<std::string, 4> &after,
++                               std::string_view emptySkill) {
++    auto contains = [](const std::array<std::string, 4> &skills, const std::string &skill) {
++        return std::find(skills.begin(), skills.end(), skill) != skills.end();
++    };
++    for (const std::string &skill : after) {
++        if (skill != emptySkill && !contains(before, skill))
++            return "Skill " + skill + " chosen";
++    }
++    for (const std::string &skill : before) {
++        if (skill != emptySkill && !contains(after, skill))
++            return "Skill " + skill + " removed";
++    }
++    return {};
++}
++
++}  // namespace BlazonPartyCreation
+-- 
+2.50.1
+

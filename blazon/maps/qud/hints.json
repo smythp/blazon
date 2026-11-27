@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.hints",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.hints",
+    "collection_kind": "qud.hints.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9), Patrick's ask of 2026-09-09 for standard GUI reading",
+      "basis": "one press of the hints key (F11): the current screen's hint legend - the MenuOption descriptions the active navigation context chain declares, exactly what the screens' bottom bars render - as 'key: action' pairs; on the map, where no context declares any, the ability hotbar in slot order with toggle state and cooldown. Each press is a new instance replacing the last",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonStatus.cs; the key is a UI-layer command polled by BlazonTicker.PollCommands like F7"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Hints",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "BlazonStatus.ComposeLegend and ComposeAbilities: 'Space: Accept; Insert: Set Primary Limb; Tab: Display Options' or 'Abilities: 1: Sprint, off; 2: Freezing Ray; 3: Make Camp'; keys normalized like coach marks so binding glyphs and punctuation keys speak as words; 'No hints for this screen.' when neither has anything",
+          "context": "composed readout",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PlayerStatusBar.cs:321-451 (vitals); XRL.UI.Framework/NavigationController.cs:270-287 GetMenuOptions and Qud.UI/AbilityBar.cs:334 (hints)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "hints.readout",
+    "trigger": "automatic",
+    "command": "hints",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "hints",
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9)",
+      "basis": "spoken at once and whole, interrupting whatever was speaking; the stop key cuts it. The voice's command is not the read key's",
+      "context": "on-demand readout",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09 pairing: Patrick asked how he knows his abilities and for a hints key like the screens' bottom legend"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the mod's condition routing without the game. The exact
+       BlazonConditions.cs the game compiles is built here against the
+       smallest stand-ins for the game types it names (GameStubs.cs), so the
+       split between the coating pool and the ordinary conditions, the
+       silent baseline, and both compositions actually execute. The stubs
+       decide nothing: whether BlazonConditions still matches the real API is
+       the net48 compile check's job (dotnet build tools/qud/Blazon.Qud.csproj
+       against repos/qud/managed), and this project is worthless without it.
+         ( cd tools/qud/test/conditions && dotnet run ) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonConditionsTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ConditionsTest.cs" />
+    <Compile Include="GameStubs.cs" />
+    <Compile Include="../../mod/blazon/BlazonConditions.cs" />
+    <Compile Include="../../mod/blazon/BlazonMarkup.cs" />
+  </ItemGroup>
+</Project>

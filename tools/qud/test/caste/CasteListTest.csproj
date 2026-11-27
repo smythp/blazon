@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the production True Kin caste child resolver against the smallest
+       native-shaped scroller tree.  The net48 compile check separately proves
+       the same source still matches the installed game API.
+         ( cd tools/qud/test/caste && dotnet run ) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonCasteListTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CasteListTest.cs" />
+    <Compile Include="GameStubs.cs" />
+    <Compile Include="../../mod/blazon/BlazonCasteLists.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+From 5e885c68b85183a92c4b4342fd5e49400599bdbd Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 20:58:12 -0400
+Subject: [PATCH] GUI: add the Blazon mark key
+
+F6 flags the current moment for later analysis. The engine only reports
+the keypress. What it means is the runtime's business.
+---
+ src/Application/GameWindowHandler.cpp | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/Application/GameWindowHandler.cpp b/src/Application/GameWindowHandler.cpp
+index a404249..3b73572 100644
+--- a/src/Application/GameWindowHandler.cpp
++++ b/src/Application/GameWindowHandler.cpp
+@@ -289,13 +289,17 @@ void GameWindowHandler::OnKey(PlatformKey key) {
+     if (!keyboardInputHandler || !keyboardActionMapping)
+         return;
+ 
+-    // Blazon keys are fixed for now, F3 stops speech and F4 reads what is under the pointer.
++    // Blazon keys are fixed for now. F3 stops speech, F4 reads what is under the
++    // pointer, F6 flags this moment for later analysis.
+     if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F3) {
+         BlazonBridge::instance().sendInput("stop");
+         return;
+     } else if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F4) {
+         BlazonBridge::instance().sendInput("read_collection");
+         return;
++    } else if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F6) {
++        BlazonBridge::instance().sendInput("mark");
++        return;
+     }
+ 
+     // TODO: many of hardcoded keys below should be moved out of there and made configurable
+-- 
+2.50.1
+

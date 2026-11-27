@@ -1,0 +1,66 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.status-event",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.status-event",
+    "collection_kind": "mm7.status_event.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 3, iterate-and-smoke)",
+      "basis": "the status bar's timed event message, StatusBar::setEvent and setEventShort, observed once per frame in StatusBar::draw; a new expiry stamp is a new event instance even when the text repeats, so two quicksaves both speak",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII; 116 call sites post through this channel, including Game Saved!, Nothing here, You are already resting, drowning and burning warnings",
+      "confirmations": [
+        {"kind": "impetus", "record": "Patrick 2026-08-27: it would be good to speak on commands like quicksave"},
+        {"kind": "source-audit", "record": "src/Engine/SaveLoad.cpp:234 and :257 setEvent(LSTR_GAME_SAVED); src/GUI/UI/UIStatusBar.cpp setEvent/setEventShort"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "text",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Message",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "StatusBar::_eventStatusString while its expiry tick is set",
+          "context": "transient feedback text",
+          "confirmations": [{"kind": "source-audit", "record": "src/GUI/UI/UIStatusBar.cpp"}]
+        }
+      },
+      {
+        "key": "kind",
+        "value_type": "enum",
+        "source_label": false,
+        "supplied_label": "Kind",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "event while the only hook is the status bar; the posting site can classify later (save, rest, warning, refusal)",
+          "context": "reserved for the identity-bearing iteration",
+          "confirmations": [{"kind": "source-audit", "record": "setEvent call sites across src"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "status-event.announce",
+    "trigger": "automatic",
+    "command": "status_event",
+    "dependencies": [
+      "fields.text.value.display",
+      "fields.text.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.text.value.display}",
+    "semantic_key": "{fields.text.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "event",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "feedback for a command the player just issued should be immediate, so it interrupts; the read key does not re-read it, an event is not a screen",
+      "context": "speak on commands like quicksave",
+      "confirmations": [{"kind": "impetus", "record": "Patrick 2026-08-27"}]
+    }
+  }
+}

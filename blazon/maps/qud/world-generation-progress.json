@@ -1,0 +1,118 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "version": "0.1.0",
+  "id": "qud.en.world-generation-progress",
+  "structure": {
+    "id": "qud.world-generation.progress",
+    "collection_kind": "qud.world-generation.progress.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "automatic progress slice of one live WorldCreationProgress surface, replaced atomically with the F4 state under a shared stable lifetime. Its values come from the current typed StepEntry Text and StepText; Draw animation glyphs and blank padding are outside the surface",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260910-lj4f; WorldCreationProgress.Begin/NextStep/StepProgress and their QudGameBootModule, WorldFactory, and JoppaWorldBuilder call sites"
+        },
+        {
+          "kind": "live-capture",
+          "record": "finding-20260910-s0wz, capture input 20: WorldCreationProgress had no semantic collection and F4 answered Nothing to read here yet"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "announcement_step",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Generation step",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current StepEntry.Text, markup stripped and blank lines removed",
+          "context": "top-level world-generation step",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "announcement_detail",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Generation detail",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current meaningful StepEntry.StepText, or StepEntry.Text when the step has not reported a detail so the closed view always resolves",
+          "context": "current world-generation substep",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "announcement_has_detail",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Has detail",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "1 when StepEntry.StepText normalizes nonempty, otherwise 0; drives map wording without bridge-authored English",
+          "context": "typed rendering guard",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "world-generation.progress",
+    "trigger": "automatic",
+    "command": "world_generation_progress",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.announcement_step.value.display",
+      "fields.announcement_step.value.text",
+      "fields.announcement_detail.value.display",
+      "fields.announcement_detail.value.text",
+      "fields.announcement_has_detail.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.announcement_step.value.display}. {fields.announcement_detail.value.display}",
+    "semantic_key": "{fields.announcement_step.value.text}:{fields.announcement_detail.value.text}",
+    "variants": [
+      {
+        "id": "step-only",
+        "when": {
+          "path": "fields.announcement_has_detail.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.announcement_step.value.display}"
+      }
+    ],
+    "delivery": "supplant",
+    "category": "world-generation",
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "each new meaningful step/detail is audible, while repeated loop labels share a semantic key inside the stable lifetime and do not repeat. A later update supplants only world-generation speech, and a trigger displaced before evaluation reads no newer state, so rapid updates cannot build a stale queue. The quote is deliberately absent from this Voice",
+      "context": "automatic world-generation progress",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260910-lj4f: Generating rivers/canyons and Generating lairs recur in 40-iteration loops; two final StepProgress calls contain only blank padding"
+        }
+      ]
+    }
+  }
+}

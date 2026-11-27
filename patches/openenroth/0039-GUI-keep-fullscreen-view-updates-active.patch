@@ -1,0 +1,120 @@
+From a47294818a433c6773877730026a57c3a363f4ce Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 23:08:13 -0400
+Subject: [PATCH] GUI: keep fullscreen view updates active
+
+---
+ src/Engine/Engine.cpp          | 18 ++++++++++++------
+ src/Engine/SpellFxRenderer.cpp |  8 ++++++--
+ src/GUI/UI/UIGame.cpp          | 13 +++++--------
+ 3 files changed, 23 insertions(+), 16 deletions(-)
+
+diff --git a/src/Engine/Engine.cpp b/src/Engine/Engine.cpp
+index 05d1828..1aa6792 100644
+--- a/src/Engine/Engine.cpp
++++ b/src/Engine/Engine.cpp
+@@ -211,21 +211,23 @@ void Engine::DrawGUI() {
+ 
+         GameUI_DrawPartySpells();
+         GameUI_DrawHiredNPCs();
++    }
+ 
++    pParty->updateDelayedReaction();
++
++    if (!fullscreenView) {
+         GameUI_DrawPortraits();
+         GameUI_DrawLifeManaBars();
+         GameUI_DrawCharacterSelectionFrame();
+         if (_44100D_should_alter_right_panel()) GameUI_DrawRightPanel();
++    }
+ 
+-        if (!pMovie_Track) {
+-            spell_fx_renedrer->DrawPlayerBuffAnims();
++    if (!pMovie_Track) {
++        spell_fx_renedrer->DrawPlayerBuffAnims();
++        if (!fullscreenView) {
+             turnBasedOverlay.draw();
+             GameUI_DrawTorchlightAndWizardEye();
+         }
+-
+-        if (current_screen_type == SCREEN_GAME &&
+-            uCurrentlyLoadedLevelType == LEVEL_OUTDOOR)
+-            pWeather->Draw();  // Ritor1: my include
+     }
+ 
+     static bool render_framerate = false;
+@@ -234,6 +236,10 @@ void Engine::DrawGUI() {
+     static unsigned last_frame_time = platform->tickCount();
+     static unsigned framerate_time_elapsed = 0;
+ 
++    if (current_screen_type == SCREEN_GAME &&
++        uCurrentlyLoadedLevelType == LEVEL_OUTDOOR)
++        pWeather->Draw();  // Ritor1: my include
++
+     // while(GetTickCount() - last_frame_time < 33 );//FPS control
+     unsigned frame_dt = platform->tickCount() - last_frame_time;
+     last_frame_time = platform->tickCount();
+diff --git a/src/Engine/SpellFxRenderer.cpp b/src/Engine/SpellFxRenderer.cpp
+index 6a86f72..022e9a3 100644
+--- a/src/Engine/SpellFxRenderer.cpp
++++ b/src/Engine/SpellFxRenderer.cpp
+@@ -2,6 +2,8 @@
+ 
+ #include <algorithm>
+ 
++#include "Application/GameConfig.h"
++
+ #include "Engine/OurMath.h"
+ #include "Engine/Time/Timer.h"
+ #include "Engine/Party.h"
+@@ -1168,8 +1170,10 @@ void SpellFxRenderer::DrawPlayerBuffAnims() {
+             continue;
+         }
+ 
+-        GraphicsImage *icon = pIconsFrameTable->animationFrame(buff->uSpellIconID, buff->uSpellAnimTimeElapsed);
+-        render->DrawQuad2D(icon, {pPlayerPortraitsXCoords_For_PlayerBuffAnimsDrawing[i], 385});
++        if (!render->config->graphics.FullscreenView.value()) {
++            GraphicsImage *icon = pIconsFrameTable->animationFrame(buff->uSpellIconID, buff->uSpellAnimTimeElapsed);
++            render->DrawQuad2D(icon, {pPlayerPortraitsXCoords_For_PlayerBuffAnimsDrawing[i], 385});
++        }
+     }
+ }
+ 
+diff --git a/src/GUI/UI/UIGame.cpp b/src/GUI/UI/UIGame.cpp
+index 0acbe8a..72bd8ab 100644
+--- a/src/GUI/UI/UIGame.cpp
++++ b/src/GUI/UI/UIGame.cpp
+@@ -750,16 +750,15 @@ static std::string toCompactString(int value) {
+ 
+ //----- (0041AEBB) --------------------------------------------------------
+ void GameUI_DrawFoodAndGold() {
+-    if (engine->config->graphics.FullscreenView.value())
+-        return;
+-
+     int text_y;  // esi@2
+ 
+     if (uGameState != GAME_STATE_FINAL_WINDOW) {
+-        text_y = _44100D_should_alter_right_panel() != 0 ? 381 : 322;
++        if (!engine->config->graphics.FullscreenView.value()) {
++            text_y = _44100D_should_alter_right_panel() != 0 ? 381 : 322;
+ 
+-        GUIWindow::DrawText(assets->pFontSmallnum.get(), {0, text_y}, uGameUIFontMain, fmt::format("\r087{}", toCompactString(pParty->GetFood())), pPrimaryWindow->frameRect, 0, uGameUIFontShadow);
+-        GUIWindow::DrawText(assets->pFontSmallnum.get(), {0, text_y}, uGameUIFontMain, fmt::format("\r028{}", toCompactString(pParty->GetGold())), pPrimaryWindow->frameRect, 0, uGameUIFontShadow);
++            GUIWindow::DrawText(assets->pFontSmallnum.get(), {0, text_y}, uGameUIFontMain, fmt::format("\r087{}", toCompactString(pParty->GetFood())), pPrimaryWindow->frameRect, 0, uGameUIFontShadow);
++            GUIWindow::DrawText(assets->pFontSmallnum.get(), {0, text_y}, uGameUIFontMain, fmt::format("\r028{}", toCompactString(pParty->GetGold())), pPrimaryWindow->frameRect, 0, uGameUIFontShadow);
++        }
+         // force to render all queued text now so it wont be delayed and drawn over things it isn't supposed to, like item in hand or nuklear
+         render->EndTextNew();
+     }
+@@ -1266,8 +1265,6 @@ void GameUI_DrawPartySpells() {
+ void GameUI_DrawPortraits() {
+     GraphicsImage *pPortrait;                 // [sp-4h] [bp-1Ch]@27
+ 
+-    pParty->updateDelayedReaction();
+-
+     for (int i = 0; i < pParty->pCharacters.size(); ++i) {
+         Character *pPlayer = &pParty->pCharacters[i];
+         if (pPlayer->IsEradicated()) {
+-- 
+2.50.1
+

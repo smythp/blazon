@@ -1,0 +1,37 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.tabletop-counter",
+  "version": "0.3.0",
+  "structure": {
+    "id": "cultist.tabletop.counter",
+    "collection_kind": "cultist.tabletop.counter",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist tabletop prototype",
+      "basis": "Fresh first uGUI hit; exact StatusBarElementCount owner/spec/display bindings and retained typed values from its SetCount producer.",
+      "context": "Cultist 2026.1.g.2 Aspirant ships paired Health/Fatigue, Passion/Exhausted Passion and Reason/Concentration counters plus single Funds.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]
+    },
+    "fields": [
+      {"key": "main_label", "value_type": "text", "source_label": false, "supplied_label": "Main label",
+       "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "Localized Element label for the first StatusBarElementSpec id.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]}},
+      {"key": "main_value", "value_type": "integer", "source_label": false, "supplied_label": "Main value",
+       "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "First typed aspect value retained from the exact StatusBarElementCount.SetCount argument; zero remains meaningful.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "StatusBarElementCount.SetCount(AspectsInContext)"}]}},
+      {"key": "secondary_label", "value_type": "text", "source_label": false, "supplied_label": "Secondary label",
+       "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "Localized Element label for a supported pair's second id; a single counter supplies whitespace guarded by has_secondary=0.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "core/legacies/1_legacies.json Aspirant statusbarelements"}]}},
+      {"key": "secondary_value", "value_type": "integer", "source_label": false, "supplied_label": "Secondary value",
+       "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "Second typed aspect value retained from SetCount, or zero for a supported single counter.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "StatusBarElementCount.SetCount(AspectsInContext)"}]}},
+      {"key": "has_secondary", "value_type": "integer", "source_label": false, "supplied_label": "Secondary displayed",
+       "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "One only for the exact shipped pair format when its hide_0 secondary is nonzero and therefore displayed.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "StatusBarElementSpec.GetStatusBarString; core/legacies/1_legacies.json"}]}}
+    ]
+  },
+  "voice": {
+    "id": "tabletop.counter.read", "trigger": "command", "command": "read_collection",
+    "dependencies": ["collection.lifetime", "fields.main_label.value.display", "fields.main_value.value.integer", "fields.secondary_label.value.display", "fields.secondary_value.value.integer", "fields.has_secondary.value.integer"],
+    "bounded_iterations": {}, "render": "{fields.main_label.value.display}: {fields.main_value.value.integer}.",
+    "semantic_key": "{collection.lifetime}", "delivery": "supplant", "category": "cultist.interaction",
+    "provenance": {"author": "Blazon Cultist tabletop prototype", "basis": "Localized main label and typed value; a displayed paired value is named separately by its own localized Element label.", "context": "Cultist 2026.1.g.2.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]},
+    "variants": [{"id": "secondary", "when": {"path": "fields.has_secondary.value.integer", "equals": 1}, "render": "{fields.main_label.value.display}: {fields.main_value.value.integer}. {fields.secondary_label.value.display}: {fields.secondary_value.value.integer}."}]
+  }
+}

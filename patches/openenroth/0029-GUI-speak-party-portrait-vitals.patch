@@ -1,0 +1,440 @@
+From 7af7e05a82f80f65264206f3b4be8f4d4ad3e9a2 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 16:45:57 -0400
+Subject: [PATCH] GUI: speak party portrait vitals
+
+Emit typed name, health, mana, and localized condition data on portrait hover and active-character selection. Keep each hover instance stable so combat value changes do not retrigger speech.
+---
+ src/Engine/Engine.cpp                     |   8 +-
+ src/GUI/UI/CMakeLists.txt                 |   4 +-
+ src/GUI/UI/Tests/UIBlazonPortraits_ut.cpp |  28 ++++++
+ src/GUI/UI/UIBlazon.cpp                   | 116 +++++++++++++++++++++-
+ src/GUI/UI/UIBlazon.h                     |  36 ++++++-
+ src/GUI/UI/UIBlazonPortraits.h            |  31 ++++++
+ src/GUI/UI/UIGame.cpp                     |  21 ++--
+ 7 files changed, 229 insertions(+), 15 deletions(-)
+ create mode 100644 src/GUI/UI/Tests/UIBlazonPortraits_ut.cpp
+ create mode 100644 src/GUI/UI/UIBlazonPortraits.h
+
+diff --git a/src/Engine/Engine.cpp b/src/Engine/Engine.cpp
+index 05d1828..10f8a12 100644
+--- a/src/Engine/Engine.cpp
++++ b/src/Engine/Engine.cpp
+@@ -73,9 +73,10 @@
+ 
+ #include "GUI/GUIProgressBar.h"
+ #include "GUI/GUIWindow.h"
+-#include "GUI/UI/UIStatusBar.h"
+-#include "GUI/UI/UIPopup.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/UIMessageScroll.h"
++#include "GUI/UI/UIPopup.h"
++#include "GUI/UI/UIStatusBar.h"
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/Overlay/OverlaySystem.h"
+ 
+@@ -200,6 +201,9 @@ void Engine::DrawGUI() {
+ 
+     bool fullscreenView = config->graphics.FullscreenView.value();
+ 
++    if (pPrimaryWindow)
++        BlazonBridge::instance().observePortraitHover(*pPrimaryWindow, !fullscreenView);
++
+     if (!fullscreenView)
+         GameUI_DrawRightPanelFrames();
+     _statusBar->draw();
+diff --git a/src/GUI/UI/CMakeLists.txt b/src/GUI/UI/CMakeLists.txt
+index 56cc0b2..70fd7a6 100644
+--- a/src/GUI/UI/CMakeLists.txt
++++ b/src/GUI/UI/CMakeLists.txt
+@@ -51,6 +51,7 @@ set(GUI_UI_HEADERS
+         UIStatusBar.h
+         UIBlazon.h
+         UIBlazonPartyCreation.h
++        UIBlazonPortraits.h
+         UITransition.h
+         UIMessageScroll.h)
+ 
+@@ -73,7 +74,8 @@ add_subdirectory(Houses)
+ if(OE_BUILD_TESTS)
+     set(TEST_GUI_UI_SOURCES
+             Tests/UIBlazon_ut.cpp
+-            Tests/UIBlazonPartyCreation_ut.cpp)
++            Tests/UIBlazonPartyCreation_ut.cpp
++            Tests/UIBlazonPortraits_ut.cpp)
+ 
+     add_library(test_gui_ui OBJECT ${TEST_GUI_UI_SOURCES})
+     target_link_libraries(test_gui_ui PUBLIC testing_unit gui_ui)
+diff --git a/src/GUI/UI/Tests/UIBlazonPortraits_ut.cpp b/src/GUI/UI/Tests/UIBlazonPortraits_ut.cpp
+new file mode 100644
+index 0000000..71d54a4
+--- /dev/null
++++ b/src/GUI/UI/Tests/UIBlazonPortraits_ut.cpp
+@@ -0,0 +1,28 @@
++#include <string>
++
++#include "Testing/Unit/UnitTest.h"
++
++#include "GUI/UI/UIBlazonPortraits.h"
++
++UNIT_TEST(UIBlazonPortraits, NormalConditionIsOmitted) {
++    BlazonPortraits::ConditionText text = BlazonPortraits::conditionText(CONDITION_GOOD, "Good");
++
++    EXPECT_EQ(text.prefix, "");
++    EXPECT_EQ(text.suffix, "");
++}
++
++UNIT_TEST(UIBlazonPortraits, IncapacitatingConditionsComeFirst) {
++    for (Condition condition : {CONDITION_SLEEP, CONDITION_UNCONSCIOUS, CONDITION_DEAD, CONDITION_ERADICATED}) {
++        BlazonPortraits::ConditionText text = BlazonPortraits::conditionText(condition, "condition");
++        EXPECT_EQ(text.prefix, "condition, ");
++        EXPECT_EQ(text.suffix, "");
++    }
++}
++
++UNIT_TEST(UIBlazonPortraits, OtherConditionsComeLast) {
++    for (Condition condition : {CONDITION_POISON_WEAK, CONDITION_PETRIFIED}) {
++        BlazonPortraits::ConditionText text = BlazonPortraits::conditionText(condition, "condition");
++        EXPECT_EQ(text.prefix, "");
++        EXPECT_EQ(text.suffix, ", condition");
++    }
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index a35ff84..1d566bc 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -1,5 +1,6 @@
+ #include "UIBlazon.h"
+ #include "UIBlazonPartyCreation.h"
++#include "UIBlazonPortraits.h"
+ 
+ #include <fcntl.h>
+ #include <sys/socket.h>
+@@ -52,6 +53,8 @@ constexpr const char *kPartyCreationStateCollectionKind = "mm7.party_creation.ch
+ constexpr const char *kPartyCreationEntryCollectionKind = "mm7.party_creation.entry.state";
+ constexpr const char *kPartyCreationFocusCollectionKind = "mm7.party_creation.focus.state";
+ constexpr const char *kPartyCreationChangeCollectionKind = "mm7.party_creation.change.state";
++constexpr const char *kPortraitVitalsCollectionKind = "mm7.portrait_vitals.state";
++constexpr const char *kPortraitSelectionVitalsCollectionKind = "mm7.portrait_selection_vitals.state";
+ constexpr const char *kSubjectId = "mm7/pointer";
+ constexpr const char *kGameSubjectId = "mm7/game";
+ constexpr const char *kPartyCreationSubjectId = "mm7/party-creation";
+@@ -330,7 +333,7 @@ std::string BlazonBridge::stripFontCodes(std::string_view text) {
+ void BlazonBridge::observeStatus(std::string_view text) {
+     if (!_enabled)
+         return;
+-    std::string utf8 = gameTextToUtf8(text);
++    std::string utf8 = _portraitHoverSlot >= 0 ? std::string() : gameTextToUtf8(text);
+     if (utf8 == _currentText && (_currentInstance != 0 || utf8.empty()))
+         return;
+     if (_currentInstance != 0)
+@@ -1023,6 +1026,115 @@ void BlazonBridge::endPartyCreation() {
+     _partyCreationChangeOperations.clear();
+ }
+ 
++bool BlazonBridge::emitPortraitVitals(int characterSlot, const std::string &instance,
++                                      const char *lifetimeKind, const char *collectionKind,
++                                      const char *hook, std::string *operations) {
++    Character &character = pParty->pCharacters[characterSlot];
++    Condition condition = character.GetMajorConditionIdx();
++    std::string conditionName = gameTextToUtf8(localization->characterConditionName(condition));
++    BlazonPortraits::ConditionText conditionText = BlazonPortraits::conditionText(condition, conditionName);
++    std::string characterName = gameTextToUtf8(character.name);
++    std::string lineStart = conditionText.prefix + characterName;
++    std::string lineEnd = std::to_string(character.GetMaxMana()) + conditionText.suffix;
++    std::string collection = instance + "/vitals";
++    std::string subjectId = "mm7/party/character/slot/" + std::to_string(characterSlot + 1);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, lifetimeKind, subjectId, "line_start",
++                                   "Character::name and optional leading major condition", hook, lineStart));
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId.c_str(), "health",
++                               "Character::GetHealth", hook,
++                               Json{{"type", "integer"}, {"integer", character.GetHealth()},
++                                    {"display", std::to_string(character.GetHealth())}}));
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId.c_str(), "health_max",
++                               "Character::GetMaxHealth", hook,
++                               Json{{"type", "integer"}, {"integer", character.GetMaxHealth()},
++                                    {"display", std::to_string(character.GetMaxHealth())}}));
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId.c_str(), "mana",
++                               "Character::GetMana", hook,
++                               Json{{"type", "integer"}, {"integer", character.GetMana()},
++                                    {"display", std::to_string(character.GetMana())}}));
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId.c_str(), "mana_max",
++                               "Character::GetMaxMana", hook,
++                               Json{{"type", "integer"}, {"integer", character.GetMaxMana()},
++                                    {"display", std::to_string(character.GetMaxMana())}}));
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId.c_str(), "condition",
++                               "Character::GetMajorConditionIdx and Localization::characterConditionName", hook,
++                               Json{{"type", "enum"}, {"code", std::to_string(std::to_underlying(condition))},
++                                    {"display", conditionName}}));
++    fields.push_back(makeTextField(instance, collection, lifetimeKind, subjectId, "line_end",
++                                   "Character::GetMaxMana and optional trailing major condition", hook, lineEnd));
++    std::string next = makeCollection(_sourceRun, instance, collection, lifetimeKind, collectionKind,
++                                      subjectId, "character", "Party::pCharacters",
++                                      characterName, hook, std::move(fields));
++    if (!sendTransaction(next))
++        return false;
++    *operations = std::move(next);
++    return true;
++}
++
++void BlazonBridge::observePortraitHover(const GUIWindow &window, bool visible) {
++    if (!_enabled)
++        return;
++    int characterSlot = -1;
++    if (visible) {
++        Pointi pointer = EngineIocContainer::ResolveMouse()->position();
++        for (GUIButton *button : window.vButtons) {
++            if (button->uButtonType == BUTTON_TYPE_CHARACTER && button->msg == UIMSG_SelectCharacter &&
++                button->Contains(pointer)) {
++                characterSlot = static_cast<int>(button->msg_param) - 1;
++                break;
++            }
++        }
++    }
++    if (characterSlot == _portraitHoverSlot) {
++        if (_portraitHoverInstance != 0 && _portraitHoverOperations.empty()) {
++            emitPortraitVitals(characterSlot, "mm7/portrait-hover/" + std::to_string(_portraitHoverInstance),
++                               "portrait_hover_instance", kPortraitVitalsCollectionKind,
++                               "Engine::DrawGUI", &_portraitHoverOperations);
++        }
++        return;
++    }
++    endPortraitHover();
++    _portraitHoverSlot = characterSlot;
++    if (characterSlot < 0)
++        return;
++    _portraitHoverInstance = ++_instanceSequence;
++    emitPortraitVitals(characterSlot, "mm7/portrait-hover/" + std::to_string(_portraitHoverInstance),
++                       "portrait_hover_instance", kPortraitVitalsCollectionKind,
++                       "Engine::DrawGUI", &_portraitHoverOperations);
++}
++
++void BlazonBridge::endPortraitHover() {
++    if (_portraitHoverInstance != 0) {
++        endLifetime("portrait_hover_instance",
++                    "mm7/portrait-hover/" + std::to_string(_portraitHoverInstance));
++    }
++    _portraitHoverInstance = 0;
++    _portraitHoverSlot = -1;
++    _portraitHoverOperations.clear();
++}
++
++void BlazonBridge::observePortraitSelection(int characterSlot) {
++    if (!_enabled)
++        return;
++    assert(characterSlot >= 0 && characterSlot < pParty->pCharacters.size());
++    endPortraitSelection();
++    _portraitSelectionInstance = ++_instanceSequence;
++    emitPortraitVitals(characterSlot,
++                       "mm7/portrait-selection/" + std::to_string(_portraitSelectionInstance),
++                       "portrait_selection_instance", kPortraitSelectionVitalsCollectionKind,
++                       "GameUI_OnPlayerPortraitLeftClick", &_portraitSelectionOperations);
++}
++
++void BlazonBridge::endPortraitSelection() {
++    if (_portraitSelectionInstance != 0) {
++        endLifetime("portrait_selection_instance",
++                    "mm7/portrait-selection/" + std::to_string(_portraitSelectionInstance));
++    }
++    _portraitSelectionInstance = 0;
++    _portraitSelectionOperations.clear();
++}
++
+ void BlazonBridge::observePopupHold(bool holding) {
+     if (!_enabled)
+         return;
+@@ -1191,6 +1303,8 @@ bool BlazonBridge::sendResync() {
+     appendOperations(operations, _partyCreationEntryOperations);
+     appendOperations(operations, _partyCreationFocusOperations);
+     appendOperations(operations, _partyCreationChangeOperations);
++    appendOperations(operations, _portraitHoverOperations);
++    appendOperations(operations, _portraitSelectionOperations);
+     if (operations.empty())
+         return true;
+     return sendTransactionDatagram(operations.dump(-1, ' ', false, Json::error_handler_t::replace), true);
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index f2578a1..56aa6ec 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -18,10 +18,9 @@ class GUIWindow;
+  * semantic pieces (schema blazon.semantic-pieces/draft-1) exactly as the
+  * ScummVM Xeen bridge does. It never speaks and never reads game input.
+  *
+- * Scopes so far: the text under the pointer, observed once per frame at the
+- * status bar, and the right-click popup, captured from the strings the popup
+- * draws while the button is held. Both are string chokepoints. Identity from
+- * the hover resolver and the popup composers comes next.
++ * Most scopes capture strings from the status bar and popup composers.
++ * Party creation and portrait vitals instead emit typed identity and values
++ * directly from game state and localization tables.
+  */
+ class BlazonBridge {
+  public:
+@@ -116,6 +115,23 @@ class BlazonBridge {
+     void observePartyCreation(GUIWindow &window);
+     void endPartyCreation();
+ 
++    /**
++     * Observes the party portrait under the pointer once per HUD frame. A
++     * portrait entry begins one vitals instance. Leaving or entering another
++     * portrait ends it. Character changes within an instance stay silent.
++     *
++     * @param window                    Window holding the portrait buttons.
++     * @param visible                   Whether the portrait HUD is visible.
++     */
++    void observePortraitHover(const GUIWindow &window, bool visible);
++
++    /**
++     * Announces a character selected through a portrait button or its key.
++     *
++     * @param characterSlot             Zero-based character slot.
++     */
++    void observePortraitSelection(int characterSlot);
++
+     /**
+      * Explicit Blazon command from a key press.
+      *
+@@ -185,6 +201,11 @@ class BlazonBridge {
+     bool emitPartyCreationEntry(const PartyCreationState &state);
+     bool emitPartyCreationFocus(const PartyCreationFocus &focus);
+     bool emitPartyCreationChange(const std::string &text);
++    bool emitPortraitVitals(int characterSlot, const std::string &instance,
++                            const char *lifetimeKind, const char *collectionKind,
++                            const char *hook, std::string *operations);
++    void endPortraitHover();
++    void endPortraitSelection();
+ 
+     std::string _socketPath;
+     std::string _sourceRun;
+@@ -251,6 +272,13 @@ class BlazonBridge {
+     std::string _partyCreationFocusOperations;
+     std::string _partyCreationChangeOperations;
+ 
++    uint64_t _portraitHoverInstance = 0;
++    int _portraitHoverSlot = -1;
++    std::string _portraitHoverOperations;
++
++    uint64_t _portraitSelectionInstance = 0;
++    std::string _portraitSelectionOperations;
++
+     void sendHeartbeat();
+ 
+     uint64_t _frame = 0;
+diff --git a/src/GUI/UI/UIBlazonPortraits.h b/src/GUI/UI/UIBlazonPortraits.h
+new file mode 100644
+index 0000000..6e76049
+--- /dev/null
++++ b/src/GUI/UI/UIBlazonPortraits.h
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <string>
++#include <string_view>
++
++#include "Engine/Objects/CharacterEnums.h"
++
++namespace BlazonPortraits {
++
++struct ConditionText {
++    std::string prefix;
++    std::string suffix;
++};
++
++inline ConditionText conditionText(Condition condition, std::string_view name) {
++    if (condition == CONDITION_GOOD)
++        return {};
++    static constexpr std::array first = {
++        CONDITION_SLEEP,
++        CONDITION_UNCONSCIOUS,
++        CONDITION_DEAD,
++        CONDITION_ERADICATED,
++    };
++    if (std::find(first.begin(), first.end(), condition) != first.end())
++        return {std::string(name) + ", ", {}};
++    return {{}, ", " + std::string(name)};
++}
++
++}  // namespace BlazonPortraits
+diff --git a/src/GUI/UI/UIGame.cpp b/src/GUI/UI/UIGame.cpp
+index 7e1dc6d..2f395e0 100644
+--- a/src/GUI/UI/UIGame.cpp
++++ b/src/GUI/UI/UIGame.cpp
+@@ -45,6 +45,7 @@
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/UI/Books/LloydsBook.h"
+ #include "GUI/UI/Books/TownPortalBook.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/UICharacter.h"
+ #include "GUI/UI/UIHouses.h"
+ #include "GUI/UI/UIStatusBar.h"
+@@ -564,6 +565,12 @@ void GUIWindow_GameOptions::Update() {
+ }
+ 
+ void GameUI_OnPlayerPortraitLeftClick(int uPlayerID) {
++    auto selectCharacter = [uPlayerID] {
++        bool changed = !pParty->hasActiveCharacter() || pParty->activeCharacterIndex() != uPlayerID;
++        pParty->setActiveCharacterIndex(uPlayerID);
++        if (changed)
++            BlazonBridge::instance().observePortraitSelection(uPlayerID - 1);
++    };
+     Character *player = &pParty->pCharacters[uPlayerID - 1];
+     if (pParty->pPickedItem.itemId != ITEM_NULL) {
+         if (std::optional<Pointi> pos = player->inventory.findSpace(pParty->pPickedItem)) {
+@@ -586,7 +593,7 @@ void GameUI_OnPlayerPortraitLeftClick(int uPlayerID) {
+                     return;
+                 }
+ 
+-                pParty->setActiveCharacterIndex(uPlayerID);
++                selectCharacter();
+                 return;
+             }
+             pGUIWindow_CurrentMenu = std::make_unique<GUIWindow_CharacterRecord>(pParty->activeCharacterIndex(), SCREEN_CHARACTERS);
+@@ -608,28 +615,28 @@ void GameUI_OnPlayerPortraitLeftClick(int uPlayerID) {
+         if (player->timeToRecovery) {
+             return;
+         }
+-        pParty->setActiveCharacterIndex(uPlayerID);
++        selectCharacter();
+         return;
+     }
+     if (current_screen_type != SCREEN_HOUSE) {
+         if (current_screen_type == SCREEN_SHOP_INVENTORY || current_screen_type == SCREEN_CHEST_INVENTORY) {
+-            pParty->setActiveCharacterIndex(uPlayerID);
++            selectCharacter();
+             return;
+         }
+         if (current_screen_type != SCREEN_CHEST_INVENTORY) {
+-            pParty->setActiveCharacterIndex(uPlayerID);
++            selectCharacter();
+             return;
+         }
+         if (pParty->activeCharacterIndex() == uPlayerID) {
+             current_character_screen_window = WINDOW_CharacterWindow_Inventory;
+             current_screen_type = SCREEN_CHEST_INVENTORY;
+-            pParty->setActiveCharacterIndex(uPlayerID);
++            selectCharacter();
+             return;
+         }
+         if (player->timeToRecovery) {
+             return;
+         }
+-        pParty->setActiveCharacterIndex(uPlayerID);
++        selectCharacter();
+         return;
+     }
+     if (window_SpeakInHouse->keyboard_input_status == WINDOW_INPUT_IN_PROGRESS) {
+@@ -637,7 +644,7 @@ void GameUI_OnPlayerPortraitLeftClick(int uPlayerID) {
+     }
+ 
+     if (pParty->activeCharacterIndex() != uPlayerID) {
+-        pParty->setActiveCharacterIndex(uPlayerID);
++        selectCharacter();
+         return;
+     }
+ 
+-- 
+2.50.1
+

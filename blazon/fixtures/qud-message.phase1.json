@@ -1,0 +1,247 @@
+[
+ {
+  "type": "heartbeat",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "uptime_seconds": 12,
+  "frame": 720,
+  "screen": "Stage",
+  "transactions_sent": 0,
+  "raw_draws_sent": 0,
+  "inputs_sent": 0
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRLCore",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/message/1/state",
+     "kind": "qud.message.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "message_instance",
+      "id": "qud/message/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/message/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "message_instance",
+       "id": "qud/message/1"
+      },
+      "origin": "MessageQueue.Messages",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/message/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "You hit the bloody plated knollworm for 2 damage. The bloody plated knollworm takes 1 damage from bleeding. The bloody plated knollworm hits you for 2 damage.",
+       "display": "You hit the bloody plated knollworm for 2 damage. The bloody plated knollworm takes 1 damage from bleeding. The bloody plated knollworm hits you for 2 damage."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRLCore",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/message/2/state",
+     "kind": "qud.message.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "message_instance",
+      "id": "qud/message/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/message/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "message_instance",
+       "id": "qud/message/2"
+      },
+      "origin": "MessageQueue.Messages",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/message/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "You hit the bloody plated knollworm for 3 damage.",
+       "display": "You hit the bloody plated knollworm for 3 damage."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRLCore",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/message/2/state",
+     "kind": "qud.message.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "message_instance",
+      "id": "qud/message/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/message/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "message_instance",
+       "id": "qud/message/2"
+      },
+      "origin": "MessageQueue.Messages",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.Messages.MessageQueue.Add(string)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/message/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "You hit the bloody plated knollworm for 3 damage.",
+       "display": "You hit the bloody plated knollworm for 3 damage."
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

@@ -1,0 +1,71 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.coating",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.coating",
+    "collection_kind": "qud.coating.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "speck-0916, Patrick's ask of 2026-09-16 (qud:finding-20260917-er7u): 'slimy, no longer slimy, etc can all be in the same pool hence interrupt one another they stack a lot'",
+      "basis": "the player's liquid coatings, entire: the effects the ability bar would list whose type is LiquidCovered, LiquidStained or Wading (BlazonConditions.IsCoating - by the effect's own type, never its English text, because a covering is named for its liquid mixture and 'slimy wet' becomes 'bloody slimy wet' as the mixture changes). Read in the same poll as the ordinary conditions, on the Stage every ten ticker frames through the game's singleton task queue, seeded silently on the first read of a player or a new body, and emitted only when the set of coatings changed, the next instance displacing the last without an explicit end",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonConditions.cs IsCoating and ComposeCoating; repos/qud/decomp/XRL.World.Effects/LiquidCovered.cs:113-119 (GetDescription is LiquidVolume.SmearedName), LiquidStained.cs:85-96 (StainedName, null while concealed by a covering), Wading.cs:36-39"
+        },
+        {
+          "kind": "live-smoke",
+          "record": "journal session:20260916T132032.843172Z:68e03b2cb66a4fb68db6f5aaa37936e7, 2026-09-17T00:26:18-28Z: fifteen condition utterances in ten seconds, all of them coverings, stains and wading arriving and leaving between steps"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Coating",
+        "provenance": {
+          "author": "speck-0916",
+          "basis": "BlazonConditions.ComposeCoating (mirrored as compose_coating): every coating the player carries now, in the effect list's order, comma-separated, markup stripped; or 'No liquid coatings; not wading.' when none remain, independent of any superseded intermediate removal. The whole state, not the change to it - the announcement that survives a replacement has to state the state by itself",
+          "context": "composed coating state",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonConditions.cs ComposeCoating"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "coating.change",
+    "trigger": "automatic",
+    "command": "coating",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "supplant",
+    "category": "coating",
+    "provenance": {
+      "author": "speck-0916, Patrick's ask of 2026-09-16",
+      "basis": "its own category, holding only the coatings, and supplant within it: the newest coating replaces the earlier one queued or mid-speech and nothing else, so a shoreline step's fifteen changes in ten seconds speak as the latest state instead of stacking. It cuts nothing outside its category - a bleeding or hunger change (category condition), a turn's log batch, a step name, a popup and a conversation all keep their place - and no other category's supplant reaches it, because the message stream supplants in 'log' and the step name in 'position'. Occurrences are deliberately not retained, the opposite of the condition stream: a coating replaced before it evaluates records superseded and stays silent, which is safe only because every body is the whole coating state. The voice's command is not the read key's, so a stale coating never answers F4",
+      "context": "player coating state",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "journal session:20260916T132032.843172Z:68e03b2cb66a4fb68db6f5aaa37936e7, 2026-09-17T00:25-00:34Z: wading/slimy/wet/bloody changes arriving tenths of a second apart while bleeding and hunger shared the same stream"
+        }
+      ]
+    }
+  }
+}

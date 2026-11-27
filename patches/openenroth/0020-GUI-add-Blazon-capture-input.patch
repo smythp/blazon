@@ -1,0 +1,60 @@
+From f4d82e1236ebeca7d36cb250867fb9a79fd59a48 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 12:40:01 -0400
+Subject: [PATCH] GUI: add Blazon capture input
+
+Send an F1 capture command with the current screen so the runtime can save and flag the state from the key press. Include the screen on every input command to keep explicit actions self-contained.
+---
+ src/Application/GameWindowHandler.cpp | 9 ++++++---
+ src/GUI/UI/UIBlazon.cpp               | 1 +
+ src/GUI/UI/UIBlazon.h                 | 2 +-
+ 3 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/src/Application/GameWindowHandler.cpp b/src/Application/GameWindowHandler.cpp
+index 3b73572..5aa1abe 100644
+--- a/src/Application/GameWindowHandler.cpp
++++ b/src/Application/GameWindowHandler.cpp
+@@ -289,9 +289,12 @@ void GameWindowHandler::OnKey(PlatformKey key) {
+     if (!keyboardInputHandler || !keyboardActionMapping)
+         return;
+ 
+-    // Blazon keys are fixed for now. F3 stops speech, F4 reads what is under the
+-    // pointer, F6 flags this moment for later analysis.
+-    if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F3) {
++    // Blazon keys are fixed for now. F1 captures the current state, F3 stops speech,
++    // F4 reads what is under the pointer, F6 flags this moment for later analysis.
++    if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F1) {
++        BlazonBridge::instance().sendInput("capture");
++        return;
++    } else if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F3) {
+         BlazonBridge::instance().sendInput("stop");
+         return;
+     } else if (BlazonBridge::instance().enabled() && key == PlatformKey::KEY_F4) {
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 09c55e0..8c19636 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -693,6 +693,7 @@ void BlazonBridge::sendInput(const char *action) {
+         {"type", "input"},
+         {"action", action},
+         {"source_run", _sourceRun},
++        {"screen", static_cast<int>(current_screen_type)},
+         {"input_id", _sourceRun + ":input:" + std::to_string(sequence)},
+     };
+     if (sendDatagram(input.dump()))
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 4ce8836..d3f2f03 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -107,7 +107,7 @@ class BlazonBridge {
+     /**
+      * Explicit Blazon command from a key press.
+      *
+-     * @param action                    "stop" or "read_collection".
++     * @param action                    "capture", "stop", "read_collection" or "mark".
+      */
+     void sendInput(const char *action);
+ 
+-- 
+2.50.1
+

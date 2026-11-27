@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.vitals",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.vitals",
+    "collection_kind": "qud.vitals.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9), Patrick's ask of 2026-09-09 for standard GUI reading",
+      "basis": "one press of the vitals key (F10): the top bar's numbers as the mod composes them from the same typed player state PlayerStatusBar renders - hit points, level and experience toward the next level, hunger and thirst words, temperature, carried weight and drams, quickness, move speed, armor, dodge, mental armor, the zone, the calendar. Each press is a new instance replacing the last",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonStatus.cs; the key is a UI-layer command polled by BlazonTicker.PollCommands like F7"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Vitals",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "BlazonStatus.ComposeVitals: sentences joined with periods, every number from GameObject stats (hitpoints, Stat Level/XP/Speed/MoveSpeed/AV/DV/MA, Leveler.GetXPForLevel, Stomach.FoodStatus/WaterStatus, Physics.Temperature, GetCarriedWeight/GetMaxCarriedWeight/GetFreeDrams, CurrentZone.DisplayName, Calendar)",
+          "context": "composed readout",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PlayerStatusBar.cs:321-451 (vitals); XRL.UI.Framework/NavigationController.cs:270-287 GetMenuOptions and Qud.UI/AbilityBar.cs:334 (hints)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "vitals.readout",
+    "trigger": "automatic",
+    "command": "vitals",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "status",
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9)",
+      "basis": "spoken at once and whole: the listener asked for it, so it interrupts whatever was speaking and the stop key cuts it. The voice's command is not the read key's, so a stale readout never answers F4",
+      "context": "on-demand readout",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09 pairing: Patrick asked how he knows his abilities and for a hints key like the screens' bottom legend"
+        }
+      ]
+    }
+  }
+}

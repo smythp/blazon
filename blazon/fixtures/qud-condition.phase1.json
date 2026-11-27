@@ -1,0 +1,237 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/condition/1/state",
+     "kind": "qud.condition.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "condition_instance",
+      "id": "qud/condition/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/condition/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "condition_instance",
+       "id": "qud/condition/1"
+      },
+      "origin": "BlazonConditions.ComposeChanges",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/condition/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Wet",
+       "display": "Wet"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/condition/2/state",
+     "kind": "qud.condition.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "condition_instance",
+      "id": "qud/condition/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/condition/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "condition_instance",
+       "id": "qud/condition/2"
+      },
+      "origin": "BlazonConditions.ComposeChanges",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/condition/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "no longer Wet, Hungry",
+       "display": "no longer Wet, Hungry"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/condition/2/state",
+     "kind": "qud.condition.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "condition_instance",
+      "id": "qud/condition/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/condition/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "condition_instance",
+       "id": "qud/condition/2"
+      },
+      "origin": "BlazonConditions.ComposeChanges",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/condition/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "no longer Wet, Hungry",
+       "display": "no longer Wet, Hungry"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

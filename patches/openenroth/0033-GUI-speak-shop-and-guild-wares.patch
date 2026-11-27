@@ -1,0 +1,668 @@
+From 7934e267bba76d2c26f29ea6b919c969de3b943e Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 18:15:30 -0400
+Subject: [PATCH] GUI: speak shop and guild wares
+
+---
+ src/GUI/UI/Houses/MagicGuild.cpp |  30 ++++++
+ src/GUI/UI/Houses/Shops.cpp      | 110 ++++++++++++++++++++++
+ src/GUI/UI/Tests/UIBlazon_ut.cpp |  40 ++++++++
+ src/GUI/UI/UIBlazon.cpp          | 151 ++++++++++++++++++++++++++++++-
+ src/GUI/UI/UIBlazon.h            |  59 ++++++++++++
+ 5 files changed, 387 insertions(+), 3 deletions(-)
+
+diff --git a/src/GUI/UI/Houses/MagicGuild.cpp b/src/GUI/UI/Houses/MagicGuild.cpp
+index 0193e27..68c7ab5 100644
+--- a/src/GUI/UI/Houses/MagicGuild.cpp
++++ b/src/GUI/UI/Houses/MagicGuild.cpp
+@@ -10,6 +10,8 @@
+ #include "Engine/Graphics/Image.h"
+ #include "Engine/Localization.h"
+ #include "Engine/Objects/Item.h"
++#include "Engine/Spells/SpellEnumFunctions.h"
++#include "Engine/Spells/Spells.h"
+ #include "Engine/Tables/ItemTable.h"
+ #include "Engine/Tables/MerchantTable.h"
+ #include "Engine/Party.h"
+@@ -21,6 +23,7 @@
+ #include "GUI/GUIButton.h"
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/UI/UIStatusBar.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/Houses/Shops.h"
+ 
+ #include "Media/Audio/AudioPlayer.h"
+@@ -100,6 +103,27 @@ static constexpr IndexedArray<Mastery, HOUSE_FIRST_MAGIC_GUILD, HOUSE_LAST_MAGIC
+     {HOUSE_DARK_GUILD_PIT,              MASTERY_GRANDMASTER}
+ };
+ 
++static BlazonWare blazonGuildWare(Item &item, HouseId houseId) {
++    SpellId spell = spellForSpellbook(item.itemId);
++    BlazonWare result;
++    result.name = item.GetDisplayName();
++    result.price = PriceCalculator::itemBuyingPriceForPlayer(
++        &pParty->activeCharacter(), item.GetValue(), houseTable[houseId].fPriceMultiplier);
++    result.spellName = pSpellStats->pInfos[spell].name;
++    result.schoolName = localization->spellSchoolName(magicSchoolForSpell(spell));
++    return result;
++}
++
++static std::vector<BlazonWare> blazonGuildShelf(HouseId houseId, int count) {
++    std::vector<BlazonWare> result;
++    for (int i = 0; i < count; ++i) {
++        Item &item = pParty->spellBooksInGuilds[houseId][i];
++        if (item.itemId != ITEM_NULL)
++            result.push_back(blazonGuildWare(item, houseId));
++    }
++    return result;
++}
++
+ void GUIWindow_MagicGuild::mainDialogue() {
+     Recti working_window = this->frameRect;
+     working_window.x = SIDE_TEXT_BOX_POS_X;
+@@ -167,6 +191,9 @@ void GUIWindow_MagicGuild::buyBooksDialogue() {
+     }
+ 
+     if (checkIfPlayerCanInteract()) {
++        BlazonBridge::instance().observeHouseWares(
++            blazonGuildShelf(houseId(), itemAmountInShop[buildingType()]),
++            "GUIWindow_MagicGuild::buyBooksDialogue");
+         int itemcount = 0;
+         for (int i = 0; i < itemAmountInShop[buildingType()]; ++i) {
+             if (pParty->spellBooksInGuilds[houseId()][i].itemId != ITEM_NULL)
+@@ -200,6 +227,9 @@ void GUIWindow_MagicGuild::buyBooksDialogue() {
+ 
+                 if (pt.x >= testpos && pt.x <= testpos + (shop_ui_items_in_store[testx]->width())) {
+                     if ((pt.y >= 90 && pt.y <= (90 + (shop_ui_items_in_store[testx]->height()))) || (pt.y >= 250 && pt.y <= (250 + (shop_ui_items_in_store[testx]->height())))) {
++                        BlazonBridge::instance().observeHouseWare(
++                            blazonGuildWare(*item, houseId()),
++                            "GUIWindow_MagicGuild::buyBooksDialogue");
+                         MerchantPhrase phrase = pParty->activeCharacter().SelectPhrasesTransaction(item, HOUSE_TYPE_MAGIC_SHOP, houseId(), SHOP_SCREEN_BUY);
+                         std::string str = BuildDialogueString(pMerchantsBuyPhrases[phrase], pParty->activeCharacterIndex() - 1, houseNpcs[currentHouseNpc].npc, item, houseId(), SHOP_SCREEN_BUY);
+                         int textHeight = assets->pFontArrus->CalcTextHeight(str, working_window.w, 0);
+diff --git a/src/GUI/UI/Houses/Shops.cpp b/src/GUI/UI/Houses/Shops.cpp
+index 0292285..34f5bb8 100644
+--- a/src/GUI/UI/Houses/Shops.cpp
++++ b/src/GUI/UI/Houses/Shops.cpp
+@@ -15,6 +15,8 @@
+ #include "Engine/Localization.h"
+ #include "Engine/MapInfo.h"
+ #include "Engine/Objects/Item.h"
++#include "Engine/Spells/SpellEnumFunctions.h"
++#include "Engine/Spells/Spells.h"
+ #include "Engine/Party.h"
+ #include "Engine/PriceCalculator.h"
+ #include "Engine/Random/Random.h"
+@@ -26,6 +28,7 @@
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/UI/ItemGrid.h"
+ #include "GUI/UI/UIHouses.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/UIStatusBar.h"
+ 
+ #include "Io/Mouse.h"
+@@ -34,6 +37,71 @@
+ 
+ #include "Utility/IndexedArray.h"
+ 
++static BlazonWare blazonShopWare(Item &item, HouseId houseId, BlazonWareAction action) {
++    BlazonWare result;
++    result.name = item.GetDisplayName();
++    result.action = action;
++
++    bool service = action == BlazonWareAction::BLAZON_WARE_ACTION_SELL ||
++                   action == BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY ||
++                   action == BlazonWareAction::BLAZON_WARE_ACTION_REPAIR;
++    if (service && !item.canSellRepairIdentifyAt(houseId)) {
++        result.action = BlazonWareAction::BLAZON_WARE_ACTION_UNAVAILABLE;
++    } else if (action == BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY && item.IsIdentified()) {
++        result.action = BlazonWareAction::BLAZON_WARE_ACTION_ALREADY_IDENTIFIED;
++    } else if (action == BlazonWareAction::BLAZON_WARE_ACTION_REPAIR && !item.IsBroken()) {
++        result.action = BlazonWareAction::BLAZON_WARE_ACTION_NO_REPAIR_NEEDED;
++    }
++
++    float multiplier = houseTable[houseId].fPriceMultiplier;
++    switch (result.action) {
++      case BlazonWareAction::BLAZON_WARE_ACTION_BUY:
++        result.price = PriceCalculator::itemBuyingPriceForPlayer(&pParty->activeCharacter(), item.GetValue(), multiplier);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_SELL:
++        result.price = PriceCalculator::itemSellingPriceForPlayer(&pParty->activeCharacter(), item, multiplier);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY:
++        result.price = PriceCalculator::itemIdentificationPriceForPlayer(&pParty->activeCharacter(), multiplier);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_REPAIR:
++        result.price = PriceCalculator::itemRepairPriceForPlayer(&pParty->activeCharacter(), item.GetValue(), multiplier);
++        break;
++      default:
++        break;
++    }
++
++    if (isSpellbook(item.itemId)) {
++        SpellId spell = spellForSpellbook(item.itemId);
++        result.spellName = pSpellStats->pInfos[spell].name;
++        result.schoolName = localization->spellSchoolName(magicSchoolForSpell(spell));
++    }
++    return result;
++}
++
++static std::vector<BlazonWare> blazonShopShelf(std::array<Item, 12> &items, int count,
++                                               HouseId houseId, BlazonWareAction action) {
++    std::vector<BlazonWare> result;
++    for (int i = 0; i < count; ++i) {
++        if (items[i].itemId != ITEM_NULL)
++            result.push_back(blazonShopWare(items[i], houseId, action));
++    }
++    return result;
++}
++
++static std::vector<BlazonWare> blazonInventoryShelf(HouseId houseId, BlazonWareAction action) {
++    std::vector<BlazonWare> result;
++    CharacterInventory &inventory = pParty->activeCharacter().inventory;
++    for (int y = 0; y < inventory.gridSize().h; ++y) {
++        for (int x = 0; x < inventory.gridSize().w; ++x) {
++            InventoryEntry entry = inventory.entry(Pointi(x, y));
++            if (entry && entry.geometry().topLeft() == Pointi(x, y))
++                result.push_back(blazonShopWare(*entry, houseId, action));
++        }
++    }
++    return result;
++}
++
+ struct ITEM_VARIATION {
+     ItemTreasureLevel treasureLevel;
+     std::array<RandomItemType, 4> itemClass;
+@@ -284,6 +352,9 @@ void GUIWindow_Shop::sellDialogue() {
+ 
+     if (checkIfPlayerCanInteract()) {
+         engine->_statusBar->drawForced(localization->str(LSTR_SELECT_THE_ITEM_TO_SELL), colorTable.White);
++        BlazonBridge::instance().observeHouseWares(
++            blazonInventoryShelf(houseId(), BlazonWareAction::BLAZON_WARE_ACTION_SELL),
++            "GUIWindow_Shop::sellDialogue");
+ 
+         Pointi pt = mouse->position();
+         if (pt.x <= 13 || pt.x >= 462)
+@@ -292,6 +363,9 @@ void GUIWindow_Shop::sellDialogue() {
+         Pointi gridPos = mapToInventoryGrid(pt, Pointi(14, 17));
+ 
+         if (InventoryEntry entry = pParty->activeCharacter().inventory.entry(gridPos)) {
++            BlazonBridge::instance().observeHouseWare(
++                blazonShopWare(*entry, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_SELL),
++                "GUIWindow_Shop::sellDialogue");
+             MerchantPhrase phrases_id = pParty->activeCharacter().SelectPhrasesTransaction(entry.get(), buildingType(), houseId(), SHOP_SCREEN_SELL);
+             std::string str = BuildDialogueString(pMerchantsSellPhrases[phrases_id], pParty->activeCharacterIndex() - 1, houseNpcs[currentHouseNpc].npc, entry.get(), houseId(), SHOP_SCREEN_SELL);
+             int vertMargin = (SIDE_TEXT_BOX_BODY_TEXT_HEIGHT - assets->pFontArrus->CalcTextHeight(str, dialogwin.w, 0)) / 2 + SIDE_TEXT_BOX_BODY_TEXT_OFFSET;
+@@ -310,6 +384,9 @@ void GUIWindow_Shop::identifyDialogue() {
+ 
+     if (checkIfPlayerCanInteract()) {
+         engine->_statusBar->drawForced(localization->str(LSTR_SELECT_THE_ITEM_TO_IDENTIFY), colorTable.White);
++        BlazonBridge::instance().observeHouseWares(
++            blazonInventoryShelf(houseId(), BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY),
++            "GUIWindow_Shop::identifyDialogue");
+ 
+         Pointi pt = EngineIocContainer::ResolveMouse()->position();
+         if (pt.x <= 13 || pt.x >= 462)
+@@ -319,6 +396,9 @@ void GUIWindow_Shop::identifyDialogue() {
+ 
+         if (InventoryEntry entry = pParty->activeCharacter().inventory.entry(gridPos)) {
+             Item *item = entry.get();
++            BlazonBridge::instance().observeHouseWare(
++                blazonShopWare(*item, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY),
++                "GUIWindow_Shop::identifyDialogue");
+ 
+             std::string str;
+             if (!item->IsIdentified()) {
+@@ -345,6 +425,9 @@ void GUIWindow_Shop::repairDialogue() {
+ 
+     if (checkIfPlayerCanInteract()) {
+         engine->_statusBar->drawForced(localization->str(LSTR_SELECT_THE_ITEM_TO_REPAIR), colorTable.White);
++        BlazonBridge::instance().observeHouseWares(
++            blazonInventoryShelf(houseId(), BlazonWareAction::BLAZON_WARE_ACTION_REPAIR),
++            "GUIWindow_Shop::repairDialogue");
+ 
+         Pointi pt = mouse->position();
+         if (pt.x <= 13 || pt.x >= 462)
+@@ -356,6 +439,10 @@ void GUIWindow_Shop::repairDialogue() {
+         if (!entry)
+             return;
+ 
++        BlazonBridge::instance().observeHouseWare(
++            blazonShopWare(*entry, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_REPAIR),
++            "GUIWindow_Shop::repairDialogue");
++
+         if (entry->flags & ITEM_BROKEN) {
+             Item *item = entry.get();
+             MerchantPhrase phrases_id = pParty->activeCharacter().SelectPhrasesTransaction(item, buildingType(), houseId(), SHOP_SCREEN_REPAIR);
+@@ -386,6 +473,10 @@ void GUIWindow_WeaponShop::shopWaresDialogue(bool isSpecial) {
+     }
+ 
+     if (checkIfPlayerCanInteract()) {
++        std::array<Item, 12> &items = isSpecial ? pParty->specialItemsInShops[houseId()] : pParty->standartItemsInShops[houseId()];
++        BlazonBridge::instance().observeHouseWares(
++            blazonShopShelf(items, 6, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++            "GUIWindow_WeaponShop::shopWaresDialogue");
+         int item_num = 0;
+         for (int i = 0; i < 6; ++i) {
+             item_num += (isSpecial ? pParty->specialItemsInShops[houseId()][i].itemId : pParty->standartItemsInShops[houseId()][i].itemId) != ITEM_NULL;
+@@ -414,6 +505,9 @@ void GUIWindow_WeaponShop::shopWaresDialogue(bool isSpecial) {
+ 
+                     if (pt.x >= testpos && pt.x < (testpos + (shop_ui_items_in_store[testx]->width()))) {
+                         if (pt.y >= weaponYPos[testx] + 30 && pt.y < (weaponYPos[testx] + 30 + (shop_ui_items_in_store[testx]->height()))) {
++                            BlazonBridge::instance().observeHouseWare(
++                                blazonShopWare(*item, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++                                "GUIWindow_WeaponShop::shopWaresDialogue");
+                             std::string str;
+                             if (!isStealingModeActive()) {
+                                 MerchantPhrase phrase = pParty->activeCharacter().SelectPhrasesTransaction(item, HOUSE_TYPE_WEAPON_SHOP, houseId(), SHOP_SCREEN_BUY);
+@@ -459,6 +553,10 @@ void GUIWindow_ArmorShop::shopWaresDialogue(bool isSpecial) {
+     }
+ 
+     if (checkIfPlayerCanInteract()) {
++        std::array<Item, 12> &items = isSpecial ? pParty->specialItemsInShops[houseId()] : pParty->standartItemsInShops[houseId()];
++        BlazonBridge::instance().observeHouseWares(
++            blazonShopShelf(items, 8, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++            "GUIWindow_ArmorShop::shopWaresDialogue");
+         int pItemCount = 0;
+         for (int i = 0; i < 6; ++i) {
+             pItemCount += (isSpecial ? pParty->specialItemsInShops[houseId()][i].itemId : pParty->standartItemsInShops[houseId()][i].itemId) != ITEM_NULL;
+@@ -501,6 +599,10 @@ void GUIWindow_ArmorShop::shopWaresDialogue(bool isSpecial) {
+                             (pt.y <= 98 && pt.y >= (98 - (shop_ui_items_in_store[testx]->height())))) {
+                             // y is 126 to 126 + height low or 98-height to 98
+ 
++                            BlazonBridge::instance().observeHouseWare(
++                                blazonShopWare(*item, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++                                "GUIWindow_ArmorShop::shopWaresDialogue");
++
+                             std::string str;
+                             if (!isStealingModeActive()) {
+                                 MerchantPhrase phrase = pParty->activeCharacter().SelectPhrasesTransaction(item, buildingType(), houseId(), SHOP_SCREEN_BUY);
+@@ -561,6 +663,10 @@ void GUIWindow_MagicAlchemyShop::shopWaresDialogue(bool isSpecial) {
+     }
+ 
+     if (checkIfPlayerCanInteract()) {
++        std::array<Item, 12> &items = isSpecial ? pParty->specialItemsInShops[houseId()] : pParty->standartItemsInShops[houseId()];
++        BlazonBridge::instance().observeHouseWares(
++            blazonShopShelf(items, 12, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++            "GUIWindow_MagicAlchemyShop::shopWaresDialogue");
+         int item_num = 0;
+ 
+         for (int i = 0; i < 12; ++i) {
+@@ -604,6 +710,10 @@ void GUIWindow_MagicAlchemyShop::shopWaresDialogue(bool isSpecial) {
+                             (pt.y <= 152 && pt.y >= (152 - (shop_ui_items_in_store[testx]->height())))) {
+                             // y is 152-h to 152 or 308-height to 308
+ 
++                            BlazonBridge::instance().observeHouseWare(
++                                blazonShopWare(*item, houseId(), BlazonWareAction::BLAZON_WARE_ACTION_BUY),
++                                "GUIWindow_MagicAlchemyShop::shopWaresDialogue");
++
+                             std::string str;
+                             if (!isStealingModeActive()) {
+                                 MerchantPhrase phrase = pParty->activeCharacter().SelectPhrasesTransaction(item, buildingType(), houseId(), SHOP_SCREEN_BUY);
+diff --git a/src/GUI/UI/Tests/UIBlazon_ut.cpp b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+index 57b7a7a..d0d3f46 100644
+--- a/src/GUI/UI/Tests/UIBlazon_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+@@ -15,3 +15,43 @@ UNIT_TEST(UIBlazon, ValidUtf8PassesThrough) {
+ 
+     EXPECT_EQ(BlazonBridge::stripFontCodes(utf8), utf8);
+ }
++
++UNIT_TEST(UIBlazon, BuyWareUsesItemNameAndCurrentPrice) {
++    BlazonWare ware = {.name = "Elven Saber", .price = 412};
++
++    EXPECT_EQ(BlazonBridge::houseWareLine(ware), "Elven Saber, 412 gold.");
++}
++
++UNIT_TEST(UIBlazon, SpellbookAddsSpellAndSchoolIdentity) {
++    BlazonWare ware = {
++        .name = "Spirit Lash Spellbook",
++        .price = 875,
++        .spellName = "Spirit Lash",
++        .schoolName = "Spirit",
++    };
++
++    EXPECT_EQ(BlazonBridge::houseWareLine(ware),
++              "Spirit Lash Spellbook. Spirit Lash, Spirit Magic, 875 gold.");
++}
++
++UNIT_TEST(UIBlazon, InventoryServicesNameTheirOffer) {
++    BlazonWare sell = {
++        .name = "Crude Longsword",
++        .price = 37,
++        .action = BlazonWareAction::BLAZON_WARE_ACTION_SELL,
++    };
++    BlazonWare identify = {
++        .name = "Unidentified Ring",
++        .price = 50,
++        .action = BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY,
++    };
++    BlazonWare repair = {
++        .name = "Broken Mace",
++        .price = 82,
++        .action = BlazonWareAction::BLAZON_WARE_ACTION_REPAIR,
++    };
++
++    EXPECT_EQ(BlazonBridge::houseWareLine(sell), "Crude Longsword, 37 gold offered.");
++    EXPECT_EQ(BlazonBridge::houseWareLine(identify), "Unidentified Ring, 50 gold to identify.");
++    EXPECT_EQ(BlazonBridge::houseWareLine(repair), "Broken Mace, 82 gold to repair.");
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 1d566bc..19b2e62 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -46,6 +46,8 @@ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
+ constexpr const char *kEventCollectionKind = "mm7.status_event.state";
+ constexpr const char *kHouseCollectionKind = "mm7.house.state";
+ constexpr const char *kHouseFocusCollectionKind = "mm7.house_focus.state";
++constexpr const char *kHouseWaresCollectionKind = "mm7.house_wares.state";
++constexpr const char *kHouseWareFocusCollectionKind = "mm7.house_ware_focus.state";
+ constexpr const char *kMessageCollectionKind = "mm7.message.state";
+ constexpr const char *kDialogueCollectionKind = "mm7.dialogue.state";
+ constexpr const char *kDialogueFocusCollectionKind = "mm7.dialogue_focus.state";
+@@ -448,6 +450,11 @@ void BlazonBridge::beginHouseFrame(int houseId, std::string_view houseName) {
+         _houseFocusOperations.clear();
+     }
+     _inHouseFrame = true;
++    _houseWaresSeenInFrame = false;
++    _houseWareSeenInFrame = false;
++    _houseFrameWares.clear();
++    _houseWaresHook.clear();
++    _houseWareFocusHook.clear();
+     _houseTitles.clear();
+     _houseBody.clear();
+ }
+@@ -456,8 +463,10 @@ void BlazonBridge::endHouseFrame(std::string_view focusedOption) {
+     if (!_inHouseFrame)
+         return;
+     _inHouseFrame = false;
+-    if (_houseTitles.empty())
++    if (_houseTitles.empty()) {
++        finishHouseWaresFrame();
+         return;
++    }
+     // houseDialogManager draws the building name first when the house table has one, then the
+     // proprietor, then the options. Matching the name rather than the position keeps a nameless
+     // house (and a map transition, which draws neither) from reading its proprietor as an option.
+@@ -472,8 +481,10 @@ void BlazonBridge::endHouseFrame(std::string_view focusedOption) {
+         appendSentence(heading, titles.front());
+         firstOption = 1;
+     }
+-    if (heading.empty())
++    if (heading.empty()) {
++        finishHouseWaresFrame();
+         return;
++    }
+     std::string options;
+     for (size_t i = firstOption; i < titles.size(); ++i) {
+         if (!options.empty())
+@@ -494,12 +505,15 @@ void BlazonBridge::endHouseFrame(std::string_view focusedOption) {
+     appendSentence(spoken, body);
+     if (!options.empty())
+         appendSentence(spoken, spoken.empty() ? options : "Options: " + options);
+-    if (spoken.empty())
++    if (spoken.empty()) {
++        finishHouseWaresFrame();
+         return;
++    }
+ 
+     std::string key = heading + "\x1f" + body + "\x1f" + options;
+     if (key == _houseKey) {
+         emitHouseFocus(focusedOption);
++        finishHouseWaresFrame();
+         return;
+     }
+     std::string instance = "mm7/house/" + std::to_string(_houseInstance);
+@@ -524,6 +538,7 @@ void BlazonBridge::endHouseFrame(std::string_view focusedOption) {
+         _houseOperations = std::move(operations);
+     }
+     emitHouseFocus(focusedOption);
++    finishHouseWaresFrame();
+ }
+ 
+ void BlazonBridge::emitHouseFocus(std::string_view focusedOption) {
+@@ -555,6 +570,8 @@ void BlazonBridge::emitHouseFocus(std::string_view focusedOption) {
+ void BlazonBridge::endHouse() {
+     if (!_enabled || _houseInstance == 0)
+         return;
++    endHouseWareFocus();
++    endHouseWares();
+     endLifetime("house_instance", "mm7/house/" + std::to_string(_houseInstance));
+     _houseInstance = 0;
+     _houseId = -1;
+@@ -564,6 +581,132 @@ void BlazonBridge::endHouse() {
+     _houseFocusOperations.clear();
+ }
+ 
++void BlazonBridge::observeHouseWares(const std::vector<BlazonWare> &wares, const char *hook) {
++    if (!_enabled || !_inHouseFrame)
++        return;
++    _houseWaresSeenInFrame = true;
++    _houseFrameWares = wares;
++    _houseWaresHook = hook;
++}
++
++void BlazonBridge::observeHouseWare(const BlazonWare &ware, const char *hook) {
++    if (!_enabled || !_inHouseFrame)
++        return;
++    _houseWareSeenInFrame = true;
++    _houseFrameWare = ware;
++    _houseWareFocusHook = hook;
++}
++
++std::string BlazonBridge::houseWareLine(const BlazonWare &ware) {
++    std::string line = stripFontCodes(ware.name);
++    std::string spellName = stripFontCodes(ware.spellName);
++    std::string schoolName = stripFontCodes(ware.schoolName);
++    if (!spellName.empty()) {
++        line += ". " + spellName;
++        if (!schoolName.empty())
++            line += ", " + schoolName + " Magic";
++    }
++    switch (ware.action) {
++      case BlazonWareAction::BLAZON_WARE_ACTION_BUY:
++        line += fmt::format(", {} gold", ware.price);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_SELL:
++        line += fmt::format(", {} gold offered", ware.price);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_IDENTIFY:
++        line += fmt::format(", {} gold to identify", ware.price);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_REPAIR:
++        line += fmt::format(", {} gold to repair", ware.price);
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_ALREADY_IDENTIFIED:
++        line += ", already identified";
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_NO_REPAIR_NEEDED:
++        line += ", no repair needed";
++        break;
++      case BlazonWareAction::BLAZON_WARE_ACTION_UNAVAILABLE:
++        line += ", unavailable here";
++        break;
++    }
++    return line + ".";
++}
++
++void BlazonBridge::finishHouseWaresFrame() {
++    if (!_houseWaresSeenInFrame || _houseFrameWares.empty()) {
++        endHouseWareFocus();
++        endHouseWares();
++        return;
++    }
++
++    std::string shelf;
++    for (size_t i = 0; i < _houseFrameWares.size(); ++i) {
++        if (!shelf.empty())
++            shelf += " ";
++        shelf += fmt::format("{}. {}", i + 1, houseWareLine(_houseFrameWares[i]));
++    }
++    if (shelf != _houseWaresKey) {
++        if (_houseWaresInstance == 0)
++            _houseWaresInstance = ++_instanceSequence;
++        std::string instance = "mm7/house-wares/" + std::to_string(_houseWaresInstance);
++        std::string collection = instance + "/state";
++        std::string subjectId = "mm7/house/id/" + std::to_string(_houseId);
++        Json fields = Json::array();
++        fields.push_back(makeTextField(instance, collection, "house_wares_instance", subjectId, "wares",
++                                       "house item tables in visual order", _houseWaresHook.c_str(), shelf));
++        std::string operations = makeCollection(_sourceRun, instance, collection, "house_wares_instance",
++                                                kHouseWaresCollectionKind, subjectId, "house",
++                                                "GUIWindow_House::houseId", _houseName.empty() ? "house" : _houseName,
++                                                _houseWaresHook.c_str(), std::move(fields));
++        if (sendTransaction(operations)) {
++            _houseWaresKey = shelf;
++            _houseWaresOperations = std::move(operations);
++        }
++    }
++
++    if (!_houseWareSeenInFrame) {
++        endHouseWareFocus();
++        return;
++    }
++    std::string focus = houseWareLine(_houseFrameWare);
++    if (focus == _houseWareFocusKey)
++        return;
++    endHouseWareFocus();
++    _houseWareFocusInstance = ++_instanceSequence;
++    std::string instance = "mm7/house-ware-focus/" + std::to_string(_houseWareFocusInstance);
++    std::string collection = instance + "/state";
++    std::string subjectId = "mm7/house/id/" + std::to_string(_houseId);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "house_ware_focus_instance", subjectId, "ware",
++                                   "house item rectangle under the pointer", _houseWareFocusHook.c_str(), focus));
++    std::string operations = makeCollection(_sourceRun, instance, collection, "house_ware_focus_instance",
++                                            kHouseWareFocusCollectionKind, subjectId, "house",
++                                            "GUIWindow_House::houseId", _houseName.empty() ? "house" : _houseName,
++                                            _houseWareFocusHook.c_str(), std::move(fields));
++    if (sendTransaction(operations)) {
++        _houseWareFocusKey = focus;
++        _houseWareFocusOperations = std::move(operations);
++    } else {
++        _houseWareFocusInstance = 0;
++    }
++}
++
++void BlazonBridge::endHouseWares() {
++    if (_houseWaresInstance != 0)
++        endLifetime("house_wares_instance", "mm7/house-wares/" + std::to_string(_houseWaresInstance));
++    _houseWaresInstance = 0;
++    _houseWaresKey.clear();
++    _houseWaresOperations.clear();
++}
++
++void BlazonBridge::endHouseWareFocus() {
++    if (_houseWareFocusInstance != 0)
++        endLifetime("house_ware_focus_instance", "mm7/house-ware-focus/" + std::to_string(_houseWareFocusInstance));
++    _houseWareFocusInstance = 0;
++    _houseWareFocusKey.clear();
++    _houseWareFocusOperations.clear();
++}
++
+ void BlazonBridge::beginDialogue(int npcId) {
+     if (!_enabled)
+         return;
+@@ -1299,6 +1442,8 @@ bool BlazonBridge::sendResync() {
+     appendOperations(operations, _dialogueFocusOperations);
+     appendOperations(operations, _houseOperations);
+     appendOperations(operations, _houseFocusOperations);
++    appendOperations(operations, _houseWaresOperations);
++    appendOperations(operations, _houseWareFocusOperations);
+     appendOperations(operations, _partyCreationOperations);
+     appendOperations(operations, _partyCreationEntryOperations);
+     appendOperations(operations, _partyCreationFocusOperations);
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 56aa6ec..6108f43 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -10,6 +10,24 @@
+ 
+ class GUIWindow;
+ 
++enum class BlazonWareAction {
++    BLAZON_WARE_ACTION_BUY,
++    BLAZON_WARE_ACTION_SELL,
++    BLAZON_WARE_ACTION_IDENTIFY,
++    BLAZON_WARE_ACTION_REPAIR,
++    BLAZON_WARE_ACTION_ALREADY_IDENTIFIED,
++    BLAZON_WARE_ACTION_NO_REPAIR_NEEDED,
++    BLAZON_WARE_ACTION_UNAVAILABLE,
++};
++
++struct BlazonWare {
++    std::string name;
++    int price = 0;
++    BlazonWareAction action = BlazonWareAction::BLAZON_WARE_ACTION_BUY;
++    std::string spellName;
++    std::string schoolName;
++};
++
+ /**
+  * Blazon bridge for OpenEnroth.
+  *
+@@ -101,6 +119,31 @@ class BlazonBridge {
+     void endHouseFrame(std::string_view focusedOption);
+     void endHouse();
+ 
++    /**
++     * Ordered wares visible in the current house submenu. The caller supplies
++     * item identity and prices from the game tables and PriceCalculator.
++     *
++     * @param wares                     Wares in visual reading order.
++     * @param hook                      House composer that supplied the wares.
++     */
++    void observeHouseWares(const std::vector<BlazonWare> &wares, const char *hook);
++
++    /**
++     * Ware resolved by the house UI's item rectangle hit test this frame.
++     *
++     * @param ware                      Focused ware and its current offer.
++     * @param hook                      Item rectangle hit test that resolved it.
++     */
++    void observeHouseWare(const BlazonWare &ware, const char *hook);
++
++    /**
++     * Formats one normalized ware for speech.
++     *
++     * @param ware                      Ware identity and current offer.
++     * @return                          Terse spoken line in UTF-8.
++     */
++    static std::string houseWareLine(const BlazonWare &ware);
++
+     void beginDialogue(int npcId);
+     void observeDialogue(int npcId, std::string_view name, std::string_view body,
+                          const std::vector<std::string> &options, int highlighted);
+@@ -162,6 +205,9 @@ class BlazonBridge {
+     void beginPointer(const std::string &text);
+     void endPointer();
+     void emitHouseFocus(std::string_view focusedOption);
++    void finishHouseWaresFrame();
++    void endHouseWares();
++    void endHouseWareFocus();
+     void emitPopup(const std::string &text);
+     void endPopup();
+     void emitRawDraw(std::string_view text, int x, int y, int w, int h);
+@@ -246,6 +292,19 @@ class BlazonBridge {
+     std::vector<std::string> _houseTitles;
+     std::vector<std::string> _houseBody;
+ 
++    uint64_t _houseWaresInstance = 0;
++    uint64_t _houseWareFocusInstance = 0;
++    bool _houseWaresSeenInFrame = false;
++    bool _houseWareSeenInFrame = false;
++    std::vector<BlazonWare> _houseFrameWares;
++    BlazonWare _houseFrameWare;
++    std::string _houseWaresHook;
++    std::string _houseWareFocusHook;
++    std::string _houseWaresKey;
++    std::string _houseWareFocusKey;
++    std::string _houseWaresOperations;
++    std::string _houseWareFocusOperations;
++
+     uint64_t _messageInstance = 0;
+     bool _messageEmitted = false;
+     std::string _messageText;
+-- 
+2.50.1
+

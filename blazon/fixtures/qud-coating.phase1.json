@@ -1,0 +1,313 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/coating/1/state",
+     "kind": "qud.coating.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "coating_instance",
+      "id": "qud/coating/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/coating/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "coating_instance",
+       "id": "qud/coating/1"
+      },
+      "origin": "BlazonConditions.ComposeCoating",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/coating/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "slimy wet, wading",
+       "display": "slimy wet, wading"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/coating/2/state",
+     "kind": "qud.coating.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "coating_instance",
+      "id": "qud/coating/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/coating/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "coating_instance",
+       "id": "qud/coating/2"
+      },
+      "origin": "BlazonConditions.ComposeCoating",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/coating/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "bloody slimy wet, wading",
+       "display": "bloody slimy wet, wading"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/coating/3/state",
+     "kind": "qud.coating.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "coating_instance",
+      "id": "qud/coating/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/coating/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "coating_instance",
+       "id": "qud/coating/3"
+      },
+      "origin": "BlazonConditions.ComposeCoating",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/coating/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No liquid coatings; not wading.",
+       "display": "No liquid coatings; not wading."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonConditions",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/coating/3/state",
+     "kind": "qud.coating.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "coating_instance",
+      "id": "qud/coating/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/coating/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "coating_instance",
+       "id": "qud/coating/3"
+      },
+      "origin": "BlazonConditions.ComposeCoating",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonConditions.Check"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/coating/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No liquid coatings; not wading.",
+       "display": "No liquid coatings; not wading."
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

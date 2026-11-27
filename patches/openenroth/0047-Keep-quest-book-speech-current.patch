@@ -1,0 +1,81 @@
+From a5d7b95c3c4b9d4ec85317f435eb2b9c55bbf528 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Sat, 29 Aug 2026 11:04:28 -0400
+Subject: [PATCH] Keep quest book speech current
+
+---
+ src/GUI/UI/Books/QuestBook.cpp |  2 ++
+ src/GUI/UI/UIBlazon.cpp        | 10 +++++++---
+ src/GUI/UI/UIBlazon.h          |  1 +
+ 3 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/src/GUI/UI/Books/QuestBook.cpp b/src/GUI/UI/Books/QuestBook.cpp
+index d69120b..9411a36 100644
+--- a/src/GUI/UI/Books/QuestBook.cpp
++++ b/src/GUI/UI/Books/QuestBook.cpp
+@@ -202,6 +202,8 @@ void GUIWindow_QuestBook::Update() {
+         .title = localization->str(LSTR_CURRENT_QUESTS),
+         .emptyText = "No current quests.",
+         .totalMembers = static_cast<int>(_activeQuestsIdx.size()),
++        .totalMembersDisplay = std::to_string(_activeQuestsIdx.size()) +
++                               (_activeQuestsIdx.size() == 1 ? " quest" : " quests"),
+         .page = _currentPage,
+         .pageCount = static_cast<int>(_questsPerPage.size()),
+     };
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 63e05d9..5cf3f0d 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -1667,7 +1667,7 @@ bool BlazonBridge::emitBookEntry(const BlazonBookPage &page, const char *hook) {
+     fields.push_back(makeBookField(instance, collection, "entry", subjectId, "count",
+                                    "book table active-member count", hook,
+                                    Json{{"type", "integer"}, {"integer", page.totalMembers},
+-                                        {"display", std::to_string(page.totalMembers)}}));
++                                        {"display", page.totalMembersDisplay}}));
+     fields.push_back(makeBookField(instance, collection, "entry", subjectId, "page",
+                                    "book paging state", hook,
+                                    Json{{"type", "integer"}, {"integer", page.page + 1},
+@@ -1730,6 +1730,7 @@ void BlazonBridge::observeBookPage(const BlazonBookPage &rawPage, const char *ho
+     page.bookCode = gameTextToUtf8(page.bookCode);
+     page.title = gameTextToUtf8(page.title);
+     page.emptyText = gameTextToUtf8(page.emptyText);
++    page.totalMembersDisplay = gameTextToUtf8(page.totalMembersDisplay);
+     for (BlazonBookMember &member : page.members) {
+         member.identityKind = gameTextToUtf8(member.identityKind);
+         member.identityCode = gameTextToUtf8(member.identityCode);
+@@ -1749,8 +1750,9 @@ void BlazonBridge::observeBookPage(const BlazonBookPage &rawPage, const char *ho
+         _bookPageChangeOperations.clear();
+     }
+ 
+-    std::string key = fmt::format("{}\x1f{}\x1f{}\x1f{}\x1f{}\x1f{}", page.bookCode,
+-                                  page.title, page.emptyText, page.totalMembers, page.page, page.pageCount);
++    std::string key = fmt::format("{}\x1f{}\x1f{}\x1f{}\x1f{}\x1f{}\x1f{}", page.bookCode,
++                                  page.title, page.emptyText, page.totalMembers, page.totalMembersDisplay,
++                                  page.page, page.pageCount);
+     for (const BlazonBookMember &member : page.members)
+         key += fmt::format("\x1f{}\x1f{}\x1f{}\x1f{}", member.identityKind,
+                            member.identityCode, member.identityName, member.text);
+@@ -1830,6 +1832,8 @@ bool BlazonBridge::emitPortraitVitals(int characterSlot, const std::string &inst
+ void BlazonBridge::observePortraitHover(const GUIWindow &window, bool visible) {
+     if (!_enabled)
+         return;
++    if (current_screen_type == SCREEN_BOOKS)
++        visible = false;
+     int characterSlot = -1;
+     if (visible) {
+         Pointi pointer = EngineIocContainer::ResolveMouse()->position();
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 8323884..5f85a13 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -41,6 +41,7 @@ struct BlazonBookPage {
+     std::string title;
+     std::string emptyText;
+     int totalMembers = 0;
++    std::string totalMembersDisplay;
+     int page = 0;
+     int pageCount = 0;
+     std::vector<BlazonBookMember> members;
+-- 
+2.50.1
+

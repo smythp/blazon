@@ -1,0 +1,25 @@
+From b633de214d36beba9f1bbb5cdde5355e11a8ef41 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 10:49:01 -0400
+Subject: [PATCH] GUI: include the Blazon move dependency
+
+Include utility directly for the move operations used by the bridge. This keeps the touched source clean under the project's include-what-you-use style check.
+---
+ src/GUI/UI/UIBlazon.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index e99bb38..53598d2 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -11,6 +11,7 @@
+ #include <ctime>
+ #include <random>
+ #include <string>
++#include <utility>
+ #include <vector>
+ 
+ #include <nlohmann/json.hpp>
+-- 
+2.50.1
+

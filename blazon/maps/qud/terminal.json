@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.terminal",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.terminal",
+    "collection_kind": "qud.terminal.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "one CyberneticsTerminalScreen page body from TerminalScreen.RenderedTextForModernUI. The visual scroller's first row is the body, not an actionable option, so options travel in qud.terminal.option.state and focus in qud.terminal.focus.state under the same terminal_instance lifetime",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/CyberneticsTerminalScreen.cs GetMenuItems yields RenderedTextForModernUI before CurrentScreen.Options; tools/qud/mod/blazon/BlazonTerminals.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Terminal",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "the current TerminalScreen.RenderedTextForModernUI, markup stripped by the mod",
+          "context": "terminal page body",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "TerminalScreen.RenderedTextForModernUI clips MainText for modern UI; CyberneticsTerminalScreen.GetMenuItems puts it in the first CyberneticsTerminalLineData row"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "terminal.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "a terminal page is modal and speaks when opened or rebuilt; the read key answers with the page body while option and footer collections speak automatically beside it",
+      "context": "cybernetics terminal page",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "issue-20260910-nbue: capture saw CyberneticsTerminalScreen heartbeats with no current semantic collection"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.situation-empty-slot",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.situation.empty_slot",
+    "collection_kind": "cultist.situation.empty_slot",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist Situation prototype",
+      "basis": "Displayed label of an empty ThresholdSphere proven to belong to the settled open SituationWindow under the fresh top uGUI hit.",
+      "context": "Cultist 2026.1.g.2; actual-reference and focused host-boundary checks; SlotDetailsWindow text is deliberately excluded.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/SlotObservation.cs; ThresholdSphere.cs; AbstractDominion.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Situation",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "The owning window's displayed title, used only after sphere ownership is proven.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [{"kind": "source-audit", "record": "SituationObservation.View.Title"}]
+        }
+      },
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Slot",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "The visible ThresholdSphere.SlotLabel TMP text; no SphereSpec description or SlotDetailsWindow body is synthesized.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [{"kind": "source-audit", "record": "ThresholdSphere.SlotLabel and SetPropertiesFromSpec"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "situation.empty-slot.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.title.value.display",
+      "fields.label.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}. Empty slot in {fields.title.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist Situation prototype",
+      "basis": "One command-triggered hover map; a newly admitted empty slot interrupts the previous hover utterance.",
+      "context": "Cultist 2026.1.g.2; root owns hover publication and command routing.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/SlotObservation.cs"}]
+    }
+  }
+}

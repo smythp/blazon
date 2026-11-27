@@ -1,0 +1,488 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/vitals/1/state",
+     "kind": "qud.vitals.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "vitals_instance",
+      "id": "qud/vitals/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/vitals/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "vitals_instance",
+       "id": "qud/vitals/1"
+      },
+      "origin": "BlazonStatus.ComposeVitals",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/vitals/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "HP 18 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux.",
+       "display": "HP 18 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "vitals_instance",
+     "id": "qud/vitals/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/vitals/2/state",
+     "kind": "qud.vitals.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "vitals_instance",
+      "id": "qud/vitals/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/vitals/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "vitals_instance",
+       "id": "qud/vitals/2"
+      },
+      "origin": "BlazonStatus.ComposeVitals",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/vitals/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "HP 14 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux.",
+       "display": "HP 14 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/hints/3/state",
+     "kind": "qud.hints.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "hints_instance",
+      "id": "qud/hints/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/hints/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "hints_instance",
+       "id": "qud/hints/3"
+      },
+      "origin": "BlazonStatus.ComposeLegend",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/hints/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Space: Accept; Insert: Set Primary Limb; Tab: Display Options",
+       "display": "Space: Accept; Insert: Set Primary Limb; Tab: Display Options"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "hints_instance",
+     "id": "qud/hints/3"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/hints/4/state",
+     "kind": "qud.hints.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "hints_instance",
+      "id": "qud/hints/4"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/hints/4/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "hints_instance",
+       "id": "qud/hints/4"
+      },
+      "origin": "BlazonStatus.ComposeLegend",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/hints/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Abilities: 1: Sprint, off; 2: Freezing Ray; 3: Make Camp",
+       "display": "Abilities: 1: Sprint, off; 2: Freezing Ray; 3: Make Camp"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 7,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:7",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/vitals/2/state",
+     "kind": "qud.vitals.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "vitals_instance",
+      "id": "qud/vitals/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/vitals/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "vitals_instance",
+       "id": "qud/vitals/2"
+      },
+      "origin": "BlazonStatus.ComposeVitals",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/vitals/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "HP 14 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux.",
+       "display": "HP 14 of 18. Level 1, XP 10 of 220. Sated, Wet. Temperature 25. Weight 94 of 349 pounds, 96 drams. Quickness 100, move speed 120, armor 0, dodge 7, mental armor 4. Salt marsh, 1 stratum deep. 09:00, 30th of Kisu Ux."
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonStatus",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/hints/4/state",
+     "kind": "qud.hints.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "hints_instance",
+      "id": "qud/hints/4"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/hints/4/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "hints_instance",
+       "id": "qud/hints/4"
+      },
+      "origin": "BlazonStatus.ComposeLegend",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.PollCommands"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/hints/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Abilities: 1: Sprint, off; 2: Freezing Ray; 3: Make Camp",
+       "display": "Abilities: 1: Sprint, off; 2: Freezing Ray; 3: Make Camp"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

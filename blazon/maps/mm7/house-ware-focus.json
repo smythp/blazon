@@ -1,0 +1,51 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.house-ware-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.house-ware-focus",
+    "collection_kind": "mm7.house_ware_focus.state",
+    "subject_kind": "house",
+    "focus_required": false,
+    "provenance": {
+      "author": "mapper brief-20260828-hnj9",
+      "basis": "the existing shop and guild item rectangle tests identify the ware under the pointer before emitting its game-table name and PriceCalculator offer",
+      "context": "OpenEnroth blazon-wares hover in buy, sell, identify, and repair submenus",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-hnj9: speak a ware on hover"},
+        {"kind": "source-audit", "record": "GUIWindow_WeaponShop, GUIWindow_ArmorShop, GUIWindow_MagicAlchemyShop, GUIWindow_MagicGuild, and GUIWindow_Shop service dialogues"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "ware",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Ware",
+        "provenance": {
+          "author": "mapper brief-20260828-hnj9",
+          "basis": "item name and current offer, with spell and school identity for spellbooks",
+          "context": "ware rectangle under the pointer",
+          "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::houseWareLine"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "house-ware.speak-hover",
+    "trigger": "automatic",
+    "command": "house_ware_focus",
+    "dependencies": ["fields.ware.value.display", "fields.ware.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.ware.value.display}",
+    "semantic_key": "{fields.ware.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "hover",
+    "provenance": {
+      "author": "mapper brief-20260828-hnj9",
+      "basis": "entering a different item rectangle speaks only that ware and leaving ends its hover lifetime",
+      "context": "shop and guild ware hover",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-hnj9"}]
+    }
+  }
+}

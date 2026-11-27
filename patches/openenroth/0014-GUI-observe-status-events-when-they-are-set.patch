@@ -1,0 +1,104 @@
+From e728ba44a37085e16344cde00a83b2edbd7cf0c8 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 10:20:48 -0400
+Subject: [PATCH] GUI: observe status events when they are set
+
+Begin Blazon event instances at the StatusBar setters so house messages do not depend on the ordinary status-bar draw order. End them when the status event expires or is cleared.
+---
+ src/GUI/UI/UIBlazon.cpp    | 5 +----
+ src/GUI/UI/UIBlazon.h      | 7 +++----
+ src/GUI/UI/UIStatusBar.cpp | 7 ++++---
+ 3 files changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 8aa1724..4549cd0 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -259,9 +259,6 @@ void BlazonBridge::endPointer() {
+ void BlazonBridge::observeEvent(std::string_view text, int stamp) {
+     if (!_enabled)
+         return;
+-    if (stamp == _eventStamp)
+-        return;
+-    _eventStamp = stamp;
+     if (_eventInstance != 0)
+         endEvent();
+     if (stamp != 0 && !text.empty())
+@@ -273,7 +270,7 @@ void BlazonBridge::beginEvent(const std::string &text) {
+     std::string instance = "mm7/status-event/" + std::to_string(number);
+     std::string operations = makeTextCollection(_sourceRun, instance, "event_instance", kEventCollectionKind,
+                                                 kGameSubjectId, "game", "Engine",
+-                                                "StatusBar::_eventStatusString", "StatusBar::draw", text, "event");
++                                                "StatusBar::_eventStatusString", "StatusBar::setEvent", text, "event");
+     if (sendTransaction(operations))
+         _eventInstance = number;
+ }
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index d8e557f..894c5e1 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -36,9 +36,9 @@ class BlazonBridge {
+     void observeStatus(std::string_view text);
+ 
+     /**
+-     * Per-frame observation of the status bar's timed event message, the
+-     * channel behind "Game Saved!", "Nothing here" and similar feedback. Each
+-     * new message is a new event instance even when its text repeats.
++     * Observes changes to the status bar's timed event message, the channel
++     * behind "Game Saved!", "Nothing here" and similar feedback. Each setter
++     * call is a new event instance even when its text repeats.
+      *
+      * @param text                      Event text, empty when no event is showing.
+      * @param stamp                     The event's expiry tick, zero when none is showing.
+@@ -155,7 +155,6 @@ class BlazonBridge {
+     std::vector<std::string> _popupTitles;
+     std::vector<std::string> _popupBody;
+ 
+-    int _eventStamp = 0;
+     uint64_t _eventInstance = 0;
+ 
+     uint64_t _houseInstance = 0;
+diff --git a/src/GUI/UI/UIStatusBar.cpp b/src/GUI/UI/UIStatusBar.cpp
+index 4b12a6c..fea6701 100644
+--- a/src/GUI/UI/UIStatusBar.cpp
++++ b/src/GUI/UI/UIStatusBar.cpp
+@@ -25,8 +25,6 @@ const std::string &StatusBar::get() {
+ void StatusBar::draw() {
+     // Blazon observes the hover text once per frame here, in both game loops.
+     BlazonBridge::instance().observeStatus(_statusString);
+-    BlazonBridge::instance().observeEvent(_eventStatusExpireTime ? std::string_view(_eventStatusString) : std::string_view(),
+-                                          _eventStatusExpireTime);
+ 
+     render->DrawQuad2D(game_ui_statusbar, {0, 352});
+ 
+@@ -44,7 +42,7 @@ void StatusBar::drawForced(std::string_view str, Color color) {
+ void StatusBar::update() {
+     // Was also checking that event timer is not stopped
+     if (_eventStatusExpireTime && platform->tickCount() >= _eventStatusExpireTime) {
+-        _eventStatusExpireTime = 0;
++        clearEvent();
+     }
+ }
+ 
+@@ -68,15 +66,18 @@ void StatusBar::clearAll() {
+ void StatusBar::setEvent(std::string_view str) {
+     _eventStatusString = str;
+     _eventStatusExpireTime = platform->tickCount() + EVENT_DURATION;
++    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime);
+ }
+ 
+ void StatusBar::setEventShort(std::string_view str) {
+     _eventStatusString = str;
+     _eventStatusExpireTime = platform->tickCount() + EVENT_DURATION_SHORT;
++    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime);
+ }
+ 
+ void StatusBar::clearEvent() {
+     _eventStatusExpireTime = 0;
++    BlazonBridge::instance().observeEvent({}, 0);
+ }
+ 
+ void StatusBar::nothingHere() {
+-- 
+2.50.1
+

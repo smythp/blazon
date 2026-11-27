@@ -1,0 +1,236 @@
+From bb975e3f3906b206e8bfcbacc099b74ce85f99a0 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 15:28:02 -0400
+Subject: [PATCH] GUI: add fullscreen 3D view toggle
+
+Expand the game viewport and hide its chrome behind a persistent graphics option. Bind F8 to refresh the viewport immediately so camera projection, mouse look, and picking use the new dimensions on the next frame.
+---
+ src/Application/GameConfig.h                  |  4 ++
+ src/Application/GameWindowHandler.cpp         |  8 ++++
+ src/Engine/Engine.cpp                         | 41 +++++++++++--------
+ src/Engine/Graphics/Renderer/BaseRenderer.cpp | 13 ++++--
+ src/Engine/Graphics/Renderer/BaseRenderer.h   |  1 +
+ src/Engine/Graphics/Renderer/Renderer.h       |  1 +
+ src/GUI/UI/UIStatusBar.cpp                    |  5 +++
+ src/Io/InputEnumFunctions.cpp                 |  2 +
+ src/Io/InputEnums.h                           |  3 +-
+ 9 files changed, 55 insertions(+), 23 deletions(-)
+
+diff --git a/src/Application/GameConfig.h b/src/Application/GameConfig.h
+index 579554a..401d85c 100644
+--- a/src/Application/GameConfig.h
++++ b/src/Application/GameConfig.h
+@@ -458,6 +458,8 @@ class GameConfig : public Config {
+         Int ViewPortX2 = {this, "viewport_x2", 172, "Viewport bottom-right offset."};
+         Int ViewPortY2 = {this, "viewport_y2", 128, "Viewport bottom-right offset."};
+ 
++        Bool FullscreenView = {this, "fullscreen_view", false, "Expand the 3D view and hide the game interface."};
++
+         Int RenderWidth = {this, "render_width", 640, &ValidateRenderWidth, "Internal rendered resolution width"};
+         Int RenderHeight = {this, "render_height", 480, &ValidateRenderHeight, "Internal rendered resolution height"};
+ 
+@@ -584,6 +586,8 @@ class GameConfig : public Config {
+         Key DialogRight = {this, INPUT_ACTION_DIALOG_RIGHT, "dialog_right", PlatformKey::KEY_RIGHT, "Dialog right key."};
+         Key DialogSelect = {this, INPUT_ACTION_DIALOG_PRESS, "dialog_select", PlatformKey::KEY_RETURN, "Dialog select key."};
+         Key Escape = {this, INPUT_ACTION_ESCAPE, "escape", PlatformKey::KEY_ESCAPE, "Escape key."};
++        Key ToggleFullscreenView = {this, INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW, "toggle_fullscreen_view", PlatformKey::KEY_F8,
++                                    "Toggle fullscreen 3D view key."};
+         Key ToggleMouseLook = {this, INPUT_ACTION_TOGGLE_MOUSE_LOOK, "toggle_mouse_look", PlatformKey::KEY_F10, "Toggle mouse look key."};
+         Key ToggleWindowMode = {this, INPUT_ACTION_TOGGLE_WINDOW_MODE, "toggle_window_mode", PlatformKey::KEY_F11, "Toggle window mode key."};
+ 
+diff --git a/src/Application/GameWindowHandler.cpp b/src/Application/GameWindowHandler.cpp
+index bc66643..cc8b357 100644
+--- a/src/Application/GameWindowHandler.cpp
++++ b/src/Application/GameWindowHandler.cpp
+@@ -295,6 +295,14 @@ void GameWindowHandler::OnKey(PlatformKey key) {
+     } else if (keyboardActionMapping->isBound(INPUT_ACTION_TOGGLE_WINDOW_MODE, key)) {
+         OnToggleWindowMode();
+         return;
++    } else if (keyboardActionMapping->isBound(INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW, key)) {
++        if (current_screen_type == SCREEN_GAME) {
++            engine->config->graphics.FullscreenView.toggle();
++            render->updateViewport();
++            if (mouse->_mouseLook == Io::Mouse::MouseLookState::Enabled)
++                mouse->setPosition(pViewport.center());
++        }
++        return;
+     } else if (keyboardActionMapping->isBound(INPUT_ACTION_TOGGLE_MOUSE_LOOK, key)) {
+         if (current_screen_type == SCREEN_GAME)
+             mouse->ToggleMouseLook();
+diff --git a/src/Engine/Engine.cpp b/src/Engine/Engine.cpp
+index 5d34d51..05d1828 100644
+--- a/src/Engine/Engine.cpp
++++ b/src/Engine/Engine.cpp
+@@ -198,25 +198,34 @@ void Engine::Draw() {
+ void Engine::DrawGUI() {
+     render->ResetUIClipRect();
+ 
+-    GameUI_DrawRightPanelFrames();
++    bool fullscreenView = config->graphics.FullscreenView.value();
++
++    if (!fullscreenView)
++        GameUI_DrawRightPanelFrames();
+     _statusBar->draw();
+ 
+-    if (!pMovie_Track && uGameState != GAME_STATE_CHANGE_LOCATION) {  // ! pVideoPlayer->pSmackerMovie)
+-        GameUI_DrawMinimap(Recti(488, 16, 137, 117), viewparams->uMinimapZoom);
+-    }
++    if (!fullscreenView) {
++        if (!pMovie_Track && uGameState != GAME_STATE_CHANGE_LOCATION) {  // ! pVideoPlayer->pSmackerMovie)
++            GameUI_DrawMinimap(Recti(488, 16, 137, 117), viewparams->uMinimapZoom);
++        }
+ 
+-    GameUI_DrawPartySpells();
+-    GameUI_DrawHiredNPCs();
++        GameUI_DrawPartySpells();
++        GameUI_DrawHiredNPCs();
+ 
+-    GameUI_DrawPortraits();
+-    GameUI_DrawLifeManaBars();
+-    GameUI_DrawCharacterSelectionFrame();
+-    if (_44100D_should_alter_right_panel()) GameUI_DrawRightPanel();
++        GameUI_DrawPortraits();
++        GameUI_DrawLifeManaBars();
++        GameUI_DrawCharacterSelectionFrame();
++        if (_44100D_should_alter_right_panel()) GameUI_DrawRightPanel();
+ 
+-    if (!pMovie_Track) {
+-        spell_fx_renedrer->DrawPlayerBuffAnims();
+-        turnBasedOverlay.draw();
+-        GameUI_DrawTorchlightAndWizardEye();
++        if (!pMovie_Track) {
++            spell_fx_renedrer->DrawPlayerBuffAnims();
++            turnBasedOverlay.draw();
++            GameUI_DrawTorchlightAndWizardEye();
++        }
++
++        if (current_screen_type == SCREEN_GAME &&
++            uCurrentlyLoadedLevelType == LEVEL_OUTDOOR)
++            pWeather->Draw();  // Ritor1: my include
+     }
+ 
+     static bool render_framerate = false;
+@@ -225,10 +234,6 @@ void Engine::DrawGUI() {
+     static unsigned last_frame_time = platform->tickCount();
+     static unsigned framerate_time_elapsed = 0;
+ 
+-    if (current_screen_type == SCREEN_GAME &&
+-        uCurrentlyLoadedLevelType == LEVEL_OUTDOOR)
+-        pWeather->Draw();  // Ritor1: my include
+-
+     // while(GetTickCount() - last_frame_time < 33 );//FPS control
+     unsigned frame_dt = platform->tickCount() - last_frame_time;
+     last_frame_time = platform->tickCount();
+diff --git a/src/Engine/Graphics/Renderer/BaseRenderer.cpp b/src/Engine/Graphics/Renderer/BaseRenderer.cpp
+index c53fac2..a1dc816 100644
+--- a/src/Engine/Graphics/Renderer/BaseRenderer.cpp
++++ b/src/Engine/Graphics/Renderer/BaseRenderer.cpp
+@@ -585,11 +585,16 @@ void BaseRenderer::updateRenderDimensions() {
+     else
+         outputRender = outputPresent;
+ 
++    updateViewport();
++}
++
++void BaseRenderer::updateViewport() {
+     // Set viewport from config values (inclusive TL/BR coordinates).
+-    int tlX = config->graphics.ViewPortX1.value();  // 8 in vanilla
+-    int tlY = config->graphics.ViewPortY1.value();  // 8 in vanilla
+-    int brX = outputRender.w - config->graphics.ViewPortX2.value();  // 468 in vanilla
+-    int brY = outputRender.h - config->graphics.ViewPortY2.value();  // 352 in vanilla
++    bool fullscreenView = config->graphics.FullscreenView.value();
++    int tlX = fullscreenView ? 0 : config->graphics.ViewPortX1.value();  // 8 in vanilla
++    int tlY = fullscreenView ? 0 : config->graphics.ViewPortY1.value();  // 8 in vanilla
++    int brX = fullscreenView ? outputRender.w - 1 : outputRender.w - config->graphics.ViewPortX2.value();  // 468 in vanilla
++    int brY = fullscreenView ? outputRender.h - 1 : outputRender.h - config->graphics.ViewPortY2.value();  // 352 in vanilla
+     pViewport = Recti(tlX, tlY, brX - tlX + 1, brY - tlY + 1);
+ }
+ 
+diff --git a/src/Engine/Graphics/Renderer/BaseRenderer.h b/src/Engine/Graphics/Renderer/BaseRenderer.h
+index 97099a6..bcefb9a 100644
+--- a/src/Engine/Graphics/Renderer/BaseRenderer.h
++++ b/src/Engine/Graphics/Renderer/BaseRenderer.h
+@@ -38,6 +38,7 @@ class BaseRenderer : public Renderer {
+ 
+     virtual Sizei GetRenderDimensions() override;
+     virtual Sizei GetPresentDimensions() override;
++    virtual void updateViewport() override;
+     virtual Pointi MapToRender(Pointi position) override;
+     virtual Pointi MapToPresent(Pointi position) override;
+ 
+diff --git a/src/Engine/Graphics/Renderer/Renderer.h b/src/Engine/Graphics/Renderer/Renderer.h
+index 27567dc..a302923 100644
+--- a/src/Engine/Graphics/Renderer/Renderer.h
++++ b/src/Engine/Graphics/Renderer/Renderer.h
+@@ -151,6 +151,7 @@ class Renderer {
+ 
+     virtual Sizei GetRenderDimensions() = 0;
+     virtual Sizei GetPresentDimensions() = 0;
++    virtual void updateViewport() = 0;
+     virtual Pointi MapToRender(Pointi position) = 0;
+     virtual Pointi MapToPresent(Pointi position) = 0;
+ 
+diff --git a/src/GUI/UI/UIStatusBar.cpp b/src/GUI/UI/UIStatusBar.cpp
+index 9612797..8992081 100644
+--- a/src/GUI/UI/UIStatusBar.cpp
++++ b/src/GUI/UI/UIStatusBar.cpp
+@@ -2,6 +2,8 @@
+ 
+ #include <string>
+ 
++#include "Application/GameConfig.h"
++
+ #include "Engine/AssetsManager.h"
+ #include "Engine/EngineGlobals.h"
+ #include "Engine/Localization.h"
+@@ -22,6 +24,9 @@ const std::string &StatusBar::get() {
+ }
+ 
+ void StatusBar::draw() {
++    if (render->config->graphics.FullscreenView.value())
++        return;
++
+     render->DrawQuad2D(game_ui_statusbar, {0, 352});
+ 
+     const std::string &status = get();
+diff --git a/src/Io/InputEnumFunctions.cpp b/src/Io/InputEnumFunctions.cpp
+index 04170de..ba43e4d 100644
+--- a/src/Io/InputEnumFunctions.cpp
++++ b/src/Io/InputEnumFunctions.cpp
+@@ -77,6 +77,7 @@ MM_DEFINE_ENUM_SERIALIZATION_FUNCTIONS(InputAction, CASE_INSENSITIVE, {
+     {INPUT_ACTION_DIALOG_RIGHT, "DIALOG RIGHT"},
+     {INPUT_ACTION_DIALOG_PRESS, "DIALOG SELECT"},
+     {INPUT_ACTION_ESCAPE, "ESCAPE"},
++    {INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW, "TOGGLE FULLSCREEN VIEW"},
+     {INPUT_ACTION_TOGGLE_MOUSE_LOOK, "TOGGLE MOUSE LOOK"},
+     {INPUT_ACTION_TOGGLE_WINDOW_MODE, "TOGGLE WINDOW MODE"}
+ });
+@@ -164,6 +165,7 @@ static constexpr IndexedArray<InputActionTriggerMode, INPUT_ACTION_FIRST_VALID,
+     {INPUT_ACTION_ARCOMAGE_DISCARD,     TRIGGER_ONCE},
+     {INPUT_ACTION_ARCOMAGE_LEFT,        TRIGGER_ONCE},
+     {INPUT_ACTION_ARCOMAGE_RIGHT,       TRIGGER_ONCE},
++    {INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW, TRIGGER_ONCE},
+ };
+ 
+ InputActionTriggerMode triggerModeForInputAction(InputAction action) {
+diff --git a/src/Io/InputEnums.h b/src/Io/InputEnums.h
+index b9b641b..3d38595 100644
+--- a/src/Io/InputEnums.h
++++ b/src/Io/InputEnums.h
+@@ -78,11 +78,12 @@ enum class InputAction {
+     INPUT_ACTION_ARCOMAGE_DISCARD,
+     INPUT_ACTION_ARCOMAGE_LEFT,
+     INPUT_ACTION_ARCOMAGE_RIGHT,
++    INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW,
+ 
+     INPUT_ACTION_INVALID = -1,
+ 
+     INPUT_ACTION_FIRST_VALID = INPUT_ACTION_MOVE_FORWARD,
+-    INPUT_ACTION_LAST_VALID = INPUT_ACTION_ARCOMAGE_RIGHT,
++    INPUT_ACTION_LAST_VALID = INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW,
+ 
+     INPUT_ACTION_FIRST_CONFIGURABLE = INPUT_ACTION_MOVE_FORWARD, // Configurable from the game options menu.
+     INPUT_ACTION_LAST_CONFIGURABLE = INPUT_ACTION_FLY_LAND,
+-- 
+2.50.1
+

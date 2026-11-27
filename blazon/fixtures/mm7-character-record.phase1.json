@@ -1,0 +1,126 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "openenroth-mm7:character-record-test",
+  "sequence": 1,
+  "transaction_id": "openenroth-mm7:character-record-test:transaction:1",
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "mm7/party/character/slot/1",
+          "kind": "character",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:character-record-test"},
+          "origin": "Party::pCharacters",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "value": {"type": "text", "text": "Zoltan"}
+        },
+        {
+          "id": "mm7/character-record",
+          "kind": "screen",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:character-record-test"},
+          "origin": "GUIWindow_CharacterRecord",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "value": {"type": "text", "text": "Character Record"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/character-record/1/tab",
+        "kind": "mm7.character_record.tab.state",
+        "complete": true,
+        "subject": "mm7/party/character/slot/1",
+        "lifetime": {"kind": "character_record_instance", "id": "mm7/character-record/1"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/character-record/1/field/tab",
+          "kind": "field",
+          "key": "tab",
+          "lifetime": {"kind": "character_record_instance", "id": "mm7/character-record/1"},
+          "origin": "GUIWindow_CharacterRecord current tab",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "relationships": {"collection": "mm7/character-record/1/tab", "subject": "mm7/party/character/slot/1"},
+          "value": {"type": "text", "text": "Inventory", "display": "Inventory"}
+        },
+        {
+          "id": "mm7/character-record/1/field/contents",
+          "kind": "field",
+          "key": "contents",
+          "lifetime": {"kind": "character_record_instance", "id": "mm7/character-record/1"},
+          "origin": "Character state and game tables",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "relationships": {"collection": "mm7/character-record/1/tab", "subject": "mm7/party/character/slot/1"},
+          "value": {
+            "type": "text",
+            "text": "Bag: Spellbook, Spellbook, Spellbook. Equipped: Staff, Emerald Ring",
+            "display": "Bag: Spellbook, Spellbook, Spellbook. Equipped: Staff, Emerald Ring"
+          }
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/character-record/1/entry",
+        "kind": "mm7.character_record.entry.state",
+        "complete": true,
+        "subject": "mm7/party/character/slot/1",
+        "lifetime": {"kind": "character_record_instance", "id": "mm7/character-record/1"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/character-record/1/field/entry_tab",
+          "kind": "field",
+          "key": "entry_tab",
+          "lifetime": {"kind": "character_record_instance", "id": "mm7/character-record/1"},
+          "origin": "GUIWindow_CharacterRecord current tab",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "relationships": {"collection": "mm7/character-record/1/entry", "subject": "mm7/party/character/slot/1"},
+          "value": {"type": "text", "text": "Inventory", "display": "Inventory"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/character-record/focus/2/state",
+        "kind": "mm7.character_record.focus.state",
+        "complete": true,
+        "subject": "mm7/character-record",
+        "lifetime": {"kind": "character_record_focus_instance", "id": "mm7/character-record/focus/2"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/character-record/focus/2/field/focus",
+          "kind": "field",
+          "key": "focus",
+          "lifetime": {"kind": "character_record_focus_instance", "id": "mm7/character-record/focus/2"},
+          "origin": "GUIWindow controls, character state, equipment hit map, and award table",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "8673e3e7+blazon-pointer", "hook": "GUIWindow_CharacterRecord::Update"},
+          "relationships": {"collection": "mm7/character-record/focus/2/state", "subject": "mm7/character-record"},
+          "value": {"type": "text", "text": "Staff, equipped", "display": "Staff, equipped"}
+        }
+      ]
+    }
+  ]
+}

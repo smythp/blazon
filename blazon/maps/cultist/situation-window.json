@@ -1,0 +1,130 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.situation-window",
+  "version": "0.4.0",
+  "structure": {
+    "id": "cultist.situation.window",
+    "collection_kind": "cultist.situation.window",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist Situation prototype",
+      "basis": "Displayed SituationWindow title and selected visible NotesSphere TextManifestation, admitted only from a fresh top uGUI hit and a settled open window. Optional countdown comes from the declared SituationCountdownDisplay inside a settled owned dominion.",
+      "context": "Cultist 2026.1.g.2; title/body hover accepted by Patrick; countdown added after capture input110, native validation pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/SituationObservation.cs; SituationWindow.cs; NotesSphere.cs; TextManifestation.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Title",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "The cleaned text of the SituationWindow's displayed title TMP component, not Situation.Label, Verb.Label or recipe data.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SituationWindow.Title and Attach/OnPayloadChanged"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Body",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "The cleaned TMP text owned by the selected valid NotesSphere token's displayed TextManifestation; GetNotesSphere is never called.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "NotesSphere.GetVisibleToken and TextManifestation.textComponent"
+            }
+          ]
+        }
+      },
+      {
+        "key": "countdown",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Time remaining",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "Existing displayed countdownText on a unique SituationCountdownDisplay within the window owned settled dominions; absent or unsafe display contributes no countdown. An absent display uses whitespace to satisfy nonempty protocol text; has_countdown=0 prevents it being voiced.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SituationDominion.RegisterFor; SituationCountdownDisplay.TimerValuesChanged; SituationObservation.ReadCountdown"
+            }
+          ]
+        }
+      },
+      {
+        "key": "has_countdown",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Countdown displayed",
+        "provenance": {
+          "author": "Blazon Cultist Situation prototype",
+          "basis": "Existing displayed countdownText on a unique SituationCountdownDisplay within the window owned settled dominions; absent or unsafe display contributes no countdown.",
+          "context": "Cultist 2026.1.g.2 actual-reference build.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SituationDominion.RegisterFor; SituationCountdownDisplay.TimerValuesChanged; SituationObservation.ReadCountdown"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "situation.window.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.title.value.display",
+      "fields.body.value.display",
+      "fields.countdown.value.display",
+      "fields.has_countdown.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.title.value.display}. {fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist Situation prototype",
+      "basis": "One command-triggered hover map; the Source publishes and reads on a newly admitted target, so no parallel automatic copy exists.",
+      "context": "Cultist 2026.1.g.2; automatic hover policy is owned by root's router.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/SituationObservation.cs"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "countdown",
+        "when": {
+          "path": "fields.has_countdown.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.title.value.display}. Time remaining: {fields.countdown.value.display}. {fields.body.value.display}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.quest-book-page",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.quest-book.page",
+    "collection_kind": "mm7.book.quest.page.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "plunger-0829",
+      "basis": "the quest-book composer emits a complete current page with each quest-bit member in game-table order and an ordered read field derived from those members",
+      "context": "Might and Magic VII SCREEN_BOOKS quest-log page",
+      "confirmations": [
+        {"kind": "impetus", "record": "Mapper: MM7 quest log"},
+        {"kind": "source-audit", "record": "BlazonBridge::emitBookPage and pQuestTable"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "page",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Page",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "GUIWindow_QuestBook current page",
+          "context": "current quest page",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_QuestBook::_currentPage"}]
+        }
+      },
+      {
+        "key": "page_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Page count",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "the page partition produced by the quest book font layout",
+          "context": "current quest page",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_QuestBook::questsOnPage"}]
+        }
+      },
+      {
+        "key": "contents",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Quests",
+        "provenance": {
+          "author": "plunger-0829",
+          "basis": "ordered page members identified by QuestBit and read from pQuestTable, never captured DrawText",
+          "context": "current quest page",
+          "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::bookPageText"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "quest-book.read-page",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.id",
+      "fields.page.value.display",
+      "fields.page.value.integer",
+      "fields.page_count.value.display",
+      "fields.page_count.value.integer",
+      "fields.contents.value.display",
+      "fields.contents.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "Page {fields.page.value.display} of {fields.page_count.value.display}. {fields.contents.value.display}",
+    "semantic_key": "{subject.id}:{fields.page.value.integer}:{fields.page_count.value.integer}:{fields.contents.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "navigation",
+    "provenance": {
+      "author": "plunger-0829",
+      "basis": "the entry map queues this page after its title; F4 interrupts to explicitly read the same page again in table order",
+      "context": "quest-book entry follow-up and on-demand page read",
+      "confirmations": [{"kind": "impetus", "record": "Mapper: MM7 quest log"}]
+    }
+  }
+}

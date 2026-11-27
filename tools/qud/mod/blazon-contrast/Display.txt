@@ -1,0 +1,35 @@
+{
+    "colors":{
+        "r":"FF8A80",
+        "R":"FF5252",
+        "g":"66FF99",
+        "G":"00FF66",
+        "b":"66B2FF",
+        "B":"3399FF",
+        "c":"80FFFF",
+        "C":"40E0FF",
+        "m":"FF80FF",
+        "M":"FF4DFF",
+        "w":"F0E68C",
+        "W":"FFEB3B",
+        "k":"1C1C1C",
+        "K":"9E9E9E",
+        "y":"F5F5F5",
+        "Y":"FFFFFF",
+        "o":"FF9E40",
+        "O":"FFB300"
+    },
+
+    "camera":{
+        "background":"000000"
+    },
+
+    "shaders":{
+        "scanlines":{
+            "enable":"false"
+        },
+        "vignette":{
+            "enable":"false"
+        }
+    }
+}

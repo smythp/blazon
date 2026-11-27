@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Execute the real bridge against a private Unix socket. Only Unity's
+       logging is stubbed; field composition, serialization and sends are real. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LookTest.cs" />
+    <Compile Include="../../mod/blazon/BlazonBridge.cs" />
+    <Compile Include="../../mod/blazon/Authoring.cs" />
+    <Compile Include="../../mod/blazon/Lifetime.cs" />
+    <Compile Include="../../mod/blazon/SourceSession.cs" />
+    <Compile Include="../../mod/blazon/BlazonDiagnostics.cs" />
+
+    <Compile Include="../../mod/blazon/BlazonSender.cs" />
+    <Compile Include="../../mod/blazon/BlazonJsonCodec.cs" />
+    <Compile Include="../../mod/blazon/CodecException.cs" />
+    <Compile Include="../../mod/blazon/EncodedJson.cs" />
+    <Compile Include="../../mod/blazon/JsonCodec.cs" />
+    <Compile Include="../../mod/blazon/JsonMember.cs" />
+    <Compile Include="../../mod/blazon/JsonValue.cs" />
+    <Compile Include="../../mod/blazon/UnixDatagrams.cs" />
+    <Compile Include="../../mod/blazon/BlazonLookText.cs" />
+    <Compile Include="../../mod/blazon/BlazonCooking.cs" />
+    <Compile Include="../../mod/blazon/BlazonMarkup.cs" />
+    <Compile Include="../../mod/blazon/BlazonJson.cs" />
+    <Compile Include="../../mod/blazon/BlazonSheetText.cs" />
+  </ItemGroup>
+</Project>

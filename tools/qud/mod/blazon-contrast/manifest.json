@@ -1,0 +1,8 @@
+{
+  "ID": "BlazonContrast",
+  "Title": "{{Y|Blazon Contrast}}",
+  "Description": "High-contrast palette for low vision: bright, distinct hues on pure black, scanlines and vignette off. Data-only (Display.txt override); independent of the Blazon bridge mod and toggleable on its own.",
+  "Author": "Patrick Smyth",
+  "Version": "0.1.0",
+  "Tags": "Accessibility"
+}

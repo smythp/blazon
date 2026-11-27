@@ -1,0 +1,255 @@
+From 1a3e9673fa0328c33b7faef9f56d3846ef19f16e Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 18:00:15 -0400
+Subject: [PATCH] GUI: emit NPC dialogue for Blazon
+
+The dialogue window begins a dialogue instance in its constructor and
+ends it in its destructor. After it composes the body and option labels
+each frame, the bridge emits the NPC as subject with the body and the
+options as one complete collection, and the highlighted option as a
+second collection whenever it changes after the opening frame.
+---
+ src/GUI/UI/UIBlazon.cpp   | 117 ++++++++++++++++++++++++++++++++++++--
+ src/GUI/UI/UIBlazon.h     |  21 +++++++
+ src/GUI/UI/UIDialogue.cpp |  19 +++++++
+ 3 files changed, 153 insertions(+), 4 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 15a3b4e..ca8d7aa 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -27,6 +27,8 @@ constexpr const char *kBuild = "8673e3e7+blazon-pointer";
+ constexpr const char *kPointerCollectionKind = "mm7.under_pointer.state";
+ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
+ constexpr const char *kEventCollectionKind = "mm7.status_event.state";
++constexpr const char *kDialogueCollectionKind = "mm7.dialogue.state";
++constexpr const char *kDialogueFocusCollectionKind = "mm7.dialogue_focus.state";
+ constexpr const char *kSubjectId = "mm7/pointer";
+ constexpr const char *kGameSubjectId = "mm7/game";
+ 
+@@ -60,13 +62,41 @@ Json makeField(const std::string &instance, const std::string &collection, const
+     return field;
+ }
+ 
+-Json makeSubject(const std::string &sourceRun, const char *subjectId, const char *subjectKind, const char *origin,
+-                 const char *hook) {
++Json makeSubject(const std::string &sourceRun, const std::string &subjectId, const char *subjectKind,
++                 const char *origin, const char *hook, const std::string &name) {
+     Json subject = makePieceBase(subjectId, subjectKind, makeLifetime("game_session", sourceRun), origin, hook);
+-    subject["value"] = Json{{"type", "text"}, {"text", subjectKind}};
++    subject["value"] = Json{{"type", "text"}, {"text", name}};
+     return subject;
+ }
+ 
++Json makeTextField(const std::string &instance, const std::string &collection, const char *lifetimeKind,
++                   const std::string &subjectId, const char *key, const char *origin, const char *hook,
++                   const std::string &text) {
++    return makeField(instance, collection, lifetimeKind, subjectId.c_str(), key, origin, hook,
++                     Json{{"type", "text"}, {"text", text}, {"display", text}});
++}
++
++// A complete collection of text fields under one subject, as one replace with the subject upserted first.
++std::string makeCollection(const std::string &sourceRun, const std::string &instance, const std::string &collection,
++                           const char *lifetimeKind, const char *collectionKind, const std::string &subjectId,
++                           const char *subjectKind, const char *subjectOrigin, const std::string &subjectName,
++                           const char *hook, Json fields) {
++    Json upsert = Json{{"op", "upsert"},
++                       {"pieces", Json::array({makeSubject(sourceRun, subjectId, subjectKind, subjectOrigin, hook, subjectName)})}};
++    Json replace = Json{
++        {"op", "replace"},
++        {"collection", Json{
++            {"id", collection},
++            {"kind", collectionKind},
++            {"complete", true},
++            {"subject", subjectId},
++            {"lifetime", makeLifetime(lifetimeKind, instance)},
++        }},
++        {"pieces", std::move(fields)},
++    };
++    return Json::array({upsert, replace}).dump(-1, ' ', false, Json::error_handler_t::replace);
++}
++
+ // One complete text collection: the subject plus a text field and a kind field.
+ std::string makeTextCollection(const std::string &sourceRun, const std::string &instance, const char *lifetimeKind,
+                                const char *collectionKind, const char *subjectId, const char *subjectKind,
+@@ -74,7 +104,7 @@ std::string makeTextCollection(const std::string &sourceRun, const std::string &
+                                const std::string &text, const char *kindCode) {
+     std::string collection = instance + "/state";
+     Json upsert = Json{{"op", "upsert"},
+-                       {"pieces", Json::array({makeSubject(sourceRun, subjectId, subjectKind, subjectOrigin, hook)})}};
++                       {"pieces", Json::array({makeSubject(sourceRun, subjectId, subjectKind, subjectOrigin, hook, subjectKind)})}};
+     Json fields = Json::array();
+     fields.push_back(makeField(instance, collection, lifetimeKind, subjectId, "text", origin, hook,
+                                Json{{"type", "text"}, {"text", text}, {"display", text}}));
+@@ -251,6 +281,85 @@ void BlazonBridge::endEvent() {
+     _eventInstance = 0;
+ }
+ 
++void BlazonBridge::beginDialogue(int npcId) {
++    if (!_enabled)
++        return;
++    if (_dialogueInstance != 0)
++        endDialogue();
++    _dialogueInstance = ++_instanceSequence;
++    _dialogueEmitted = false;
++    _dialogueKey.clear();
++    _dialogueFocusSeen = false;
++    _dialogueFocusText.clear();
++}
++
++void BlazonBridge::observeDialogue(int npcId, std::string_view name, std::string_view body,
++                                   const std::vector<std::string> &options, int highlighted) {
++    if (!_enabled || _dialogueInstance == 0)
++        return;
++    std::string instance = "mm7/dialogue/" + std::to_string(_dialogueInstance);
++    std::string subjectId = "mm7/npc/" + std::to_string(npcId);
++    std::string subjectName = stripFontCodes(name);
++    std::string plainBody = stripFontCodes(body);
++    std::string optionText;
++    for (const std::string &option : options) {
++        std::string plain = stripFontCodes(option);
++        if (plain.empty())
++            continue;
++        if (!optionText.empty())
++            optionText += ", ";
++        optionText += plain;
++    }
++    if (plainBody.empty())
++        plainBody = "No message";
++    if (optionText.empty())
++        optionText = "none";
++
++    std::string key = subjectName + "\x1f" + plainBody + "\x1f" + optionText;
++    if (key != _dialogueKey) {
++        std::string collection = instance + "/state";
++        Json fields = Json::array();
++        fields.push_back(makeTextField(instance, collection, "dialogue_instance", subjectId, "body",
++                                       "GUIWindow_Dialogue::Update dialogue_string", "GUIWindow_Dialogue::Update", plainBody));
++        fields.push_back(makeTextField(instance, collection, "dialogue_instance", subjectId, "options",
++                                       "GUIButton::label per dialogue option", "GUIWindow_Dialogue::Update", optionText));
++        if (sendTransaction(makeCollection(_sourceRun, instance, collection, "dialogue_instance", kDialogueCollectionKind,
++                                           subjectId, "npc", "speakingNpcId", subjectName, "GUIWindow_Dialogue::Update",
++                                           std::move(fields)))) {
++            _dialogueEmitted = true;
++            _dialogueKey = key;
++        }
++    }
++
++    // The highlight follows the pointer. The first observation is the opening state and is not spoken on its own.
++    std::string focus = highlighted >= 0 && highlighted < static_cast<int>(options.size())
++                        ? stripFontCodes(options[highlighted]) : std::string();
++    if (!_dialogueFocusSeen) {
++        _dialogueFocusSeen = true;
++        _dialogueFocusText = focus;
++        return;
++    }
++    if (focus.empty() || focus == _dialogueFocusText)
++        return;
++    std::string collection = instance + "/focus";
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "dialogue_instance", subjectId, "option",
++                                   "GUIWindow::pCurrentPosActiveItem", "GUIWindow_Dialogue::Update", focus));
++    if (sendTransaction(makeCollection(_sourceRun, instance, collection, "dialogue_instance", kDialogueFocusCollectionKind,
++                                       subjectId, "npc", "speakingNpcId", subjectName, "GUIWindow_Dialogue::Update",
++                                       std::move(fields))))
++        _dialogueFocusText = focus;
++}
++
++void BlazonBridge::endDialogue() {
++    if (!_enabled || _dialogueInstance == 0)
++        return;
++    if (_dialogueEmitted)
++        sendTransaction(makeEnd("dialogue_instance", "mm7/dialogue/" + std::to_string(_dialogueInstance)));
++    _dialogueInstance = 0;
++    _dialogueEmitted = false;
++}
++
+ void BlazonBridge::observePopupHold(bool holding) {
+     if (!_enabled)
+         return;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 7d0e023..01826b4 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -71,6 +71,21 @@ class BlazonBridge {
+      */
+     void captureText(std::string_view text, bool title, int x, int y, int w, int h);
+ 
++    /**
++     * NPC dialogue window lifecycle and content. The window observes once per
++     * frame after it has composed its body and option labels.
++     *
++     * @param npcId                     Speaking NPC id, the subject.
++     * @param name                      NPC name and title as drawn.
++     * @param body                      Dialogue body with font codes.
++     * @param options                   Option labels in screen order, exit button last.
++     * @param highlighted               Index into options of the highlighted one, or -1.
++     */
++    void beginDialogue(int npcId);
++    void observeDialogue(int npcId, std::string_view name, std::string_view body,
++                         const std::vector<std::string> &options, int highlighted);
++    void endDialogue();
++
+     /**
+      * Explicit Blazon command from a key press.
+      *
+@@ -125,6 +140,12 @@ class BlazonBridge {
+     int _eventStamp = 0;
+     uint64_t _eventInstance = 0;
+ 
++    uint64_t _dialogueInstance = 0;
++    bool _dialogueEmitted = false;
++    std::string _dialogueKey;
++    bool _dialogueFocusSeen = false;
++    std::string _dialogueFocusText;
++
+     void sendHeartbeat();
+ 
+     uint64_t _frame = 0;
+diff --git a/src/GUI/UI/UIDialogue.cpp b/src/GUI/UI/UIDialogue.cpp
+index 28525aa..74e05f8 100644
+--- a/src/GUI/UI/UIDialogue.cpp
++++ b/src/GUI/UI/UIDialogue.cpp
+@@ -1,3 +1,4 @@
++#include "GUI/UI/UIBlazon.h"
+ #include "UIDialogue.h"
+ 
+ #include <memory>
+@@ -151,9 +152,11 @@ GUIWindow_Dialogue::GUIWindow_Dialogue(DialogWindowType type) : GUIWindow(WINDOW
+     setKeyboardControlGroup(optionList.size(), false, 0, 1);
+ 
+     CreateCharacterButtons();
++    BlazonBridge::instance().beginDialogue(speakingNpcId);
+ }
+ 
+ GUIWindow_Dialogue::~GUIWindow_Dialogue() {
++    BlazonBridge::instance().endDialogue();
+     if (houseNpcs[0].icon) {
+         houseNpcs[0].icon->release();
+     }
+@@ -276,6 +279,22 @@ void GUIWindow_Dialogue::Update() {
+         }
+     }
+ 
++    if (BlazonBridge::instance().enabled()) {
++        std::vector<std::string> optionLabels;
++        int highlighted = -1;
++        for (int i = pDialogueWindow->pStartingPosActiveItem; i < pDialogueWindow->pStartingPosActiveItem + pDialogueWindow->pNumPresenceButton; ++i) {
++            GUIButton *pButton = pDialogueWindow->GetControl(i);
++            if (!pButton)
++                break;
++            if (pDialogueWindow->pCurrentPosActiveItem == i)
++                highlighted = static_cast<int>(optionLabels.size());
++            optionLabels.push_back(pButton->label);
++        }
++        if (pBtn_ExitCancel)
++            optionLabels.push_back(pBtn_ExitCancel->label);
++        BlazonBridge::instance().observeDialogue(speakingNpcId, NameAndTitle(pNPC), dialogue_string, optionLabels, highlighted);
++    }
++
+     // Install Buttons(Установка кнопок)--------
+     Recti window = pDialogueWindow->frameRect;
+     window.x = SIDE_TEXT_BOX_POS_X;
+-- 
+2.50.1
+

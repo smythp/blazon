@@ -1,0 +1,865 @@
+[
+  {
+    "rule_id": "envelope.root",
+    "expected_token": "object",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__root_null",
+      "envelope__root_list",
+      "envelope__root_str",
+      "envelope__root_bool",
+      "envelope__root_int"
+    ],
+    "mutation_ids": [
+      "envelope__root_null",
+      "envelope__root_list",
+      "envelope__root_str",
+      "envelope__root_bool",
+      "envelope__root_int",
+      "property__mapping_vs_dict_domains__narrow"
+    ]
+  },
+  {
+    "rule_id": "envelope.type",
+    "expected_token": "transaction",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__type__missing",
+      "envelope__type__null",
+      "envelope__type__integer",
+      "envelope__type__boolean",
+      "envelope__type__list",
+      "envelope__type__object",
+      "envelope__type__empty",
+      "envelope__type__unsupported"
+    ],
+    "mutation_ids": [
+      "envelope__type__missing",
+      "envelope__type__null",
+      "envelope__type__integer",
+      "envelope__type__boolean",
+      "envelope__type__list",
+      "envelope__type__object",
+      "envelope__type__empty",
+      "envelope__type__unsupported"
+    ]
+  },
+  {
+    "rule_id": "envelope.schema",
+    "expected_token": "draft1_schema",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__schema__missing",
+      "envelope__schema__null",
+      "envelope__schema__integer",
+      "envelope__schema__boolean",
+      "envelope__schema__list",
+      "envelope__schema__object",
+      "envelope__schema__empty",
+      "envelope__schema__unsupported"
+    ],
+    "mutation_ids": [
+      "envelope__schema__missing",
+      "envelope__schema__null",
+      "envelope__schema__integer",
+      "envelope__schema__boolean",
+      "envelope__schema__list",
+      "envelope__schema__object",
+      "envelope__schema__empty",
+      "envelope__schema__unsupported"
+    ]
+  },
+  {
+    "rule_id": "envelope.source_run",
+    "expected_token": "nonempty_string",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__source_run__missing",
+      "envelope__source_run__null",
+      "envelope__source_run__integer",
+      "envelope__source_run__boolean",
+      "envelope__source_run__list",
+      "envelope__source_run__object",
+      "envelope__source_run__empty"
+    ],
+    "mutation_ids": [
+      "envelope__source_run__missing",
+      "envelope__source_run__null",
+      "envelope__source_run__integer",
+      "envelope__source_run__boolean",
+      "envelope__source_run__list",
+      "envelope__source_run__object",
+      "envelope__source_run__empty"
+    ]
+  },
+  {
+    "rule_id": "envelope.transaction_id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__transaction_id__missing",
+      "envelope__transaction_id__null",
+      "envelope__transaction_id__integer",
+      "envelope__transaction_id__boolean",
+      "envelope__transaction_id__list",
+      "envelope__transaction_id__object",
+      "envelope__transaction_id__empty"
+    ],
+    "mutation_ids": [
+      "envelope__transaction_id__missing",
+      "envelope__transaction_id__null",
+      "envelope__transaction_id__integer",
+      "envelope__transaction_id__boolean",
+      "envelope__transaction_id__list",
+      "envelope__transaction_id__object",
+      "envelope__transaction_id__empty"
+    ]
+  },
+  {
+    "rule_id": "envelope.sequence",
+    "expected_token": "positive_integer",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__sequence__missing",
+      "envelope__sequence__null",
+      "envelope__sequence__bool",
+      "envelope__sequence__float",
+      "envelope__sequence__string",
+      "envelope__sequence__zero",
+      "envelope__sequence__negative"
+    ],
+    "mutation_ids": [
+      "envelope__sequence__missing",
+      "envelope__sequence__null",
+      "envelope__sequence__bool",
+      "envelope__sequence__float",
+      "envelope__sequence__string",
+      "envelope__sequence__zero",
+      "envelope__sequence__negative"
+    ]
+  },
+  {
+    "rule_id": "envelope.operations",
+    "expected_token": "nonempty_list",
+    "positive_vector": "envelope__minimal_success",
+    "negative_vectors": [
+      "envelope__operations__missing",
+      "envelope__operations__null",
+      "envelope__operations__object",
+      "envelope__operations__string",
+      "envelope__operations__boolean",
+      "envelope__operations__empty"
+    ],
+    "mutation_ids": [
+      "envelope__operations__missing",
+      "envelope__operations__null",
+      "envelope__operations__object",
+      "envelope__operations__string",
+      "envelope__operations__boolean",
+      "envelope__operations__empty"
+    ]
+  },
+  {
+    "rule_id": "header.root",
+    "expected_token": "dict",
+    "positive_vector": "header_upsert__minimal_success",
+    "negative_vectors": [
+      "header_upsert__root_null",
+      "header_upsert__root_list",
+      "header_upsert__root_str",
+      "header_upsert__root_bool",
+      "header_upsert__root_int"
+    ],
+    "mutation_ids": [
+      "header_upsert__root_null",
+      "header_upsert__root_list",
+      "header_upsert__root_str",
+      "header_upsert__root_bool",
+      "header_upsert__root_int",
+      "property__mapping_vs_dict_domains__widen"
+    ]
+  },
+  {
+    "rule_id": "header.op",
+    "expected_token": "operation",
+    "positive_vector": "header_upsert__minimal_success",
+    "negative_vectors": [
+      "header_upsert__op__missing",
+      "header_upsert__op__null",
+      "header_upsert__op__integer",
+      "header_upsert__op__boolean",
+      "header_upsert__op__list",
+      "header_upsert__op__object",
+      "header_upsert__op__empty",
+      "header_upsert__op__unsupported"
+    ],
+    "mutation_ids": [
+      "header_upsert__op__missing",
+      "header_upsert__op__null",
+      "header_upsert__op__integer",
+      "header_upsert__op__boolean",
+      "header_upsert__op__list",
+      "header_upsert__op__object",
+      "header_upsert__op__empty",
+      "header_upsert__op__unsupported"
+    ]
+  },
+  {
+    "rule_id": "header.collection",
+    "expected_token": "dict",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection__missing",
+      "header_replace__collection__null",
+      "header_replace__collection__list",
+      "header_replace__collection__integer",
+      "header_replace__collection__boolean",
+      "header_replace__collection__string"
+    ],
+    "mutation_ids": [
+      "header_replace__collection__missing",
+      "header_replace__collection__null",
+      "header_replace__collection__list",
+      "header_replace__collection__integer",
+      "header_replace__collection__boolean",
+      "header_replace__collection__string",
+      "property__mapping_vs_dict_domains__collection"
+    ]
+  },
+  {
+    "rule_id": "header.collection.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_id__missing",
+      "header_replace__collection_id__null",
+      "header_replace__collection_id__integer",
+      "header_replace__collection_id__boolean",
+      "header_replace__collection_id__list",
+      "header_replace__collection_id__object",
+      "header_replace__collection_id__empty"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_id__missing",
+      "header_replace__collection_id__null",
+      "header_replace__collection_id__integer",
+      "header_replace__collection_id__boolean",
+      "header_replace__collection_id__list",
+      "header_replace__collection_id__object",
+      "header_replace__collection_id__empty"
+    ]
+  },
+  {
+    "rule_id": "header.collection.kind",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_kind__missing",
+      "header_replace__collection_kind__null",
+      "header_replace__collection_kind__integer",
+      "header_replace__collection_kind__boolean",
+      "header_replace__collection_kind__list",
+      "header_replace__collection_kind__object",
+      "header_replace__collection_kind__empty"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_kind__missing",
+      "header_replace__collection_kind__null",
+      "header_replace__collection_kind__integer",
+      "header_replace__collection_kind__boolean",
+      "header_replace__collection_kind__list",
+      "header_replace__collection_kind__object",
+      "header_replace__collection_kind__empty"
+    ]
+  },
+  {
+    "rule_id": "header.collection.complete",
+    "expected_token": "literal_true",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_complete__missing",
+      "header_replace__collection_complete__null",
+      "header_replace__collection_complete__false",
+      "header_replace__collection_complete__integer",
+      "header_replace__collection_complete__float",
+      "header_replace__collection_complete__list",
+      "header_replace__collection_complete__object",
+      "header_replace__collection_complete__empty",
+      "header_replace__collection_complete__wrong"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_complete__missing",
+      "header_replace__collection_complete__null",
+      "header_replace__collection_complete__false",
+      "header_replace__collection_complete__integer",
+      "header_replace__collection_complete__float",
+      "header_replace__collection_complete__list",
+      "header_replace__collection_complete__object",
+      "header_replace__collection_complete__empty",
+      "header_replace__collection_complete__wrong"
+    ]
+  },
+  {
+    "rule_id": "header.collection.lifetime",
+    "expected_token": "object",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_lifetime__missing",
+      "header_replace__collection_lifetime__null",
+      "header_replace__collection_lifetime__list",
+      "header_replace__collection_lifetime__integer",
+      "header_replace__collection_lifetime__boolean",
+      "header_replace__collection_lifetime__string"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_lifetime__missing",
+      "header_replace__collection_lifetime__null",
+      "header_replace__collection_lifetime__list",
+      "header_replace__collection_lifetime__integer",
+      "header_replace__collection_lifetime__boolean",
+      "header_replace__collection_lifetime__string",
+      "property__mapping_vs_dict_domains__collection_lifetime"
+    ]
+  },
+  {
+    "rule_id": "header.collection.lifetime.kind",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_lifetime_kind__missing",
+      "header_replace__collection_lifetime_kind__null",
+      "header_replace__collection_lifetime_kind__integer",
+      "header_replace__collection_lifetime_kind__boolean",
+      "header_replace__collection_lifetime_kind__list",
+      "header_replace__collection_lifetime_kind__object",
+      "header_replace__collection_lifetime_kind__empty"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_lifetime_kind__missing",
+      "header_replace__collection_lifetime_kind__null",
+      "header_replace__collection_lifetime_kind__integer",
+      "header_replace__collection_lifetime_kind__boolean",
+      "header_replace__collection_lifetime_kind__list",
+      "header_replace__collection_lifetime_kind__object",
+      "header_replace__collection_lifetime_kind__empty"
+    ]
+  },
+  {
+    "rule_id": "header.collection.lifetime.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_replace__minimal_success",
+    "negative_vectors": [
+      "header_replace__collection_lifetime_id__missing",
+      "header_replace__collection_lifetime_id__null",
+      "header_replace__collection_lifetime_id__integer",
+      "header_replace__collection_lifetime_id__boolean",
+      "header_replace__collection_lifetime_id__list",
+      "header_replace__collection_lifetime_id__object",
+      "header_replace__collection_lifetime_id__empty"
+    ],
+    "mutation_ids": [
+      "header_replace__collection_lifetime_id__missing",
+      "header_replace__collection_lifetime_id__null",
+      "header_replace__collection_lifetime_id__integer",
+      "header_replace__collection_lifetime_id__boolean",
+      "header_replace__collection_lifetime_id__list",
+      "header_replace__collection_lifetime_id__object",
+      "header_replace__collection_lifetime_id__empty"
+    ]
+  },
+  {
+    "rule_id": "header.lifetime",
+    "expected_token": "object",
+    "positive_vector": "header_end__minimal_success",
+    "negative_vectors": [
+      "header_end__lifetime__missing",
+      "header_end__lifetime__null",
+      "header_end__lifetime__list",
+      "header_end__lifetime__integer",
+      "header_end__lifetime__boolean",
+      "header_end__lifetime__string"
+    ],
+    "mutation_ids": [
+      "header_end__lifetime__missing",
+      "header_end__lifetime__null",
+      "header_end__lifetime__list",
+      "header_end__lifetime__integer",
+      "header_end__lifetime__boolean",
+      "header_end__lifetime__string",
+      "property__mapping_vs_dict_domains__lifetime"
+    ]
+  },
+  {
+    "rule_id": "header.lifetime.kind",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_end__minimal_success",
+    "negative_vectors": [
+      "header_end__lifetime_kind__missing",
+      "header_end__lifetime_kind__null",
+      "header_end__lifetime_kind__integer",
+      "header_end__lifetime_kind__boolean",
+      "header_end__lifetime_kind__list",
+      "header_end__lifetime_kind__object",
+      "header_end__lifetime_kind__empty"
+    ],
+    "mutation_ids": [
+      "header_end__lifetime_kind__missing",
+      "header_end__lifetime_kind__null",
+      "header_end__lifetime_kind__integer",
+      "header_end__lifetime_kind__boolean",
+      "header_end__lifetime_kind__list",
+      "header_end__lifetime_kind__object",
+      "header_end__lifetime_kind__empty"
+    ]
+  },
+  {
+    "rule_id": "header.lifetime.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "header_end__minimal_success",
+    "negative_vectors": [
+      "header_end__lifetime_id__missing",
+      "header_end__lifetime_id__null",
+      "header_end__lifetime_id__integer",
+      "header_end__lifetime_id__boolean",
+      "header_end__lifetime_id__list",
+      "header_end__lifetime_id__object",
+      "header_end__lifetime_id__empty"
+    ],
+    "mutation_ids": [
+      "header_end__lifetime_id__missing",
+      "header_end__lifetime_id__null",
+      "header_end__lifetime_id__integer",
+      "header_end__lifetime_id__boolean",
+      "header_end__lifetime_id__list",
+      "header_end__lifetime_id__object",
+      "header_end__lifetime_id__empty"
+    ]
+  },
+  {
+    "rule_id": "pieces.root",
+    "expected_token": "dict",
+    "positive_vector": "pieces__minimal_success",
+    "negative_vectors": [
+      "pieces__root_null",
+      "pieces__root_list",
+      "pieces__root_str",
+      "pieces__root_bool",
+      "pieces__root_int"
+    ],
+    "mutation_ids": [
+      "pieces__root_null",
+      "pieces__root_list",
+      "pieces__root_str",
+      "pieces__root_bool",
+      "pieces__root_int",
+      "property__mapping_vs_dict_domains__pieces_root"
+    ]
+  },
+  {
+    "rule_id": "pieces.pieces",
+    "expected_token": "nonempty_list",
+    "positive_vector": "pieces__minimal_success",
+    "negative_vectors": [
+      "pieces__pieces__missing",
+      "pieces__pieces__null",
+      "pieces__pieces__object",
+      "pieces__pieces__string",
+      "pieces__pieces__boolean",
+      "pieces__pieces__empty"
+    ],
+    "mutation_ids": [
+      "pieces__pieces__missing",
+      "pieces__pieces__null",
+      "pieces__pieces__object",
+      "pieces__pieces__string",
+      "pieces__pieces__boolean",
+      "pieces__pieces__empty"
+    ]
+  },
+  {
+    "rule_id": "pieces.pieces.*",
+    "expected_token": "dict",
+    "positive_vector": "pieces__minimal_success",
+    "negative_vectors": [
+      "pieces__preflight_wins",
+      "pieces__first_container_wins"
+    ],
+    "mutation_ids": [
+      "pieces__preflight_wins",
+      "pieces__first_container_wins",
+      "property__mapping_vs_dict_domains__element"
+    ]
+  },
+  {
+    "rule_id": "base.root",
+    "expected_token": "dict",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__root_null",
+      "base__root_list",
+      "base__root_str",
+      "base__root_bool",
+      "base__root_int"
+    ],
+    "mutation_ids": [
+      "base__root_null",
+      "base__root_list",
+      "base__root_str",
+      "base__root_bool",
+      "base__root_int",
+      "property__mapping_vs_dict_domains__base_root"
+    ]
+  },
+  {
+    "rule_id": "base.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__id__missing",
+      "base__id__null",
+      "base__id__integer",
+      "base__id__boolean",
+      "base__id__list",
+      "base__id__object",
+      "base__id__empty"
+    ],
+    "mutation_ids": [
+      "base__id__missing",
+      "base__id__null",
+      "base__id__integer",
+      "base__id__boolean",
+      "base__id__list",
+      "base__id__object",
+      "base__id__empty"
+    ]
+  },
+  {
+    "rule_id": "base.kind",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__kind__missing",
+      "base__kind__null",
+      "base__kind__integer",
+      "base__kind__boolean",
+      "base__kind__list",
+      "base__kind__object",
+      "base__kind__empty"
+    ],
+    "mutation_ids": [
+      "base__kind__missing",
+      "base__kind__null",
+      "base__kind__integer",
+      "base__kind__boolean",
+      "base__kind__list",
+      "base__kind__object",
+      "base__kind__empty"
+    ]
+  },
+  {
+    "rule_id": "base.lifetime",
+    "expected_token": "object",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__lifetime__missing",
+      "base__lifetime__null",
+      "base__lifetime__list",
+      "base__lifetime__integer",
+      "base__lifetime__boolean",
+      "base__lifetime__string"
+    ],
+    "mutation_ids": [
+      "base__lifetime__missing",
+      "base__lifetime__null",
+      "base__lifetime__list",
+      "base__lifetime__integer",
+      "base__lifetime__boolean",
+      "base__lifetime__string",
+      "property__mapping_vs_dict_domains__base_lifetime"
+    ]
+  },
+  {
+    "rule_id": "base.lifetime.kind",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__lifetime_kind__missing",
+      "base__lifetime_kind__null",
+      "base__lifetime_kind__integer",
+      "base__lifetime_kind__boolean",
+      "base__lifetime_kind__list",
+      "base__lifetime_kind__object",
+      "base__lifetime_kind__empty"
+    ],
+    "mutation_ids": [
+      "base__lifetime_kind__missing",
+      "base__lifetime_kind__null",
+      "base__lifetime_kind__integer",
+      "base__lifetime_kind__boolean",
+      "base__lifetime_kind__list",
+      "base__lifetime_kind__object",
+      "base__lifetime_kind__empty"
+    ]
+  },
+  {
+    "rule_id": "base.lifetime.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__lifetime_id__missing",
+      "base__lifetime_id__null",
+      "base__lifetime_id__integer",
+      "base__lifetime_id__boolean",
+      "base__lifetime_id__list",
+      "base__lifetime_id__object",
+      "base__lifetime_id__empty"
+    ],
+    "mutation_ids": [
+      "base__lifetime_id__missing",
+      "base__lifetime_id__null",
+      "base__lifetime_id__integer",
+      "base__lifetime_id__boolean",
+      "base__lifetime_id__list",
+      "base__lifetime_id__object",
+      "base__lifetime_id__empty"
+    ]
+  },
+  {
+    "rule_id": "base.origin",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__origin__missing",
+      "base__origin__null",
+      "base__origin__integer",
+      "base__origin__boolean",
+      "base__origin__list",
+      "base__origin__object",
+      "base__origin__empty"
+    ],
+    "mutation_ids": [
+      "base__origin__missing",
+      "base__origin__null",
+      "base__origin__integer",
+      "base__origin__boolean",
+      "base__origin__list",
+      "base__origin__object",
+      "base__origin__empty"
+    ]
+  },
+  {
+    "rule_id": "base.authority",
+    "expected_token": "nonempty_string",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__authority__missing",
+      "base__authority__null",
+      "base__authority__integer",
+      "base__authority__boolean",
+      "base__authority__list",
+      "base__authority__object",
+      "base__authority__empty"
+    ],
+    "mutation_ids": [
+      "base__authority__missing",
+      "base__authority__null",
+      "base__authority__integer",
+      "base__authority__boolean",
+      "base__authority__list",
+      "base__authority__object",
+      "base__authority__empty"
+    ]
+  },
+  {
+    "rule_id": "base.currency",
+    "expected_token": "literal_current",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__currency__missing",
+      "base__currency__null",
+      "base__currency__false",
+      "base__currency__integer",
+      "base__currency__float",
+      "base__currency__list",
+      "base__currency__object",
+      "base__currency__empty",
+      "base__currency__wrong"
+    ],
+    "mutation_ids": [
+      "base__currency__missing",
+      "base__currency__null",
+      "base__currency__false",
+      "base__currency__integer",
+      "base__currency__float",
+      "base__currency__list",
+      "base__currency__object",
+      "base__currency__empty",
+      "base__currency__wrong"
+    ]
+  },
+  {
+    "rule_id": "base.provenance",
+    "expected_token": "object",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__provenance__missing",
+      "base__provenance__null",
+      "base__provenance__list",
+      "base__provenance__integer",
+      "base__provenance__boolean",
+      "base__provenance__string"
+    ],
+    "mutation_ids": [
+      "base__provenance__missing",
+      "base__provenance__null",
+      "base__provenance__list",
+      "base__provenance__integer",
+      "base__provenance__boolean",
+      "base__provenance__string",
+      "property__mapping_vs_dict_domains__base_provenance"
+    ]
+  },
+  {
+    "rule_id": "base.value",
+    "expected_token": "object",
+    "positive_vector": "base__minimal_success",
+    "negative_vectors": [
+      "base__value__missing",
+      "base__value__null",
+      "base__value__list",
+      "base__value__integer",
+      "base__value__boolean",
+      "base__value__string"
+    ],
+    "mutation_ids": [
+      "base__value__missing",
+      "base__value__null",
+      "base__value__list",
+      "base__value__integer",
+      "base__value__boolean",
+      "base__value__string",
+      "property__mapping_vs_dict_domains__base_value"
+    ]
+  },
+  {
+    "rule_id": "replacement.root",
+    "expected_token": "object",
+    "positive_vector": "replacement__minimal_success",
+    "negative_vectors": [
+      "replacement__root_null",
+      "replacement__root_list",
+      "replacement__root_str",
+      "replacement__root_bool",
+      "replacement__root_int"
+    ],
+    "mutation_ids": [
+      "replacement__root_null",
+      "replacement__root_list",
+      "replacement__root_str",
+      "replacement__root_bool",
+      "replacement__root_int",
+      "property__mapping_vs_dict_domains__member_root"
+    ]
+  },
+  {
+    "rule_id": "replacement.id",
+    "expected_token": "nonempty_string",
+    "positive_vector": "replacement__minimal_success",
+    "negative_vectors": [
+      "replacement__id__missing",
+      "replacement__id__null",
+      "replacement__id__integer",
+      "replacement__id__boolean",
+      "replacement__id__list",
+      "replacement__id__object",
+      "replacement__id__empty"
+    ],
+    "mutation_ids": [
+      "replacement__id__missing",
+      "replacement__id__null",
+      "replacement__id__integer",
+      "replacement__id__boolean",
+      "replacement__id__list",
+      "replacement__id__object",
+      "replacement__id__empty"
+    ]
+  },
+  {
+    "rule_id": "replacement.relationships",
+    "expected_token": "object",
+    "positive_vector": "replacement__minimal_success",
+    "negative_vectors": [
+      "replacement__relationships__missing",
+      "replacement__relationships__null",
+      "replacement__relationships__list",
+      "replacement__relationships__integer",
+      "replacement__relationships__boolean",
+      "replacement__relationships__string"
+    ],
+    "mutation_ids": [
+      "replacement__relationships__missing",
+      "replacement__relationships__null",
+      "replacement__relationships__list",
+      "replacement__relationships__integer",
+      "replacement__relationships__boolean",
+      "replacement__relationships__string",
+      "property__mapping_vs_dict_domains__member_relationships"
+    ]
+  },
+  {
+    "rule_id": "replacement.relationships.collection",
+    "expected_token": "replacement_collection",
+    "positive_vector": "replacement__minimal_success",
+    "negative_vectors": [
+      "replacement__relationships_collection__missing",
+      "replacement__relationships_collection__null",
+      "replacement__relationships_collection__false",
+      "replacement__relationships_collection__integer",
+      "replacement__relationships_collection__float",
+      "replacement__relationships_collection__list",
+      "replacement__relationships_collection__object",
+      "replacement__relationships_collection__empty",
+      "replacement__relationships_collection__wrong"
+    ],
+    "mutation_ids": [
+      "replacement__relationships_collection__missing",
+      "replacement__relationships_collection__null",
+      "replacement__relationships_collection__false",
+      "replacement__relationships_collection__integer",
+      "replacement__relationships_collection__float",
+      "replacement__relationships_collection__list",
+      "replacement__relationships_collection__object",
+      "replacement__relationships_collection__empty",
+      "replacement__relationships_collection__wrong"
+    ]
+  },
+  {
+    "rule_id": "replacement.duplicate",
+    "expected_token": "unique_replacement_id",
+    "positive_vector": "replacement__minimal_success",
+    "negative_vectors": [
+      "replacement__duplicate"
+    ],
+    "mutation_ids": [
+      "replacement__duplicate"
+    ]
+  },
+  {
+    "rule_id": "diagnostic.pointer.chunking",
+    "expected_token": "operation",
+    "positive_vector": "header_upsert__minimal_success",
+    "negative_vectors": [
+      "fable__pointer_chunk__one_billion",
+      "fable__pointer_chunk__one_billion_plus_one",
+      "fable__pointer_chunk__one_quintillion_plus_five",
+      "fable__pointer_chunk__ten_pow_27_plus_seven"
+    ],
+    "mutation_ids": [
+      "fable__pointer_chunk__one_billion",
+      "fable__pointer_chunk__one_billion_plus_one",
+      "fable__pointer_chunk__one_quintillion_plus_five",
+      "fable__pointer_chunk__ten_pow_27_plus_seven"
+    ],
+    "attribution": "Large index formatting across decimal chunk boundaries"
+  }
+]

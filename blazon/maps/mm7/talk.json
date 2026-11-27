@@ -1,0 +1,73 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.talk",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.dialogue",
+    "collection_kind": "mm7.dialogue.state",
+    "subject_kind": "npc",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 4, iterate-and-smoke)",
+      "basis": "GUIWindow_Dialogue::Update composes the NPC name and title, the dialogue body for the displayed topic, and the visible actions in screen order; a dialogue with no topics is a message window whose image-backed action is Close",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII. The map id sorts after popup and before under-pointer on purpose: explicit reads pick the first map that builds, so a held popup wins, then the dialogue, then hover text",
+      "confirmations": [
+        {"kind": "impetus", "record": "Patrick 2026-08-27: when I converse with someone I don't hear the interaction; dialogue not spoken"},
+        {"kind": "evidence", "record": "raw draws session 20260827T212407: Deanna the Cook, the hire pitch, More Information, Hire; screenshots mm7-dialogue-popup-20260827.png and mm7-conversation-20260827.png"},
+        {"kind": "source-audit", "record": "src/GUI/UI/UIDialogue.cpp GUIWindow_Dialogue::Update, topics from npcDialogueOptionString with DialogueId in msg_param; no-topic message windows use the Close action painted by ui_exit_cancel_button_background"},
+        {"kind": "evidence", "record": "capture 20260828T201338 input 1: Margaret the Docent's Welcome to Emerald Island tour message, no topics, Close visible as its only action"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Says",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "dialogue_string for the displayed topic: greeting, join text, benefits, dismiss text, scripted line or arena message; font codes stripped, No message when empty",
+          "context": "NPC dialogue body",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_Dialogue::Update switch on _displayedDialogue"}]
+        }
+      },
+      {
+        "key": "options",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Options",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "visible actions in screen order, comma separated; no-topic message windows supply Close as their only action, conversations end with their localized exit label",
+          "context": "NPC dialogue options",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_Dialogue constructor CreateButton per DialogueId, pBtn_ExitCancel"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "dialogue.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.name",
+      "subject.id",
+      "fields.body.value.display",
+      "fields.body.value.text",
+      "fields.options.label",
+      "fields.options.value.display",
+      "fields.options.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}. {fields.body.value.display} {fields.options.label}: {fields.options.value.display}.",
+    "semantic_key": "{subject.id}:{fields.body.value.text}:{fields.options.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "opening a conversation or changing topic reads who is speaking, what they say, and what can be chosen; F4 reads it again",
+      "context": "NPC dialogue, the first MM7 scope with a real subject",
+      "confirmations": [{"kind": "impetus", "record": "Patrick 2026-08-27"}]
+    }
+  }
+}

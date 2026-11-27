@@ -1,0 +1,29 @@
+From 1c2ec478aa0f544046327fa307f78e4994e3bf02 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 23:39:59 -0400
+Subject: [PATCH] GUI: use fullscreen viewport for pointing
+
+---
+ src/GUI/UI/UIGame.cpp | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/GUI/UI/UIGame.cpp b/src/GUI/UI/UIGame.cpp
+index 72bd8ab..30513b2 100644
+--- a/src/GUI/UI/UIGame.cpp
++++ b/src/GUI/UI/UIGame.cpp
+@@ -870,8 +870,10 @@ void GameUI_WritePointedObjectStatusString() {
+     };
+ 
+     if (current_screen_type == SCREEN_GAME) {
+-        if (pX <= (renDims.w - 1) * 0.73125 &&
+-            pY <= (renDims.h - 1) * 0.73125) {
++        bool insideGameViewport = engine->config->graphics.FullscreenView.value()
++                                  ? pViewport.contains(mousePos)
++                                  : pX <= (renDims.w - 1) * 0.73125 && pY <= (renDims.h - 1) * 0.73125;
++        if (insideGameViewport) {
+             if (!pViewport.contains(Pointi(pX, pY))) {
+                 if (uLastPointedObjectID) {
+                     engine->_statusBar->clearPermanent();
+-- 
+2.50.1
+

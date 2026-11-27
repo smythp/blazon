@@ -1,0 +1,431 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.StatusScreensScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/tab/1/state",
+     "kind": "qud.tab.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "tab_instance",
+      "id": "qud/tab/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/tab/1/field/label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/1"
+      },
+      "origin": "IStatusScreen.GetTabString",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Equipment",
+       "display": "Equipment"
+      }
+     },
+     {
+      "id": "qud/tab/1/field/index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/1"
+      },
+      "origin": "StatusScreensScreen selected tab position",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/tab/1/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/1"
+      },
+      "origin": "StatusScreensScreen non-null tab count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 8,
+       "display": "8"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "tab_instance",
+     "id": "qud/tab/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.StatusScreensScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/tab/2/state",
+     "kind": "qud.tab.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "tab_instance",
+      "id": "qud/tab/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/tab/2/field/label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "IStatusScreen.GetTabString",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Skills",
+       "display": "Skills"
+      }
+     },
+     {
+      "id": "qud/tab/2/field/index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "StatusScreensScreen selected tab position",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/tab/2/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "StatusScreensScreen non-null tab count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 8,
+       "display": "8"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.StatusScreensScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/tab/2/state",
+     "kind": "qud.tab.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "tab_instance",
+      "id": "qud/tab/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/tab/2/field/label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "IStatusScreen.GetTabString",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Skills",
+       "display": "Skills"
+      }
+     },
+     {
+      "id": "qud/tab/2/field/index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "StatusScreensScreen selected tab position",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/tab/2/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "tab_instance",
+       "id": "qud/tab/2"
+      },
+      "origin": "StatusScreensScreen non-null tab count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update BlazonTabs.Sweep"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/tab/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 8,
+       "display": "8"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "tab_instance",
+     "id": "qud/tab/2"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "xeen-tavern-run-1",
+  "transaction_id": "xeen-tavern-run-1:transaction:1",
+  "sequence": 1,
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "xeen/character/3",
+          "kind": "character",
+          "lifetime": {"kind": "game_session", "id": "xeen-tavern-run-1"},
+          "origin": "Character::_rosterId",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "44e29deb+blazon-tavern"},
+          "value": {"type": "text", "text": "Arturius"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "xeen/location/tavern/1/state",
+        "kind": "xeen.location.tavern.state",
+        "complete": true,
+        "subject": "xeen/character/3",
+        "lifetime": {"kind": "dialog_instance", "id": "xeen/location/tavern/1"}
+      },
+      "pieces": [
+        {
+          "id": "xeen/location/tavern/1/field/body_kind",
+          "kind": "field",
+          "key": "body_kind",
+          "lifetime": {"kind": "dialog_instance", "id": "xeen/location/tavern/1"},
+          "origin": "TavernLocation dialog state",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "44e29deb+blazon-tavern"},
+          "relationships": {"collection": "xeen/location/tavern/1/state", "subject": "xeen/character/3"},
+          "value": {"type": "enum", "code": "menu", "display": "menu"}
+        },
+        {
+          "id": "xeen/location/tavern/1/field/body",
+          "kind": "field",
+          "key": "body",
+          "lifetime": {"kind": "dialog_instance", "id": "xeen/location/tavern/1"},
+          "origin": "Res.FOOD_AND_DRINK and TAVERN_TEXT frame actions, codes stripped",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "44e29deb+blazon-tavern"},
+          "relationships": {"collection": "xeen/location/tavern/1/state", "subject": "xeen/character/3"},
+          "value": {"type": "text", "text": "Drink, Food, Tip, Rumors, Sign in, Escape", "display": "Drink, Food, Tip, Rumors, Sign in, Escape"}
+        },
+        {
+          "id": "xeen/location/tavern/1/field/gold",
+          "kind": "field",
+          "key": "gold",
+          "lifetime": {"kind": "dialog_instance", "id": "xeen/location/tavern/1"},
+          "origin": "Party::_gold",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "44e29deb+blazon-tavern"},
+          "relationships": {"collection": "xeen/location/tavern/1/state", "subject": "xeen/character/3"},
+          "value": {"type": "integer", "integer": 800, "display": "800"}
+        }
+      ]
+    }
+  ]
+}

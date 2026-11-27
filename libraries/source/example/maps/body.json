@@ -1,0 +1,84 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "example.popup-body",
+  "version": "0.1.0",
+  "structure": {
+    "id": "example.body",
+    "collection_kind": "example.body",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Source example",
+      "basis": "Explicit fields observed by example/Program.cs",
+      "context": "Standalone demonstration",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "libraries/source/example/Program.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "body",
+        "provenance": {
+          "author": "Blazon Source example",
+          "basis": "Explicit fields observed by example/Program.cs",
+          "context": "Standalone demonstration",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "libraries/source/example/Program.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Title",
+        "provenance": {
+          "author": "Blazon Source example",
+          "basis": "Explicit fields observed by example/Program.cs",
+          "context": "Standalone demonstration",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "libraries/source/example/Program.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "body",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "example",
+    "provenance": {
+      "author": "Blazon Source example",
+      "basis": "Explicit fields observed by example/Program.cs",
+      "context": "Standalone demonstration",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "libraries/source/example/Program.cs"
+        }
+      ]
+    }
+  }
+}

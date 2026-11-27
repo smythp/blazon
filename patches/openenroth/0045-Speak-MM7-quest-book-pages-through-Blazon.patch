@@ -1,0 +1,537 @@
+From 09c17615bf8b98d8ef4f04c774914944247354b2 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Sat, 29 Aug 2026 10:39:17 -0400
+Subject: [PATCH] Speak MM7 quest book pages through Blazon
+
+---
+ src/GUI/UI/Books/QuestBook.cpp   | 129 +++++++++++++++++++++++--
+ src/GUI/UI/Books/QuestBook.h     |   5 +-
+ src/GUI/UI/Tests/UIBlazon_ut.cpp |  13 +++
+ src/GUI/UI/UIBlazon.cpp          | 156 +++++++++++++++++++++++++++++++
+ src/GUI/UI/UIBlazon.h            |  54 ++++++++++-
+ src/GUI/UI/UIBooks.cpp           |   2 +
+ 6 files changed, 348 insertions(+), 11 deletions(-)
+
+diff --git a/src/GUI/UI/Books/QuestBook.cpp b/src/GUI/UI/Books/QuestBook.cpp
+index b3f34df..1273b8f 100644
+--- a/src/GUI/UI/Books/QuestBook.cpp
++++ b/src/GUI/UI/Books/QuestBook.cpp
+@@ -13,12 +13,88 @@
+ 
+ #include "GUI/GUIButton.h"
+ #include "GUI/UI/UIGame.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/Books/QuestBook.h"
+ 
+ #include "Media/Audio/AudioPlayer.h"
+ 
+ GraphicsImage *ui_book_quests_background = nullptr;
+ 
++static std::string_view questBitName(QuestBit questBit) {
++    switch (questBit) {
++      case QBIT_EMERALD_ISLAND_RED_POTION_ACTIVE: return "QBIT_EMERALD_ISLAND_RED_POTION_ACTIVE";
++      case QBIT_EMERALD_ISLAND_SEASHELL_ACTIVE: return "QBIT_EMERALD_ISLAND_SEASHELL_ACTIVE";
++      case QBIT_EMERALD_ISLAND_LONGBOW_ACTIVE: return "QBIT_EMERALD_ISLAND_LONGBOW_ACTIVE";
++      case QBIT_EMERALD_ISLAND_PLATE_ACTIVE: return "QBIT_EMERALD_ISLAND_PLATE_ACTIVE";
++      case QBIT_EMERALD_ISLAND_LUTE_ACTIVE: return "QBIT_EMERALD_ISLAND_LUTE_ACTIVE";
++      case QBIT_EMERALD_ISLAND_HAT_ACTIVE: return "QBIT_EMERALD_ISLAND_HAT_ACTIVE";
++      case QBIT_EMERALD_ISLAND_MARGARETH_OFF: return "QBIT_EMERALD_ISLAND_MARGARETH_OFF";
++      case QBIT_EVENMORN_MAP_FOUND: return "QBIT_EVENMORN_MAP_FOUND";
++      case QBIT_HARMONDALE_REBUILT: return "QBIT_HARMONDALE_REBUILT";
++      case QBIT_LIGHT_PATH: return "QBIT_LIGHT_PATH";
++      case QBIT_DARK_PATH: return "QBIT_DARK_PATH";
++      case QBIT_110: return "QBIT_110";
++      case QBIT_114: return "QBIT_114";
++      case QBIT_120: return "QBIT_120";
++      case QBIT_123: return "QBIT_123";
++      case QBIT_ESCAPED_EMERALD_ISLE: return "QBIT_ESCAPED_EMERALD_ISLE";
++      case QBIT_OBELISK_IN_HARMONDALE_FOUND: return "QBIT_OBELISK_IN_HARMONDALE_FOUND";
++      case QBIT_OBELISK_IN_ERATHIA_FOUND: return "QBIT_OBELISK_IN_ERATHIA_FOUND";
++      case QBIT_OBELISK_IN_TULAREAN_FOREST_FOUND: return "QBIT_OBELISK_IN_TULAREAN_FOREST_FOUND";
++      case QBIT_OBELISK_IN_DEYJA_FOUND: return "QBIT_OBELISK_IN_DEYJA_FOUND";
++      case QBIT_OBELISK_IN_BRACADA_DESERT_FOUND: return "QBIT_OBELISK_IN_BRACADA_DESERT_FOUND";
++      case QBIT_OBELISK_IN_CELESTE_FOUND: return "QBIT_OBELISK_IN_CELESTE_FOUND";
++      case QBIT_OBELISK_IN_THE_PIT_FOUND: return "QBIT_OBELISK_IN_THE_PIT_FOUND";
++      case QBIT_OBELISK_IN_EVENMORN_ISLAND_FOUND: return "QBIT_OBELISK_IN_EVENMORN_ISLAND_FOUND";
++      case QBIT_OBELISK_IN_MOUNT_NIGHON_FOUND: return "QBIT_OBELISK_IN_MOUNT_NIGHON_FOUND";
++      case QBIT_OBELISK_IN_BARROW_DOWNS_FOUND: return "QBIT_OBELISK_IN_BARROW_DOWNS_FOUND";
++      case QBIT_OBELISK_IN_LAND_OF_THE_GIANTS_FOUND: return "QBIT_OBELISK_IN_LAND_OF_THE_GIANTS_FOUND";
++      case QBIT_OBELISK_IN_TATALIA_FOUND: return "QBIT_OBELISK_IN_TATALIA_FOUND";
++      case QBIT_OBELISK_IN_AVLEE_FOUND: return "QBIT_OBELISK_IN_AVLEE_FOUND";
++      case QBIT_OBELISK_IN_STONE_CITY_FOUND: return "QBIT_OBELISK_IN_STONE_CITY_FOUND";
++      case QBIT_OBELISK_TREASURE_FOUND: return "QBIT_OBELISK_TREASURE_FOUND";
++      case QBIT_SPLITTER_FOUND: return "QBIT_SPLITTER_FOUND";
++      case QBIT_REMOVE_FEAR_FOUND: return "QBIT_REMOVE_FEAR_FOUND";
++      case QBIT_FOUNTAIN_IN_HARMONDALE_ACTIVATED: return "QBIT_FOUNTAIN_IN_HARMONDALE_ACTIVATED";
++      case QBIT_FOUNTAIN_IN_STEADWICK_ACTIVATED: return "QBIT_FOUNTAIN_IN_STEADWICK_ACTIVATED";
++      case QBIT_FOUNTAIN_IN_PIERPONT_ACTIVATED: return "QBIT_FOUNTAIN_IN_PIERPONT_ACTIVATED";
++      case QBIT_FOUNTAIN_IN_CELESTIA_ACTIVATED: return "QBIT_FOUNTAIN_IN_CELESTIA_ACTIVATED";
++      case QBIT_FOUNTAIN_IN_THE_PIT_ACTIVATED: return "QBIT_FOUNTAIN_IN_THE_PIT_ACTIVATED";
++      case QBIT_FOUNTAIN_IN_MOUNT_NIGHON_ACTIVATED: return "QBIT_FOUNTAIN_IN_MOUNT_NIGHON_ACTIVATED";
++      case QBIT_212: return "QBIT_212";
++      case QBIT_213: return "QBIT_213";
++      case QBIT_214: return "QBIT_214";
++      case QBIT_215: return "QBIT_215";
++      case QBIT_216: return "QBIT_216";
++      case QBIT_217: return "QBIT_217";
++      case QBIT_218: return "QBIT_218";
++      case QBIT_219: return "QBIT_219";
++      case QBIT_220: return "QBIT_220";
++      case QBIT_221: return "QBIT_221";
++      case QBIT_222: return "QBIT_222";
++      case QBIT_223: return "QBIT_223";
++      case QBIT_224: return "QBIT_224";
++      case QBIT_225: return "QBIT_225";
++      case QBIT_226: return "QBIT_226";
++      case QBIT_227: return "QBIT_227";
++      case QBIT_228: return "QBIT_228";
++      case QBIT_229: return "QBIT_229";
++      case QBIT_230: return "QBIT_230";
++      case QBIT_231: return "QBIT_231";
++      case QBIT_232: return "QBIT_232";
++      case QBIT_233: return "QBIT_233";
++      case QBIT_234: return "QBIT_234";
++      case QBIT_235: return "QBIT_235";
++      case QBIT_236: return "QBIT_236";
++      case QBIT_237: return "QBIT_237";
++      case QBIT_ARCOMAGE_CHAMPION: return "QBIT_ARCOMAGE_CHAMPION";
++      case QBIT_DIVINE_INTERVENTION_RETRIEVED: return "QBIT_DIVINE_INTERVENTION_RETRIEVED";
++      case QBIT_241: return "QBIT_241";
++      case QBIT_LAST: return "QBIT_LAST";
++      default: return {};
++    }
++}
++
+ GUIWindow_QuestBook::GUIWindow_QuestBook() {
+     this->eWindowType = WindowType::WINDOW_QuestBook;
+ 
+@@ -43,6 +119,28 @@ GUIWindow_QuestBook::GUIWindow_QuestBook() {
+             _activeQuestsIdx.push_back(i);
+         }
+     }
++
++    for (int startingQuestIdx = 0; startingQuestIdx < static_cast<int>(_activeQuestsIdx.size());) {
++        int count = questsOnPage(startingQuestIdx);
++        _questsPerPage.push_back(count);
++        startingQuestIdx += count;
++    }
++    if (_questsPerPage.empty())
++        _questsPerPage.push_back(0);
++}
++
++int GUIWindow_QuestBook::questsOnPage(int startingQuestIdx) const {
++    Recti questbookWindow(48, 70, 360, 264);
++    int count = 0;
++    for (int i = startingQuestIdx; i < static_cast<int>(_activeQuestsIdx.size()); ++i) {
++        ++count;
++        int textHeight = assets->pFontBookOnlyShadow->CalcTextHeight(
++            pQuestTable[_activeQuestsIdx[i]], questbookWindow.w, 1);
++        if (questbookWindow.y + textHeight > questbookWindow.h)
++            break;
++        questbookWindow.y += textHeight + 24;
++    }
++    return count;
+ }
+ 
+ void GUIWindow_QuestBook::Update() {
+@@ -69,10 +167,10 @@ void GUIWindow_QuestBook::Update() {
+     // for other text
+     Recti questbook_window(48, 70, 360, 264);
+ 
+-    if (_bookButtonClicked == BOOK_BUTTON_PRESSED_FRAMES && _bookButtonAction == BOOK_NEXT_PAGE && (_startingQuestIdx + _currentPageQuests) < _activeQuestsIdx.size()) {
++    if (_bookButtonClicked == BOOK_BUTTON_PRESSED_FRAMES && _bookButtonAction == BOOK_NEXT_PAGE &&
++        (_currentPage + 1) < static_cast<int>(_questsPerPage.size())) {
+         pAudioPlayer->playUISound(SOUND_openbook);
+-        _startingQuestIdx += _currentPageQuests;
+-        _questsPerPage[_currentPage] = _currentPageQuests;
++        _startingQuestIdx += _questsPerPage[_currentPage];
+         _currentPage++;
+     }
+ 
+@@ -85,11 +183,9 @@ void GUIWindow_QuestBook::Update() {
+     if (_bookButtonClicked)
+         _bookButtonClicked--;
+ 
+-    _currentPageQuests = 0;
+-
+-    for (int i = _startingQuestIdx; i < _activeQuestsIdx.size(); ++i) {
+-        _currentPageQuests++;
++    _currentPageQuests = _questsPerPage[_currentPage];
+ 
++    for (int i = _startingQuestIdx; i < _startingQuestIdx + _currentPageQuests; ++i) {
+         DrawText(assets->pFontBookOnlyShadow.get(), {1, 0}, ui_book_quests_text_color, pQuestTable[_activeQuestsIdx[i]], questbook_window);
+         pTextHeight = assets->pFontBookOnlyShadow->CalcTextHeight(pQuestTable[_activeQuestsIdx[i]], questbook_window.w, 1);
+         if ((questbook_window.y + pTextHeight) > questbook_window.h) {
+@@ -99,4 +195,23 @@ void GUIWindow_QuestBook::Update() {
+         render->DrawQuad2D(ui_book_quest_div_bar, {100, (questbook_window.y + pTextHeight) + 12});
+         questbook_window.y = (questbook_window.y + pTextHeight) + 24;
+     }
++
++    BlazonBookPage page = {
++        .bookCode = "quest",
++        .title = localization->str(LSTR_CURRENT_QUESTS),
++        .emptyText = "No current quests.",
++        .totalMembers = static_cast<int>(_activeQuestsIdx.size()),
++        .page = _currentPage,
++        .pageCount = static_cast<int>(_questsPerPage.size()),
++    };
++    for (int i = _startingQuestIdx; i < _startingQuestIdx + _currentPageQuests; ++i) {
++        QuestBit questBit = _activeQuestsIdx[i];
++        page.members.push_back({
++            .identityKind = "quest_bit",
++            .identityCode = std::to_string(std::to_underlying(questBit)),
++            .identityName = std::string(questBitName(questBit)),
++            .text = pQuestTable[questBit],
++        });
++    }
++    BlazonBridge::instance().observeBookPage(page, "GUIWindow_QuestBook::Update");
+ }
+diff --git a/src/GUI/UI/Books/QuestBook.h b/src/GUI/UI/Books/QuestBook.h
+index 3c7925b..5d9ad4b 100644
+--- a/src/GUI/UI/Books/QuestBook.h
++++ b/src/GUI/UI/Books/QuestBook.h
+@@ -1,6 +1,5 @@
+ #pragma once
+ #include <vector>
+-#include <unordered_map>
+ 
+ #include "GUI/UI/UIBooks.h"
+ 
+@@ -11,9 +10,11 @@ struct GUIWindow_QuestBook : public GUIWindow_Book {
+     virtual void Update() override;
+ 
+  private:
++    int questsOnPage(int startingQuestIdx) const;
++
+     int _startingQuestIdx = 0;
+     int _currentPage = 0;
+     int _currentPageQuests = 0;
+     std::vector<QuestBit> _activeQuestsIdx;
+-    std::unordered_map<int, int> _questsPerPage;
++    std::vector<int> _questsPerPage;
+ };
+diff --git a/src/GUI/UI/Tests/UIBlazon_ut.cpp b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+index bccffb7..1f4ea59 100644
+--- a/src/GUI/UI/Tests/UIBlazon_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+@@ -29,6 +29,19 @@ UNIT_TEST(UIBlazon, DialogueConversationEndsWithExit) {
+               std::vector<std::string>({"More Information", "Hire", "Exit"}));
+ }
+ 
++UNIT_TEST(UIBlazon, BookPagePreservesMemberOrder) {
++    std::vector<BlazonBookMember> members = {
++        {.identityKind = "quest_bit", .identityCode = "75", .text = "First quest."},
++        {.identityKind = "quest_bit", .identityCode = "157", .text = "Second quest."},
++    };
++
++    EXPECT_EQ(BlazonBridge::bookPageText(members, "No quests."), "First quest. Second quest.");
++}
++
++UNIT_TEST(UIBlazon, EmptyBookPageSaysSo) {
++    EXPECT_EQ(BlazonBridge::bookPageText({}, "No current quests."), "No current quests.");
++}
++
+ UNIT_TEST(UIBlazon, BuyWareUsesItemNameAndCurrentPrice) {
+     BlazonWare ware = {.name = "Elven Saber", .price = 412};
+ 
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 2f61574..63e05d9 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -74,6 +74,10 @@ constexpr const char *kGameSubjectId = "mm7/game";
+ constexpr const char *kPartyCreationSubjectId = "mm7/party-creation";
+ constexpr const char *kCharacterRecordSubjectId = "mm7/character-record";
+ 
++std::string bookCollectionKind(const std::string &bookCode, const char *suffix) {
++    return fmt::format("mm7.book.{}.{}.state", bookCode, suffix);
++}
++
+ Json makeLifetime(const char *kind, const std::string &id) {
+     return Json{{"kind", kind}, {"id", id}};
+ }
+@@ -127,6 +131,22 @@ Json makeIntegerField(const std::string &instance, const std::string &collection
+     return field;
+ }
+ 
++Json makeBookField(const std::string &instance, const std::string &collection, const char *scope,
++                   const std::string &subjectId, const char *key, const char *origin,
++                   const char *hook, Json value) {
++    Json field = makeField(instance, collection, "book_instance", subjectId.c_str(), key,
++                           origin, hook, std::move(value));
++    field["id"] = instance + "/" + scope + "/field/" + key;
++    return field;
++}
++
++Json makeBookTextField(const std::string &instance, const std::string &collection, const char *scope,
++                       const std::string &subjectId, const char *key, const char *origin,
++                       const char *hook, const std::string &text) {
++    return makeBookField(instance, collection, scope, subjectId, key, origin, hook,
++                         Json{{"type", "text"}, {"text", text}, {"display", text}});
++}
++
+ // A complete collection of text fields under one subject, as one replace with the subject upserted first.
+ std::string makeCollection(const std::string &sourceRun, const std::string &instance, const std::string &collection,
+                            const char *lifetimeKind, const char *collectionKind, const std::string &subjectId,
+@@ -1627,6 +1647,140 @@ void BlazonBridge::endCharacterRecord() {
+     _characterRecordFocusOperations.clear();
+ }
+ 
++std::string BlazonBridge::bookPageText(const std::vector<BlazonBookMember> &members,
++                                       std::string_view emptyText) {
++    if (members.empty())
++        return std::string(emptyText);
++    std::string result;
++    for (const BlazonBookMember &member : members)
++        appendSentence(result, member.text);
++    return result;
++}
++
++bool BlazonBridge::emitBookEntry(const BlazonBookPage &page, const char *hook) {
++    if (_bookEntryEmitted)
++        return true;
++    std::string instance = "mm7/book/" + page.bookCode + "/" + std::to_string(_bookInstance);
++    std::string collection = instance + "/entry";
++    std::string subjectId = "mm7/book/" + page.bookCode;
++    Json fields = Json::array();
++    fields.push_back(makeBookField(instance, collection, "entry", subjectId, "count",
++                                   "book table active-member count", hook,
++                                   Json{{"type", "integer"}, {"integer", page.totalMembers},
++                                        {"display", std::to_string(page.totalMembers)}}));
++    fields.push_back(makeBookField(instance, collection, "entry", subjectId, "page",
++                                   "book paging state", hook,
++                                   Json{{"type", "integer"}, {"integer", page.page + 1},
++                                        {"display", std::to_string(page.page + 1)}}));
++    fields.push_back(makeBookField(instance, collection, "entry", subjectId, "page_count",
++                                   "book paging state", hook,
++                                   Json{{"type", "integer"}, {"integer", page.pageCount},
++                                        {"display", std::to_string(page.pageCount)}}));
++    std::string collectionKind = bookCollectionKind(page.bookCode, "entry");
++    std::string operations = makeCollection(
++        _sourceRun, instance, collection, "book_instance", collectionKind.c_str(), subjectId, "screen",
++        "GUIWindow_Book", page.title, hook, std::move(fields));
++    if (!sendTransaction(operations))
++        return false;
++    _bookEntryEmitted = true;
++    _bookEntryOperations = std::move(operations);
++    return true;
++}
++
++bool BlazonBridge::emitBookPage(const BlazonBookPage &page, const char *hook,
++                                const char *collectionSuffix, std::string *operations) {
++    std::string instance = "mm7/book/" + page.bookCode + "/" + std::to_string(_bookInstance);
++    std::string collection = instance + "/" + collectionSuffix;
++    std::string subjectId = "mm7/book/" + page.bookCode;
++    Json fields = Json::array();
++    fields.push_back(makeBookField(instance, collection, collectionSuffix, subjectId, "page",
++                                   "book paging state", hook,
++                                   Json{{"type", "integer"}, {"integer", page.page + 1},
++                                        {"display", std::to_string(page.page + 1)}}));
++    fields.push_back(makeBookField(instance, collection, collectionSuffix, subjectId, "page_count",
++                                   "book paging state", hook,
++                                   Json{{"type", "integer"}, {"integer", page.pageCount},
++                                        {"display", std::to_string(page.pageCount)}}));
++    fields.push_back(makeBookTextField(instance, collection, collectionSuffix, subjectId, "contents",
++                                       "ordered identity-bearing book members", hook,
++                                       gameTextToUtf8(bookPageText(page.members, page.emptyText))));
++    for (const BlazonBookMember &member : page.members) {
++        std::string key = member.identityKind + "/" + member.identityCode;
++        Json field = makeBookTextField(instance, collection, collectionSuffix, subjectId, key.c_str(),
++                                       "book table member", hook, member.text);
++        field["identity"] = Json{{"kind", member.identityKind}, {"code", member.identityCode}};
++        if (!member.identityName.empty())
++            field["identity"]["name"] = member.identityName;
++        fields.push_back(std::move(field));
++    }
++    std::string collectionKind = bookCollectionKind(page.bookCode, collectionSuffix);
++    std::string next = makeCollection(
++        _sourceRun, instance, collection, "book_instance", collectionKind.c_str(), subjectId, "screen",
++        "GUIWindow_Book", page.title, hook, std::move(fields));
++    if (!sendTransaction(next))
++        return false;
++    *operations = std::move(next);
++    return true;
++}
++
++void BlazonBridge::observeBookPage(const BlazonBookPage &rawPage, const char *hook) {
++    if (!_enabled)
++        return;
++    BlazonBookPage page = rawPage;
++    page.bookCode = gameTextToUtf8(page.bookCode);
++    page.title = gameTextToUtf8(page.title);
++    page.emptyText = gameTextToUtf8(page.emptyText);
++    for (BlazonBookMember &member : page.members) {
++        member.identityKind = gameTextToUtf8(member.identityKind);
++        member.identityCode = gameTextToUtf8(member.identityCode);
++        member.identityName = gameTextToUtf8(member.identityName);
++        member.text = gameTextToUtf8(member.text);
++    }
++    if (_bookInstance != 0 && _bookCode != page.bookCode)
++        endBook();
++    if (_bookInstance == 0) {
++        _bookInstance = ++_instanceSequence;
++        _bookCode = page.bookCode;
++        _bookEntryEmitted = false;
++        _bookPage = -1;
++        _bookPageKey.clear();
++        _bookEntryOperations.clear();
++        _bookPageOperations.clear();
++        _bookPageChangeOperations.clear();
++    }
++
++    std::string key = fmt::format("{}\x1f{}\x1f{}\x1f{}\x1f{}\x1f{}", page.bookCode,
++                                  page.title, page.emptyText, page.totalMembers, page.page, page.pageCount);
++    for (const BlazonBookMember &member : page.members)
++        key += fmt::format("\x1f{}\x1f{}\x1f{}\x1f{}", member.identityKind,
++                           member.identityCode, member.identityName, member.text);
++    bool pageChanged = _bookPage >= 0 && page.page != _bookPage;
++    if (key != _bookPageKey) {
++        if (!emitBookPage(page, hook, "page", &_bookPageOperations))
++            return;
++        _bookPageKey = std::move(key);
++        _bookPage = page.page;
++    }
++    if (!emitBookEntry(page, hook))
++        return;
++    if (pageChanged)
++        emitBookPage(page, hook, "page_change", &_bookPageChangeOperations);
++}
++
++void BlazonBridge::endBook() {
++    if (!_enabled || _bookInstance == 0)
++        return;
++    endLifetime("book_instance", "mm7/book/" + _bookCode + "/" + std::to_string(_bookInstance));
++    _bookInstance = 0;
++    _bookEntryEmitted = false;
++    _bookPage = -1;
++    _bookCode.clear();
++    _bookPageKey.clear();
++    _bookEntryOperations.clear();
++    _bookPageOperations.clear();
++    _bookPageChangeOperations.clear();
++}
++
+ bool BlazonBridge::emitPortraitVitals(int characterSlot, const std::string &instance,
+                                       const char *lifetimeKind, const char *collectionKind,
+                                       const char *hook, std::string *operations) {
+@@ -1909,6 +2063,8 @@ bool BlazonBridge::sendResync() {
+     appendOperations(operations, _characterRecordOperations);
+     appendOperations(operations, _characterRecordEntryOperations);
+     appendOperations(operations, _characterRecordFocusOperations);
++    appendOperations(operations, _bookEntryOperations);
++    appendOperations(operations, _bookPageOperations);
+     appendOperations(operations, _portraitHoverOperations);
+     appendOperations(operations, _portraitSelectionOperations);
+     if (operations.empty())
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index af68351..8323884 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -29,6 +29,23 @@ struct BlazonWare {
+     std::string schoolName;
+ };
+ 
++struct BlazonBookMember {
++    std::string identityKind;
++    std::string identityCode;
++    std::string identityName;
++    std::string text;
++};
++
++struct BlazonBookPage {
++    std::string bookCode;
++    std::string title;
++    std::string emptyText;
++    int totalMembers = 0;
++    int page = 0;
++    int pageCount = 0;
++    std::vector<BlazonBookMember> members;
++};
++
+ /**
+  * Blazon bridge for OpenEnroth.
+  *
+@@ -38,8 +55,8 @@ struct BlazonWare {
+  * ScummVM Xeen bridge does. It never speaks and never reads game input.
+  *
+  * Most scopes capture strings from the status bar and popup composers.
+- * Party creation and portrait vitals instead emit typed identity and values
+- * directly from game state and localization tables.
++ * Party creation, portrait vitals and book pages instead emit typed identity
++ * and values directly from game state and localization tables.
+  */
+ class BlazonBridge {
+  public:
+@@ -169,6 +186,27 @@ class BlazonBridge {
+     void observeCharacterRecord(GUIWindow_CharacterRecord &window);
+     void endCharacterRecord();
+ 
++    /**
++     * Current page of one book-family window. The first observation starts the
++     * book lifetime and emits its entry announcement. Later page-number changes
++     * also emit an automatic page-change occurrence.
++     *
++     * @param page                      Book identity, paging state and ordered members.
++     * @param hook                      Book composer that supplied the state.
++     */
++    void observeBookPage(const BlazonBookPage &page, const char *hook);
++    void endBook();
++
++    /**
++     * Joins ordered book members for the current Voice mapper.
++     *
++     * @param members                   Members in book reading order.
++     * @param emptyText                 Line used when the page has no members.
++     * @return                          Sentence-separated member text, or an empty-page line.
++     */
++    static std::string bookPageText(const std::vector<BlazonBookMember> &members,
++                                    std::string_view emptyText);
++
+     /**
+      * Observes the party portrait under the pointer once per HUD frame. A
+      * portrait entry begins one vitals instance. Leaving or entering another
+@@ -293,6 +331,9 @@ class BlazonBridge {
+     bool emitCharacterRecordState(const CharacterRecordState &state);
+     bool emitCharacterRecordEntry(const CharacterRecordState &state);
+     bool emitCharacterRecordFocus(const CharacterRecordFocus &focus);
++    bool emitBookEntry(const BlazonBookPage &page, const char *hook);
++    bool emitBookPage(const BlazonBookPage &page, const char *hook,
++                      const char *collectionSuffix, std::string *operations);
+     bool emitPortraitVitals(int characterSlot, const std::string &instance,
+                             const char *lifetimeKind, const char *collectionKind,
+                             const char *hook, std::string *operations);
+@@ -388,6 +429,15 @@ class BlazonBridge {
+     std::string _characterRecordEntryOperations;
+     std::string _characterRecordFocusOperations;
+ 
++    uint64_t _bookInstance = 0;
++    bool _bookEntryEmitted = false;
++    int _bookPage = -1;
++    std::string _bookCode;
++    std::string _bookPageKey;
++    std::string _bookEntryOperations;
++    std::string _bookPageOperations;
++    std::string _bookPageChangeOperations;
++
+     uint64_t _portraitHoverInstance = 0;
+     int _portraitHoverSlot = -1;
+     std::string _portraitHoverOperations;
+diff --git a/src/GUI/UI/UIBooks.cpp b/src/GUI/UI/UIBooks.cpp
+index 1468d57..540cf4d 100644
+--- a/src/GUI/UI/UIBooks.cpp
++++ b/src/GUI/UI/UIBooks.cpp
+@@ -10,10 +10,12 @@
+ #include "GUI/GUIFont.h"
+ #include "GUI/GUIButton.h"
+ #include "GUI/UI/UIBooks.h"
++#include "GUI/UI/UIBlazon.h"
+ 
+ #include "Media/Audio/AudioPlayer.h"
+ 
+ GUIWindow_Book::~GUIWindow_Book() {
++    BlazonBridge::instance().endBook();
+     if (ui_book_map_frame) {
+         ui_book_map_frame->release();
+     }
+-- 
+2.50.1
+

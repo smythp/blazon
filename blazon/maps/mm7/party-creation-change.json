@@ -1,0 +1,51 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.party-creation-change",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.party-creation.change",
+    "collection_kind": "mm7.party_creation.change.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "the per-frame composer compares consecutive typed party states and names the changed slot, attribute, portrait, voice, class, name, skill, or bonus value",
+      "context": "SCREEN_PARTY_CREATION edits",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-jgdn change examples"},
+        {"kind": "source-audit", "record": "CreateParty_EventLoop mutates the same Party::pCharacters state that Update renders"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "change",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Change",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "terse difference between consecutive typed party states",
+          "context": "one party creation action",
+          "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::partyCreationChange"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "party-creation.announce-change",
+    "trigger": "automatic",
+    "command": "party_creation_change",
+    "dependencies": ["fields.change.value.display", "fields.change.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.change.value.display}",
+    "semantic_key": "{fields.change.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "character",
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "a change reads the new value rather than the whole character",
+      "context": "party creation edits",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-jgdn"}]
+    }
+  }
+}

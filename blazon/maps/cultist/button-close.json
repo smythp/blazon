@@ -1,0 +1,76 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.button-close",
+  "version": "0.3.0",
+  "structure": {
+    "id": "cultist.button.close",
+    "collection_kind": "cultist.button.close",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Visible Button bound to its owning SituationWindow.CloseButtonClicked action, or the active menu overlay CloseButton bound to MenuScreenController.HideCurrentOverlay.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/ButtonObservation.cs; MenuObservation.cs; tests/integration.py"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "available",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "available",
+        "provenance": {
+          "author": "Blazon Cultist interface prototype",
+          "basis": "Visible Button bound to its owning SituationWindow.CloseButtonClicked action, or the active menu overlay CloseButton bound to MenuScreenController.HideCurrentOverlay.",
+          "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/ButtonObservation.cs; MenuObservation.cs; tests/integration.py"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "button-close.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.available.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Close.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Visible Button bound to its owning SituationWindow.CloseButtonClicked action, or the active menu overlay CloseButton bound to MenuScreenController.HideCurrentOverlay.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/ButtonObservation.cs; MenuObservation.cs; tests/integration.py"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "disabled",
+        "when": {
+          "path": "fields.available.value.integer",
+          "equals": 0
+        },
+        "render": "Close. Unavailable."
+      }
+    ]
+  }
+}

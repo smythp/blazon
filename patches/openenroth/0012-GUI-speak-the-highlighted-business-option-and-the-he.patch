@@ -1,0 +1,156 @@
+From f6e82272e95220ad422ff651b3139d4247dc0b45 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 21:12:35 -0400
+Subject: [PATCH] GUI: speak the highlighted business option, and the heading
+ only on entry
+
+Two things Patrick heard. Moving over a business option said nothing,
+where a conversation option already spoke, so the highlighted label is
+emitted the same way. And stepping into a submenu repeated the
+proprietor's name, because the heading rode along with every read, so it
+now rides only on the first read of a house.
+---
+ src/GUI/UI/UIBlazon.cpp | 43 ++++++++++++++++++++++++++++++++++++++---
+ src/GUI/UI/UIBlazon.h   |  5 ++++-
+ src/GUI/UI/UIHouses.cpp |  7 ++++++-
+ 3 files changed, 50 insertions(+), 5 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 44c78b6..29c5999 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -28,6 +28,7 @@ constexpr const char *kPointerCollectionKind = "mm7.under_pointer.state";
+ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
+ constexpr const char *kEventCollectionKind = "mm7.status_event.state";
+ constexpr const char *kHouseCollectionKind = "mm7.house.state";
++constexpr const char *kHouseFocusCollectionKind = "mm7.house_focus.state";
+ constexpr const char *kMessageCollectionKind = "mm7.message.state";
+ constexpr const char *kDialogueCollectionKind = "mm7.dialogue.state";
+ constexpr const char *kDialogueFocusCollectionKind = "mm7.dialogue_focus.state";
+@@ -332,13 +333,15 @@ void BlazonBridge::beginHouseFrame(int houseId, std::string_view houseName) {
+         _houseId = houseId;
+         _houseEmitted = false;
+         _houseKey.clear();
++        _houseFocusSeen = false;
++        _houseFocusText.clear();
+     }
+     _inHouseFrame = true;
+     _houseTitles.clear();
+     _houseBody.clear();
+ }
+ 
+-void BlazonBridge::endHouseFrame() {
++void BlazonBridge::endHouseFrame(std::string_view focusedOption) {
+     if (!_inHouseFrame)
+         return;
+     _inHouseFrame = false;
+@@ -374,15 +377,25 @@ void BlazonBridge::endHouseFrame() {
+     if (options.empty())
+         options = "none";
+ 
++    // The heading rides along only on the first read of a house. Stepping into a
++    // submenu should say what the submenu says, not the proprietor's name again.
++    std::string spoken = body;
++    if (!_houseEmitted) {
++        spoken = heading;
++        appendSentence(spoken, body);
++    }
++
+     std::string key = heading + "\x1f" + body + "\x1f" + options;
+-    if (key == _houseKey)
++    if (key == _houseKey) {
++        emitHouseFocus(focusedOption);
+         return;
++    }
+     std::string instance = "mm7/house/" + std::to_string(_houseInstance);
+     std::string collection = instance + "/state";
+     std::string subjectId = "mm7/house/id/" + std::to_string(_houseId);
+     Json fields = Json::array();
+     fields.push_back(makeTextField(instance, collection, "house_instance", subjectId, "body",
+-                                   "house greeting or response", "GUIWindow_House::Update", body));
++                                   "house greeting or response", "GUIWindow_House::Update", spoken));
+     fields.push_back(makeTextField(instance, collection, "house_instance", subjectId, "options",
+                                    "house dialogue option labels", "GUIWindow_House::Update", options));
+     if (sendTransaction(makeCollection(_sourceRun, instance, collection, "house_instance", kHouseCollectionKind,
+@@ -391,6 +404,30 @@ void BlazonBridge::endHouseFrame() {
+         _houseEmitted = true;
+         _houseKey = key;
+     }
++    emitHouseFocus(focusedOption);
++}
++
++void BlazonBridge::emitHouseFocus(std::string_view focusedOption) {
++    std::string focus = stripFontCodes(focusedOption);
++    // The first observation is the screen's opening state, not a move onto an option.
++    if (!_houseFocusSeen) {
++        _houseFocusSeen = true;
++        _houseFocusText = focus;
++        return;
++    }
++    if (focus.empty() || focus == _houseFocusText)
++        return;
++    std::string instance = "mm7/house/" + std::to_string(_houseInstance);
++    std::string collection = instance + "/focus";
++    std::string subjectId = "mm7/house/id/" + std::to_string(_houseId);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "house_instance", subjectId, "option",
++                                   "GUIWindow::pCurrentPosActiveItem", "GUIWindow_House::Update", focus));
++    if (sendTransaction(makeCollection(_sourceRun, instance, collection, "house_instance",
++                                       kHouseFocusCollectionKind, subjectId, "house",
++                                       "GUIWindow_House::houseId", _houseName.empty() ? "house" : _houseName,
++                                       "GUIWindow_House::Update", std::move(fields))))
++        _houseFocusText = focus;
+ }
+ 
+ void BlazonBridge::endHouse() {
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 6ce128f..d8e557f 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -95,7 +95,7 @@ class BlazonBridge {
+      * @param houseName                 Building name from the game's house table, may be empty.
+      */
+     void beginHouseFrame(int houseId, std::string_view houseName);
+-    void endHouseFrame();
++    void endHouseFrame(std::string_view focusedOption);
+     void endHouse();
+ 
+     void beginDialogue(int npcId);
+@@ -128,6 +128,7 @@ class BlazonBridge {
+     bool sendTransaction(const std::string &operationsJson);
+     void beginPointer(const std::string &text);
+     void endPointer();
++    void emitHouseFocus(std::string_view focusedOption);
+     void emitPopup(const std::string &text);
+     void endPopup();
+     void emitRawDraw(std::string_view text, int x, int y, int w, int h);
+@@ -163,6 +164,8 @@ class BlazonBridge {
+     bool _inHouseFrame = false;
+     bool _houseEmitted = false;
+     std::string _houseKey;
++    bool _houseFocusSeen = false;
++    std::string _houseFocusText;
+     std::vector<std::string> _houseTitles;
+     std::vector<std::string> _houseBody;
+ 
+diff --git a/src/GUI/UI/UIHouses.cpp b/src/GUI/UI/UIHouses.cpp
+index 3000f32..112cffd 100644
+--- a/src/GUI/UI/UIHouses.cpp
++++ b/src/GUI/UI/UIHouses.cpp
+@@ -1067,7 +1067,12 @@ void GUIWindow_House::Update() {
+     }
+     BlazonBridge::instance().beginHouseFrame(static_cast<int>(houseId()), houseTable[houseId()].name);
+     houseDialogManager();
+-    BlazonBridge::instance().endHouseFrame();
++    std::string blazonFocus;
++    if (pDialogueWindow) {
++        if (GUIButton *focused = pDialogueWindow->GetControl(pDialogueWindow->pCurrentPosActiveItem))
++            blazonFocus = focused->label;
++    }
++    BlazonBridge::instance().endHouseFrame(blazonFocus);
+     if (!isShop(houseId())) {
+         return;
+     }
+-- 
+2.50.1
+

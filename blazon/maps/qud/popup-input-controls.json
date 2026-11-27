@@ -1,0 +1,172 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup-input-controls",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-input-controls",
+    "collection_kind": "qud.popup.input.controls.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "input-controls-0917 (fix/qud-input-controls)",
+      "basis": "the popup's submit and cancel controls, emitted once per input popup right after its first delivered value, and only when at least one control has a key. Never replaced, so edits do not repeat it and a resync restates it without speech. It shares the popup lifetime.",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs EmitPopupInputLocked"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "controls",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Controls with keys",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "1 when the popup's submit control has both a label and a key, plus 2 when its cancel control does. Submit is the first ShowPopup button whose hotkey is Submit, Accept or CmdOptions, the button OnInputSubmit selects; cancel is the first button whose command is Cancel. A control with no key is left out of the spoken controls, so a remapped-away or unbound key is never replaced by a guessed Return or Escape",
+          "context": "input popup controls on opening",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:946-958 (OnInputSubmit), repos/qud/decomp/Qud.UI/QudBaseMenuController.cs:465 (Cancel command); tools/qud/mod/blazon/BlazonPopupInput.cs BlazonPopupControls.Read and BlazonBridge.ControlsMask"
+            }
+          ]
+        }
+      },
+      {
+        "key": "submit_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Submit control",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "the submit button's own text with markup and its bracketed key removed, as popup focus speaks the button; whitespace when the popup has no such button",
+          "context": "input popup controls on opening",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597 builds '[key] Submit' and '[key] Cancel'; BlazonMarkup.StripLabel"
+            }
+          ]
+        }
+      },
+      {
+        "key": "submit_key",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Submit key",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "ControlManager.getCommandInputDescription for the submit button's own hotkey command, the call its visible text was built from, so a remapped binding is named as remapped; key glyphs and punctuation named as words as in the F11 legend; whitespace when the command has nothing bound or the hotkey is not one command",
+          "context": "input popup controls on opening",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597; repos/qud/decomp/ControlManager.cs:1315-1450"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cancel_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Cancel control",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "the cancel button's own text with markup and its bracketed key removed, as popup focus speaks the button; whitespace when the popup has no such button",
+          "context": "input popup controls on opening",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597 builds '[key] Submit' and '[key] Cancel'; BlazonMarkup.StripLabel"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cancel_key",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Cancel key",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "ControlManager.getCommandInputDescription for the cancel button's own hotkey command, the call its visible text was built from, so a remapped binding is named as remapped; key glyphs and punctuation named as words as in the F11 legend; whitespace when the command has nothing bound or the hotkey is not one command",
+          "context": "input popup controls on opening",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597; repos/qud/decomp/ControlManager.cs:1315-1450"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.input.controls",
+    "trigger": "automatic",
+    "command": "popup_input_controls",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.cancel_key.value.display",
+      "fields.cancel_key.value.text",
+      "fields.cancel_label.value.display",
+      "fields.cancel_label.value.text",
+      "fields.controls.value.integer",
+      "fields.submit_key.value.display",
+      "fields.submit_key.value.text",
+      "fields.submit_label.value.display",
+      "fields.submit_label.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.submit_label.value.display}: {fields.submit_key.value.display}. {fields.cancel_label.value.display}: {fields.cancel_key.value.display}.",
+    "semantic_key": "{collection.lifetime}:{fields.controls.value.integer}:{fields.submit_label.value.text}:{fields.submit_key.value.text}:{fields.cancel_label.value.text}:{fields.cancel_key.value.text}",
+    "variants": [
+      {
+        "id": "submit",
+        "when": {
+          "path": "fields.controls.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.submit_label.value.display}: {fields.submit_key.value.display}."
+      },
+      {
+        "id": "cancel",
+        "when": {
+          "path": "fields.controls.value.integer",
+          "equals": 2
+        },
+        "render": "{fields.cancel_label.value.display}: {fields.cancel_key.value.display}."
+      }
+    ],
+    "delivery": "queue",
+    "category": "popup-input",
+    "provenance": {
+      "author": "input-controls-0917 (fix/qud-input-controls)",
+      "basis": "Opening an input popup speaks the prompt, then the current value, then the controls, each label with the key the popup shows for it: 'Submit: Return. Cancel: Escape.' This queues behind the opening value in the popup-input category, so the first edit supplants it along with that value, and later edits stay value-only. The bridge never emits this collection with no keyed control, so the base render names both.",
+      "context": "number and text input popup opening",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+        }
+      ]
+    }
+  }
+}

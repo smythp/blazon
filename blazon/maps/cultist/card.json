@@ -1,0 +1,834 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.card",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.card",
+    "collection_kind": "cultist.card",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist card slice",
+      "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "name",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Name",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "description",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Description",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shrouded",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Face down",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Aspect count",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_0_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_0_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_1_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_1_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_2_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_2_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_3_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_3_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_4_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_4_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_5_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_5_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_6_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_6_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_7_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_7_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_8_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_8_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_9_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_9_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_10_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_10_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_11_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_11_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_12_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_12_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_13_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_13_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_14_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_14_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_15_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Aspect",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      },
+      {
+        "key": "aspect_15_level",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Level",
+        "provenance": {
+          "author": "Blazon Cultist card slice",
+          "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "card.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.name.value.display",
+      "fields.description.value.display",
+      "fields.shrouded.value.integer",
+      "fields.aspect_count.value.integer",
+      "fields.aspect_0_label.value.display",
+      "fields.aspect_0_level.value.integer",
+      "fields.aspect_1_label.value.display",
+      "fields.aspect_1_level.value.integer",
+      "fields.aspect_2_label.value.display",
+      "fields.aspect_2_level.value.integer",
+      "fields.aspect_3_label.value.display",
+      "fields.aspect_3_level.value.integer",
+      "fields.aspect_4_label.value.display",
+      "fields.aspect_4_level.value.integer",
+      "fields.aspect_5_label.value.display",
+      "fields.aspect_5_level.value.integer",
+      "fields.aspect_6_label.value.display",
+      "fields.aspect_6_level.value.integer",
+      "fields.aspect_7_label.value.display",
+      "fields.aspect_7_level.value.integer",
+      "fields.aspect_8_label.value.display",
+      "fields.aspect_8_level.value.integer",
+      "fields.aspect_9_label.value.display",
+      "fields.aspect_9_level.value.integer",
+      "fields.aspect_10_label.value.display",
+      "fields.aspect_10_level.value.integer",
+      "fields.aspect_11_label.value.display",
+      "fields.aspect_11_level.value.integer",
+      "fields.aspect_12_label.value.display",
+      "fields.aspect_12_level.value.integer",
+      "fields.aspect_13_label.value.display",
+      "fields.aspect_13_level.value.integer",
+      "fields.aspect_14_label.value.display",
+      "fields.aspect_14_level.value.integer",
+      "fields.aspect_15_label.value.display",
+      "fields.aspect_15_level.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.aspect_11_label.value.display} {fields.aspect_11_level.value.integer}. {fields.aspect_12_label.value.display} {fields.aspect_12_level.value.integer}. {fields.aspect_13_label.value.display} {fields.aspect_13_level.value.integer}. {fields.aspect_14_label.value.display} {fields.aspect_14_level.value.integer}. {fields.aspect_15_label.value.display} {fields.aspect_15_level.value.integer}. {fields.description.value.display}",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist card slice",
+      "basis": "The game's token-details path obtains ElementStack.GetAspects(false), divides by stack quantity, filters invalid and hidden Elements, and orders visible aspects by game sort keys then level. Localized labels and typed levels are captured only after IsShrouded is false.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private-pipeline checked; native richer-card smoke pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "ElementStack.GetAspects; TokenDetailsWindow.SetElementCard; AspectsDisplay.DisplayAspects; ElementFrame.PopulateDisplay"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "aspects-unavailable",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": -1
+        },
+        "render": "{fields.name.value.display}. Aspect details unavailable. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-0",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.name.value.display}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-1",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-2",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 2
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-3",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 3
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-4",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 4
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-5",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 5
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-6",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 6
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-7",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 7
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-8",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 8
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-9",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 9
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-10",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 10
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-11",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 11
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-12",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 12
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.aspect_11_label.value.display} {fields.aspect_11_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-13",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 13
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.aspect_11_label.value.display} {fields.aspect_11_level.value.integer}. {fields.aspect_12_label.value.display} {fields.aspect_12_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-14",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 14
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.aspect_11_label.value.display} {fields.aspect_11_level.value.integer}. {fields.aspect_12_label.value.display} {fields.aspect_12_level.value.integer}. {fields.aspect_13_label.value.display} {fields.aspect_13_level.value.integer}. {fields.description.value.display}"
+      },
+      {
+        "id": "aspect-count-15",
+        "when": {
+          "path": "fields.aspect_count.value.integer",
+          "equals": 15
+        },
+        "render": "{fields.name.value.display}. Aspects. {fields.aspect_0_label.value.display} {fields.aspect_0_level.value.integer}. {fields.aspect_1_label.value.display} {fields.aspect_1_level.value.integer}. {fields.aspect_2_label.value.display} {fields.aspect_2_level.value.integer}. {fields.aspect_3_label.value.display} {fields.aspect_3_level.value.integer}. {fields.aspect_4_label.value.display} {fields.aspect_4_level.value.integer}. {fields.aspect_5_label.value.display} {fields.aspect_5_level.value.integer}. {fields.aspect_6_label.value.display} {fields.aspect_6_level.value.integer}. {fields.aspect_7_label.value.display} {fields.aspect_7_level.value.integer}. {fields.aspect_8_label.value.display} {fields.aspect_8_level.value.integer}. {fields.aspect_9_label.value.display} {fields.aspect_9_level.value.integer}. {fields.aspect_10_label.value.display} {fields.aspect_10_level.value.integer}. {fields.aspect_11_label.value.display} {fields.aspect_11_level.value.integer}. {fields.aspect_12_label.value.display} {fields.aspect_12_level.value.integer}. {fields.aspect_13_label.value.display} {fields.aspect_13_level.value.integer}. {fields.aspect_14_label.value.display} {fields.aspect_14_level.value.integer}. {fields.description.value.display}"
+      }
+    ]
+  }
+}

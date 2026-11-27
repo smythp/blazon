@@ -1,0 +1,86 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "world-of-xeen.en.tavern",
+  "version": "0.1.0",
+  "structure": {
+    "id": "xeen.tavern",
+    "collection_kind": "xeen.location.tavern.state",
+    "focus_required": false,
+    "provenance": {
+      "author": "Companion authoring (burr-0822)",
+      "basis": "typed TavernLocation state at BaseLocation::show and doOptions transitions",
+      "context": "ScummVM blazon-rawdraws branch, English World of Xeen",
+      "confirmations": [
+        {"kind": "blind-ask", "record": "session 9938dba9 ask 10, command command:scummvm-xeen:worldofxeen:20260822T134811:pid8258:665:input:10, on Tavern Options for Arturius"},
+        {"kind": "blind-ask", "record": "session 9938dba9 ask 11, command command:scummvm-xeen:worldofxeen:20260822T134811:pid8258:665:input:11, on the peasant fare description"},
+        {"kind": "source-audit", "record": "engines/mm/xeen/locations.cpp TavernLocation"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "body_kind",
+        "value_type": "enum",
+        "source_label": false,
+        "supplied_label": "State",
+        "provenance": {
+          "author": "Companion authoring (burr-0822)",
+          "basis": "menu when window 10 shows FOOD_AND_DRINK options, message during a transient response or overlay",
+          "context": "TavernLocation dialog state",
+          "confirmations": [{"kind": "source-audit", "record": "locations.cpp BaseLocation::show redraw loop"}]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Body",
+        "provenance": {
+          "author": "Companion authoring (burr-0822)",
+          "basis": "English resource strings the dialog draws (FOOD_AND_DRINK menu, tavern.bin messages), formatting codes stripped at emission",
+          "context": "TavernLocation window 10 body and window 12 overlays",
+          "confirmations": [
+            {"kind": "renderer-audit", "record": "TAVERN_TEXT frame in create_mm en_constants.h"},
+            {"kind": "blind-ask", "record": "session 9938dba9 asks 10 and 11"}
+          ]
+        }
+      },
+      {
+        "key": "gold",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Gold",
+        "provenance": {
+          "author": "Companion authoring (burr-0822)",
+          "basis": "Party::_gold; label transcribed from the English TAVERN_TEXT frame",
+          "context": "tavern dialog gold readout",
+          "confirmations": [{"kind": "renderer-audit", "record": "TAVERN_TEXT frame in create_mm en_constants.h"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "tavern.read-collection",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.id",
+      "subject.name",
+      "fields.body_kind.value.code",
+      "fields.body.value.display",
+      "fields.gold.label",
+      "fields.gold.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "Tavern. {subject.name}. {fields.body.value.display}. {fields.gold.label} {fields.gold.value.display}.",
+    "semantic_key": "{subject.id}:{fields.body_kind.value.code}:{fields.body.value.display}:{fields.gold.value.display}",
+    "delivery": "interrupt_no_repeat",
+    "category": "status",
+    "provenance": {
+      "author": "Companion authoring (burr-0822)",
+      "basis": "one honest answer for the current tavern screen: who the options are for, what the body shows now, party gold",
+      "context": "read collection inside the Xeen tavern dialog",
+      "confirmations": [
+        {"kind": "blind-ask", "record": "session 9938dba9 asks 10 and 11: menu state and transient fare description are the two shapes this render must cover"}
+      ]
+    }
+  }
+}

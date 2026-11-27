@@ -1,0 +1,67 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "xeen-test-run-1",
+  "transaction_id": "xeen-test-run-1:transaction:1",
+  "sequence": 1,
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "xeen/character/7",
+          "kind": "character",
+          "lifetime": {"kind": "game_session", "id": "xeen-test-run-1"},
+          "origin": "CharacterInfo::execute.before-loadCharacterDetails",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"},
+          "value": {"type": "text", "text": "Bors"}
+        },
+        {
+          "id": "xeen/character-info/1/focus",
+          "kind": "focus",
+          "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"},
+          "origin": "CharacterInfo::_cursorCell",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"},
+          "relationships": {"collection": "xeen/character-info/1/fields"},
+          "value": {"type": "focus", "target_kind": "field", "key": "might", "cursor_cell": 0}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "xeen/character-info/1/fields",
+        "kind": "xeen.character-information.fields",
+        "complete": true,
+        "subject": "xeen/character/7",
+        "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}
+      },
+      "pieces": [
+        {"id": "xeen/character-info/1/character/7/field/might", "kind": "field", "key": "might", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Might", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 18, "display": "18"}},
+        {"id": "xeen/character-info/1/character/7/field/intellect", "kind": "field", "key": "intellect", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Intellect", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 12, "display": "12"}},
+        {"id": "xeen/character-info/1/character/7/field/personality", "kind": "field", "key": "personality", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Personality", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 11, "display": "11"}},
+        {"id": "xeen/character-info/1/character/7/field/endurance", "kind": "field", "key": "endurance", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Endurance", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 15, "display": "15"}},
+        {"id": "xeen/character-info/1/character/7/field/speed", "kind": "field", "key": "speed", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Speed", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 13, "display": "13"}},
+        {"id": "xeen/character-info/1/character/7/field/accuracy", "kind": "field", "key": "accuracy", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Accuracy", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 14, "display": "14"}},
+        {"id": "xeen/character-info/1/character/7/field/luck", "kind": "field", "key": "luck", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getStat", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Luck", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 10, "display": "10"}},
+        {"id": "xeen/character-info/1/character/7/field/age", "kind": "field", "key": "age", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getAge", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Age", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 24, "display": "24"}},
+        {"id": "xeen/character-info/1/character/7/field/level", "kind": "field", "key": "level", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getCurrentLevel", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Level", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 6, "display": "6"}},
+        {"id": "xeen/character-info/1/character/7/field/armor_class", "kind": "field", "key": "armor_class", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getArmorClass", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Armor Class", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 17, "display": "17"}},
+        {"id": "xeen/character-info/1/character/7/field/hit_points", "kind": "field", "key": "hit_points", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::_currentHp", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Hit Points", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 43, "display": "43"}},
+        {"id": "xeen/character-info/1/character/7/field/spell_points", "kind": "field", "key": "spell_points", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::_currentSp", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Spell Points", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 9, "display": "9"}},
+        {"id": "xeen/character-info/1/character/7/field/resistances", "kind": "field", "key": "resistances", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "typed resistance sum", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Resistances", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 22, "display": "22"}},
+        {"id": "xeen/character-info/1/character/7/field/skills", "kind": "field", "key": "skills", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getNumSkills", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Skills", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 4, "display": "4"}},
+        {"id": "xeen/character-info/1/character/7/field/awards", "kind": "field", "key": "awards", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getNumAwards", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Awards", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 2, "display": "2"}},
+        {"id": "xeen/character-info/1/character/7/field/experience", "kind": "field", "key": "experience", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::getCurrentExperience", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Experience", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 12840, "display": "12,840"}},
+        {"id": "xeen/character-info/1/character/7/field/party_gold", "kind": "field", "key": "party_gold", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Party::_gold", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "label": {"text": "Party Gold", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 2450, "display": "2450"}},
+        {"id": "xeen/character-info/1/character/7/field/party_gems", "kind": "field", "key": "party_gems", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Party::_gems", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "value": {"type": "integer", "integer": 18, "display": "18"}},
+        {"id": "xeen/character-info/1/character/7/field/party_food", "kind": "field", "key": "party_food", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Party::_food per active character", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "value": {"type": "integer", "integer": 7, "display": "7 days"}},
+        {"id": "xeen/character-info/1/character/7/field/condition", "kind": "field", "key": "condition", "lifetime": {"kind": "dialog_instance", "id": "xeen/character-info/1"}, "origin": "Character::worstCondition", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "ScummVM Xeen", "build": "e453f61d+blazon-phase1"}, "relationships": {"collection": "xeen/character-info/1/fields", "subject": "xeen/character/7"}, "value": {"type": "enum", "code": "good", "display": "Good"}}
+      ]
+    }
+  ]
+}

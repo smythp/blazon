@@ -1,0 +1,82 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "openenroth-mm7:house-wares-test",
+  "sequence": 1,
+  "transaction_id": "openenroth-mm7:house-wares-test:transaction:1",
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "mm7/house/id/107",
+          "kind": "house",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:house-wares-test"},
+          "origin": "GUIWindow_House::houseId",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "house-wares-test", "hook": "GUIWindow_MagicGuild::buyBooksDialogue"},
+          "value": {"type": "text", "text": "Initiate Guild of Spirit"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/house-wares/1/state",
+        "kind": "mm7.house_wares.state",
+        "complete": true,
+        "subject": "mm7/house/id/107",
+        "lifetime": {"kind": "house_wares_instance", "id": "mm7/house-wares/1"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/house-wares/1/field/wares",
+          "kind": "field",
+          "key": "wares",
+          "lifetime": {"kind": "house_wares_instance", "id": "mm7/house-wares/1"},
+          "origin": "house item tables in visual order",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "house-wares-test", "hook": "GUIWindow_MagicGuild::buyBooksDialogue"},
+          "relationships": {"collection": "mm7/house-wares/1/state", "subject": "mm7/house/id/107"},
+          "value": {
+            "type": "text",
+            "text": "1. Spirit Lash Spellbook. Spirit Lash, Spirit Magic, 875 gold. 2. Bless Spellbook. Bless, Spirit Magic, 640 gold. 3. Heroism Spellbook. Heroism, Spirit Magic, 720 gold.",
+            "display": "1. Spirit Lash Spellbook. Spirit Lash, Spirit Magic, 875 gold. 2. Bless Spellbook. Bless, Spirit Magic, 640 gold. 3. Heroism Spellbook. Heroism, Spirit Magic, 720 gold."
+          }
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/house-ware-focus/2/state",
+        "kind": "mm7.house_ware_focus.state",
+        "complete": true,
+        "subject": "mm7/house/id/107",
+        "lifetime": {"kind": "house_ware_focus_instance", "id": "mm7/house-ware-focus/2"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/house-ware-focus/2/field/ware",
+          "kind": "field",
+          "key": "ware",
+          "lifetime": {"kind": "house_ware_focus_instance", "id": "mm7/house-ware-focus/2"},
+          "origin": "house item rectangle under the pointer",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "house-wares-test", "hook": "GUIWindow_MagicGuild::buyBooksDialogue"},
+          "relationships": {"collection": "mm7/house-ware-focus/2/state", "subject": "mm7/house/id/107"},
+          "value": {
+            "type": "text",
+            "text": "Spirit Lash Spellbook. Spirit Lash, Spirit Magic, 875 gold.",
+            "display": "Spirit Lash Spellbook. Spirit Lash, Spirit Magic, 875 gold."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blazon"
+version = "0.0.1"
+description = "Blazon: games speak their interface. Sources for World of Xeen, Might and Magic VII, Caves of Qud, and Cultist Simulator."
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+
+[project.scripts]
+blazon = "blazon.cli:main"
+blazon-demo = "blazon.demo:main"
+blazon-game = "blazon.game_control:main"
+blazon-speaker = "blazon.speaker:main"
+blazon-runtime = "blazon.runtime:main"
+# Older name for the same runtime, kept so existing configs and notes still work.
+blazon-xeen = "blazon.runtime:main"
+
+[tool.setuptools]
+packages = ["blazon", "blazon_source_validator"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+blazon = ["maps/*/*.json", "fixtures/*.json"]
+
+[tool.setuptools.exclude-package-data]
+blazon_source_validator = ["tests/*", "tests/**/*", "pyproject.toml", "MANIFEST.in"]

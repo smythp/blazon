@@ -1,0 +1,66 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.verb",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.verb",
+    "collection_kind": "cultist.verb",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Actual visible VerbManifestation and valid unshrouded Situation.Verb.Label; no notes creation.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/VerbObservation.cs; ButtonObservation.cs; tests/integration.py"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "label",
+        "provenance": {
+          "author": "Blazon Cultist interface prototype",
+          "basis": "Actual visible VerbManifestation and valid unshrouded Situation.Verb.Label; no notes creation.",
+          "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/VerbObservation.cs; ButtonObservation.cs; tests/integration.py"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "verb.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.label.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Actual visible VerbManifestation and valid unshrouded Situation.Verb.Label; no notes creation.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/VerbObservation.cs; ButtonObservation.cs; tests/integration.py"
+        }
+      ]
+    }
+  }
+}

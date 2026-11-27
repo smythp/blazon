@@ -1,0 +1,96 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.party-creation-entry",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.party-creation.entry",
+    "collection_kind": "mm7.party_creation.entry.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "the composer emits this collection once when GUIWindow_PartyCreation first has a complete active character",
+      "context": "SCREEN_PARTY_CREATION entry",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-jgdn entry wording"},
+        {"kind": "source-audit", "record": "GUIWindow_PartyCreation constructor selects slot 1 and Update composes it"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "entry_slot",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Slot",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "pCurrentPosActiveItem within the 28-stat keyboard group",
+          "context": "party creation entry",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_PartyCreation::Update active slot calculation"}]
+        }
+      },
+      {
+        "key": "entry_name",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Name",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::name",
+          "context": "party creation entry",
+          "confirmations": [{"kind": "evidence", "record": "capture shows Zoltan in slot 1"}]
+        }
+      },
+      {
+        "key": "entry_race",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Race",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetRaceName",
+          "context": "party creation entry",
+          "confirmations": [{"kind": "source-audit", "record": "localized race table selected from the portrait"}]
+        }
+      },
+      {
+        "key": "entry_class",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Class",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Localization::className for Character::classType",
+          "context": "party creation entry",
+          "confirmations": [{"kind": "source-audit", "record": "party creation class grid"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "party-creation.announce-entry",
+    "trigger": "automatic",
+    "command": "party_creation_entry",
+    "dependencies": [
+      "fields.entry_slot.value.display",
+      "fields.entry_slot.value.integer",
+      "fields.entry_name.value.display",
+      "fields.entry_name.value.text",
+      "fields.entry_race.value.display",
+      "fields.entry_race.value.text",
+      "fields.entry_class.value.display",
+      "fields.entry_class.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "Create Party. Slot {fields.entry_slot.value.display} of 4, {fields.entry_name.value.display}, {fields.entry_race.value.display} {fields.entry_class.value.display}.",
+    "semantic_key": "{fields.entry_slot.value.integer}:{fields.entry_name.value.text}:{fields.entry_race.value.text}:{fields.entry_class.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "character",
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "entry announces context and the active slot once, before focus changes speak",
+      "context": "party creation entry",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-jgdn"}]
+    }
+  }
+}

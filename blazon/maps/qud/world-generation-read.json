@@ -1,0 +1,213 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "version": "0.1.0",
+  "id": "qud.en.world-generation-read",
+  "structure": {
+    "id": "qud.world-generation.read",
+    "collection_kind": "qud.world-generation.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "one live world-generation state, replaced under a stable lifetime: the quote and attribution actually displayed by the visible Modern UI WorldGenerationScreen, falling back to WorldCreationProgress.Page in legacy UI, plus WorldCreationProgress CurrentStep and MaxSteps and the current StepEntry's Text, StepText, CurrentStep, and MaxSteps. Draw animation glyphs and blank padding are outside the surface",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260910-lj4f; WorldCreationProgress.Begin/NextStep/StepProgress and their QudGameBootModule, WorldFactory, and JoppaWorldBuilder call sites"
+        },
+        {
+          "kind": "live-capture",
+          "record": "finding-20260910-s0wz, capture input 20: WorldCreationProgress had no semantic collection and F4 answered Nothing to read here yet"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "step",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Generation step",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current StepEntry.Text, markup stripped and blank lines removed",
+          "context": "top-level world-generation step",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "detail",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Generation detail",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current meaningful StepEntry.StepText, or StepEntry.Text when the step has not reported a detail so the closed view always resolves",
+          "context": "current world-generation substep",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "has_detail",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Has detail",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "1 when StepEntry.StepText normalizes nonempty, otherwise 0; drives map wording without bridge-authored English",
+          "context": "typed rendering guard",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "step_position",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Step position",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "WorldCreationProgress.CurrentStep plus one",
+          "context": "1-based overall step position",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "step_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Step count",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "WorldCreationProgress.MaxSteps set by Begin",
+          "context": "overall step count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "progress",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Substep progress",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current StepEntry.CurrentStep; repeated calls still replace this read state while automatic speech deduplicates their text",
+          "context": "current substep position",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "progress_total",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Substep total",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "current StepEntry.MaxSteps set by NextStep",
+          "context": "current substep count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "quote",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Quote",
+        "provenance": {
+          "author": "flicker-0910-1 (brief-20260910-giu4)",
+          "basis": "the visible WorldGenerationScreen quote text followed by its separately rendered attribution in Modern UI; when that screen is hidden or empty, WorldCreationProgress.Page.Lines selected by Begin. Both are markup stripped with the book normalizer and kept under the world-generation lifetime",
+          "context": "visible loading quote and attribution",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "finding-20260910-lj4f; repos/qud/decomp/XRL.UI/WorldCreationProgress.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "world-generation.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.step.value.display",
+      "fields.step.value.text",
+      "fields.detail.value.display",
+      "fields.detail.value.text",
+      "fields.has_detail.value.integer",
+      "fields.step_position.value.display",
+      "fields.step_position.value.integer",
+      "fields.step_count.value.display",
+      "fields.step_count.value.integer",
+      "fields.progress.value.display",
+      "fields.progress.value.integer",
+      "fields.progress_total.value.display",
+      "fields.progress_total.value.integer",
+      "fields.quote.value.display",
+      "fields.quote.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "Creating world. {fields.step.value.display}. {fields.detail.value.display}. Step {fields.step_position.value.display} of {fields.step_count.value.display}; progress {fields.progress.value.display} of {fields.progress_total.value.display}. Quote: {fields.quote.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.step.value.text}:{fields.detail.value.text}:{fields.step_position.value.integer}:{fields.progress.value.integer}:{fields.quote.value.text}",
+    "variants": [
+      {
+        "id": "step-only",
+        "when": {
+          "path": "fields.has_detail.value.integer",
+          "equals": 0
+        },
+        "render": "Creating world. {fields.step.value.display}. Step {fields.step_position.value.display} of {fields.step_count.value.display}; progress {fields.progress.value.display} of {fields.progress_total.value.display}. Quote: {fields.quote.value.display}"
+      }
+    ],
+    "delivery": "interrupt_no_repeat",
+    "category": "world-generation",
+    "provenance": {
+      "author": "flicker-0910-1 (brief-20260910-giu4)",
+      "basis": "F4 reads the latest typed overall step, substep count, and the quote visible for this build, including Modern UI attribution. This command-only Voice shares the live lifetime and atomic transaction with the separate automatic progress collection, so the quote remains readable but is never repeated by automatic substep announcements",
+      "context": "explicit read during WorldCreationProgress",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260910-kefe and finding-20260910-s0wz"
+        }
+      ]
+    }
+  }
+}

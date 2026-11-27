@@ -1,0 +1,134 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.book",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.book",
+    "collection_kind": "qud.book.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9), Patrick's fourth-smoke capture of the effects list",
+      "basis": "one page of the book reader (Qud.UI.BookScreen, the Book game view): in-world books, cookbooks and village histories, and the same reader carries the character's active effects (GameObject.ShowActiveEffects) and the message log's history (MessageQueue.cs:86). One instance per page laid out (BookScreen.UpdateViewFromData on open and every page turn); leaving the view ends it. Kind string is the mod's constant verbatim; the map id sorts first among the read maps so the read key answers with the page while a book is open, which is modal",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09: capture input 15 of 'show effects' held only the Book view's raw draws (Previous Page, Next Page) and nothing live"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Title",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "MarkovBook.Title, or BookInfo.Title for a book by id; markup stripped (BookUI.ShowBook titles carry colour codes: '&WActive Effects&Y - name')",
+          "context": "book title",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/BookScreen.cs:185-246 showScreen sets Book or BookID and titleText from the same members"
+            }
+          ]
+        }
+      },
+      {
+        "key": "page",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Page",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "BookScreen.CurrentPage plus one: the 1-based page the render speaks, precomputed by the mod because the template language cannot add",
+          "context": "page number",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/BookScreen.cs:293-298 UpdateViewFromData renders CurrentPage + 1 into leftPageNumber"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pages",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Pages",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "the book's page count (Book.Pages.Count or BookInfo.Pages.Count), what rightPageNumber renders",
+          "context": "page count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/BookScreen.cs:110-121 PageCount"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Page text",
+        "provenance": {
+          "author": "splice-0908 (brief-20260909-5hj9)",
+          "basis": "BookPage.Lines (each 77-column wrap stored with its own newline; FullText would double them) joined by one newline each, markup stripped, a single newline read as the wrap it is - a space - and a blank line as the paragraph break, spaces collapsed within a line (BlazonBook.JoinLines and Normalize), so the effects list keeps one effect per paragraph and a wrapped sentence keeps its flow",
+          "context": "page text",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.UI/BookPage.cs:49-58 stores each wrap with a trailing newline; :22-35 FullText appends a second (Fell round 1 of aafe8e5)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "book.page",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.title.value.display",
+      "fields.title.value.text",
+      "fields.page.value.display",
+      "fields.page.value.integer",
+      "fields.pages.value.display",
+      "fields.pages.value.integer",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.title.value.display}, page {fields.page.value.display} of {fields.pages.value.display}. {fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.page.value.integer}:{fields.body.value.text}",
+    "variants": [
+      {
+        "id": "single-page",
+        "when": {
+          "path": "fields.pages.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.title.value.display}. {fields.body.value.display}"
+      }
+    ],
+    "delivery": "interrupt_no_repeat",
+    "category": "book",
+    "provenance": {
+      "author": "splice-0908 (brief-20260909-5hj9)",
+      "basis": "a page speaks when it is laid out - on open and on every page turn - as title, page position and text, interrupting whatever the previous page was still saying because a turned page is the listener's own choice; a one-page book (the effects list, the message log) speaks title then text through the typed single-page variant rather than 'page 1 of 1'. The read key re-reads the page (the map id sorts first). The stop key cuts a long page",
+      "context": "book pages",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09: Patrick captured 'show effects' and the Freezing Ray picker; the effects list was silent"
+        }
+      ]
+    }
+  }
+}

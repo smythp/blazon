@@ -1,0 +1,191 @@
+From 93d0e4c47a506b14c8f2f535a4adb710624a644e Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 21:01:55 -0400
+Subject: [PATCH] GUI: emit business screens for Blazon
+
+One bracket around houseDialogManager covers every house in the game -
+tavern, temple, bank, town hall, blacksmith, guilds, training, shops and
+map transitions. The heading is the first drawn title because
+drawNpcHouseNameAndTitle runs first, the remaining titles are the option
+labels, and everything drawn as body text is the greeting or response.
+---
+ src/GUI/UI/UIBlazon.cpp | 77 +++++++++++++++++++++++++++++++++++++++--
+ src/GUI/UI/UIBlazon.h   | 19 ++++++++++
+ src/GUI/UI/UIHouses.cpp |  4 +++
+ 3 files changed, 98 insertions(+), 2 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 5bfba62..4a4ffe4 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -27,6 +27,7 @@ constexpr const char *kBuild = "8673e3e7+blazon-pointer";
+ constexpr const char *kPointerCollectionKind = "mm7.under_pointer.state";
+ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
+ constexpr const char *kEventCollectionKind = "mm7.status_event.state";
++constexpr const char *kHouseCollectionKind = "mm7.house.state";
+ constexpr const char *kMessageCollectionKind = "mm7.message.state";
+ constexpr const char *kDialogueCollectionKind = "mm7.dialogue.state";
+ constexpr const char *kDialogueFocusCollectionKind = "mm7.dialogue_focus.state";
+@@ -320,6 +321,74 @@ void BlazonBridge::endMessage() {
+     _messageEmitted = false;
+ }
+ 
++void BlazonBridge::beginHouseFrame(int houseId) {
++    if (!_enabled)
++        return;
++    if (_houseInstance == 0 || houseId != _houseId) {
++        if (_houseInstance != 0)
++            endHouse();
++        _houseInstance = ++_instanceSequence;
++        _houseId = houseId;
++        _houseEmitted = false;
++        _houseKey.clear();
++    }
++    _inHouseFrame = true;
++    _houseTitles.clear();
++    _houseBody.clear();
++}
++
++void BlazonBridge::endHouseFrame() {
++    if (!_inHouseFrame)
++        return;
++    _inHouseFrame = false;
++    if (_houseTitles.empty())
++        return;
++    // drawNpcHouseNameAndTitle runs first, so the first title is the heading and the rest are options.
++    std::string heading = _houseTitles.front();
++    std::string options;
++    for (size_t i = 1; i < _houseTitles.size(); ++i) {
++        if (!options.empty())
++            options += ", ";
++        options += _houseTitles[i];
++    }
++    std::string body;
++    for (const std::string &part : _houseBody)
++        appendSentence(body, part);
++    if (body.empty())
++        body = "No message";
++    if (options.empty())
++        options = "none";
++
++    std::string key = heading + "\x1f" + body + "\x1f" + options;
++    if (key == _houseKey)
++        return;
++    std::string instance = "mm7/house/" + std::to_string(_houseInstance);
++    std::string collection = instance + "/state";
++    std::string subjectId = "mm7/house/id/" + std::to_string(_houseId);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "house_instance", subjectId, "body",
++                                   "house greeting or response", "GUIWindow_House::Update", body));
++    fields.push_back(makeTextField(instance, collection, "house_instance", subjectId, "options",
++                                   "house dialogue option labels", "GUIWindow_House::Update", options));
++    if (sendTransaction(makeCollection(_sourceRun, instance, collection, "house_instance", kHouseCollectionKind,
++                                       subjectId, "house", "GUIWindow_House::houseId", heading,
++                                       "GUIWindow_House::Update", std::move(fields)))) {
++        _houseEmitted = true;
++        _houseKey = key;
++    }
++}
++
++void BlazonBridge::endHouse() {
++    if (!_enabled || _houseInstance == 0)
++        return;
++    if (_houseEmitted)
++        sendTransaction(makeEnd("house_instance", "mm7/house/" + std::to_string(_houseInstance)));
++    _houseInstance = 0;
++    _houseId = -1;
++    _houseEmitted = false;
++    _houseKey.clear();
++}
++
+ void BlazonBridge::beginDialogue(int npcId) {
+     if (!_enabled)
+         return;
+@@ -429,14 +498,18 @@ void BlazonBridge::beginPopupFrame() {
+ void BlazonBridge::captureText(std::string_view text, bool title, int x, int y, int w, int h) {
+     if (!_enabled)
+         return;
+-    if (!_inPopupFrame) {
++    if (!_inPopupFrame && !_inHouseFrame) {
+         emitRawDraw(text, x, y, w, h);
+         return;
+     }
+     std::string plain = stripFontCodes(text);
+     if (plain.empty())
+         return;
+-    (title ? _popupTitles : _popupBody).push_back(std::move(plain));
++    if (_inPopupFrame) {
++        (title ? _popupTitles : _popupBody).push_back(std::move(plain));
++        return;
++    }
++    (title ? _houseTitles : _houseBody).push_back(std::move(plain));
+ }
+ 
+ void BlazonBridge::emitRawDraw(std::string_view text, int x, int y, int w, int h) {
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index d48b808..f2ec965 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -86,6 +86,17 @@ class BlazonBridge {
+     void observeMessage(std::string_view body);
+     void endMessage();
+ 
++    /**
++     * Business screens (tavern, temple, bank, shops, guilds, training). One
++     * bracket around the house dialog manager captures the heading, the body
++     * and the option labels in draw order.
++     *
++     * @param houseId                   House identity, the subject.
++     */
++    void beginHouseFrame(int houseId);
++    void endHouseFrame();
++    void endHouse();
++
+     void beginDialogue(int npcId);
+     void observeDialogue(int npcId, std::string_view name, std::string_view body,
+                          const std::vector<std::string> &options, int highlighted);
+@@ -145,6 +156,14 @@ class BlazonBridge {
+     int _eventStamp = 0;
+     uint64_t _eventInstance = 0;
+ 
++    uint64_t _houseInstance = 0;
++    int _houseId = -1;
++    bool _inHouseFrame = false;
++    bool _houseEmitted = false;
++    std::string _houseKey;
++    std::vector<std::string> _houseTitles;
++    std::vector<std::string> _houseBody;
++
+     uint64_t _messageInstance = 0;
+     bool _messageEmitted = false;
+     std::string _messageText;
+diff --git a/src/GUI/UI/UIHouses.cpp b/src/GUI/UI/UIHouses.cpp
+index 870c5c9..cf3d008 100644
+--- a/src/GUI/UI/UIHouses.cpp
++++ b/src/GUI/UI/UIHouses.cpp
+@@ -1,3 +1,4 @@
++#include "GUI/UI/UIBlazon.h"
+ #include "UIHouses.h"
+ 
+ #include <cstdlib>
+@@ -1064,7 +1065,9 @@ void GUIWindow_House::Update() {
+     if (!window_SpeakInHouse) {
+         return;
+     }
++    BlazonBridge::instance().beginHouseFrame(static_cast<int>(houseId()));
+     houseDialogManager();
++    BlazonBridge::instance().endHouseFrame();
+     if (!isShop(houseId())) {
+         return;
+     }
+@@ -1076,6 +1079,7 @@ void GUIWindow_House::Update() {
+ }
+ 
+ GUIWindow_House::~GUIWindow_House() {
++    BlazonBridge::instance().endHouse();
+     keyboardInputHandler->EndTextInput(this); // Banks and town halls ask for a gold amount.
+ 
+     for (HouseNpcDesc &desc : houseNpcs) {
+-- 
+2.50.1
+

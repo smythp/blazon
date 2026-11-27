@@ -1,0 +1,39 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.tabletop-stack",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.tabletop.stack",
+    "collection_kind": "cultist.tabletop.stack",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist tabletop prototype",
+      "basis": "Fresh first uGUI hit; exact StackButton.StackCards persistent action binding.",
+      "context": "Cultist 2026.1.g.2 level5 asset and production observer.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]
+    },
+    "fields": [{
+      "key": "available", "value_type": "integer", "source_label": false, "supplied_label": "available",
+      "provenance": {
+        "author": "Blazon Cultist tabletop prototype",
+        "basis": "The exact bound Button's current IsInteractable state.",
+        "context": "Cultist 2026.1.g.2 level5 asset and production observer.",
+        "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]
+      }
+    }]
+  },
+  "voice": {
+    "id": "tabletop.stack.read", "trigger": "command", "command": "read_collection",
+    "dependencies": ["collection.lifetime", "fields.available.value.integer"],
+    "bounded_iterations": {}, "render": "Stack cards.", "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant", "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist tabletop prototype",
+      "basis": "English action name for the exact StackButton.StackCards binding.",
+      "context": "Cultist 2026.1.g.2 level5 asset and production observer.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/TabletopObservation.cs"}]
+    },
+    "variants": [{"id": "disabled", "when": {"path": "fields.available.value.integer", "equals": 0}, "render": "Stack cards. Unavailable."}]
+  }
+}

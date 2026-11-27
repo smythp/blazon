@@ -1,0 +1,51 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.house-wares",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.house-wares",
+    "collection_kind": "mm7.house_wares.state",
+    "subject_kind": "house",
+    "focus_required": false,
+    "provenance": {
+      "author": "mapper brief-20260828-hnj9",
+      "basis": "the house item composers enumerate shop arrays or the active character inventory in visual order and price each item with PriceCalculator",
+      "context": "OpenEnroth blazon-wares, shop and magic guild buy, sell, identify, and repair submenus",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-hnj9: F4 reads the whole shelf in order"},
+        {"kind": "source-audit", "record": "Shops.cpp and MagicGuild.cpp retain the ordered item tables used by their item rectangle hit tests"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "wares",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Wares",
+        "provenance": {
+          "author": "mapper brief-20260828-hnj9",
+          "basis": "numbered spoken item lines in visual shelf or inventory-grid order",
+          "context": "current house ware submenu",
+          "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::finishHouseWaresFrame"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "house-wares.read-shelf",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": ["subject.id", "fields.wares.value.display", "fields.wares.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.wares.value.display}",
+    "semantic_key": "{subject.id}:{fields.wares.value.text}",
+    "delivery": "interrupt",
+    "category": "inventory",
+    "provenance": {
+      "author": "mapper brief-20260828-hnj9",
+      "basis": "F4 selects this retained collection while a ware submenu is current and reads its numbered contents",
+      "context": "shop and guild shelf read",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-hnj9"}]
+    }
+  }
+}

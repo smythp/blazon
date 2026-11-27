@@ -1,0 +1,5 @@
+src/CodecException.cs
+src/EncodedJson.cs
+src/JsonCodec.cs
+src/JsonMember.cs
+src/JsonValue.cs

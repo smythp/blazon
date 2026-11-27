@@ -1,0 +1,84 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.terminal-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.terminal-focus",
+    "collection_kind": "qud.terminal.focus.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "the selected terminal scroller row, emitted only when displayScroller selection changes after the terminal page opened. Action rows carry their option index; the rendered body row carries index -1 and its body text, so it never aliases option 0. The opening action selection is carried by qud.terminal.option.state and becomes the focus baseline",
+      "context": "CyberneticsTerminalScreen focus",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs UpdateTerminalFocus compares index:label against the BeginTerminal baseline"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused row",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "the highlighted row text from CyberneticsTerminalScreen.GetMenuItems, markup stripped: the terminal body for index -1 or an option label for a nonnegative index",
+          "context": "terminal focus label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalLineData.OptionID -1 identifies the navigable body row and nonnegative OptionID values identify actionable options"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Index",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "the row identity translated from displayScroller selectedPosition by subtracting the rendered body row: -1 for the body and a zero-based index for an actionable option",
+          "context": "terminal focus index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.Show sets displayScroller.scrollContext.selectedPosition = 1, the first option row"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "terminal.focus",
+    "trigger": "automatic",
+    "command": "terminal_focus",
+    "dependencies": [
+      "fields.index.value.integer",
+      "fields.label.value.display",
+      "fields.label.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "semantic_key": "{fields.index.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "moving the terminal highlight speaks the newly focused row, including the body text at index -1; index in the key makes body and option 0 distinct and keeps identical labels at different positions distinct",
+      "context": "terminal focus movement",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonTerminals.cs polls displayScroller.scrollContext.selectedPosition"
+        }
+      ]
+    }
+  }
+}

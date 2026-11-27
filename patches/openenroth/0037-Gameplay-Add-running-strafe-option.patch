@@ -1,0 +1,166 @@
+From 091ca7d537b1eaef7103a1492ca27c6d72d94976 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 22:58:30 -0400
+Subject: [PATCH] Gameplay: Add running strafe option
+
+Add an opt-in gameplay setting that doubles each environment's existing strafe speed while running. Apply it to direct strafing and mouse-look turn strafing without changing vanilla movement. Classify the new lateral actions by their sub-run speed so footsteps stay continuous at short frame intervals.
+---
+ src/Application/GameConfig.h    |  2 ++
+ src/Engine/Graphics/Indoor.cpp  | 13 ++++++++++++-
+ src/Engine/Graphics/Outdoor.cpp | 27 ++++++++++++++++++++++++++-
+ src/Engine/PartyEnums.h         |  4 +++-
+ src/Io/KeyboardInputHandler.cpp | 15 ++++++++++-----
+ 5 files changed, 53 insertions(+), 8 deletions(-)
+
+diff --git a/src/Application/GameConfig.h b/src/Application/GameConfig.h
+index 579554a..70a7a01 100644
+--- a/src/Application/GameConfig.h
++++ b/src/Application/GameConfig.h
+@@ -225,6 +225,8 @@ class GameConfig : public Config {
+             "It's impossible to target monsters that are further away than this value. "
+             "This is also the depth at which status bar tips are displayed on mouse over."};
+ 
++        Bool RunStrafe = {this, "run_strafe", false, "Strafe at running speed while running."};
++
+         Int AoeDamageDistance = {this, "aoe_damage_distance", 512, &ValidateAoeDistance,
+             "Distance from point of impact of harmful AOE spell. "
+             "Characters and monsters will suffer damage if they are close to point of impact by this value."};
+diff --git a/src/Engine/Graphics/Indoor.cpp b/src/Engine/Graphics/Indoor.cpp
+index 54087b2..f835266 100644
+--- a/src/Engine/Graphics/Indoor.cpp
++++ b/src/Engine/Graphics/Indoor.cpp
+@@ -1547,6 +1547,18 @@ void BLV_ProcessPartyActions() {  // could this be combined with odm process act
+                 party_walking_flag = true;
+                 break;
+ 
++            case PARTY_FastStrafeLeft:
++                pParty->velocity.x -= TrigLUT.sin(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
++                pParty->velocity.y += TrigLUT.cos(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
++                party_walking_flag = true;
++                break;
++
++            case PARTY_FastStrafeRight:
++                pParty->velocity.y -= TrigLUT.cos(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
++                pParty->velocity.x += TrigLUT.sin(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
++                party_walking_flag = true;
++                break;
++
+             case PARTY_WalkForward:
+                 pParty->velocity.x += TrigLUT.cos(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
+                 pParty->velocity.y += TrigLUT.sin(pParty->_viewYaw) * pParty->walkSpeed * fWalkSpeedMultiplier;
+@@ -1930,4 +1942,3 @@ float GetApproximateIndoorFloorZ(const Vec3f &pos, int *pSectorID, int *pFaceID)
+     }
+     return result; // Return the last result anyway.
+ }
+-
+diff --git a/src/Engine/Graphics/Outdoor.cpp b/src/Engine/Graphics/Outdoor.cpp
+index 0d3d022..4d78cee 100644
+--- a/src/Engine/Graphics/Outdoor.cpp
++++ b/src/Engine/Graphics/Outdoor.cpp
+@@ -1083,6 +1083,32 @@ void ODM_ProcessPartyActions() {
+                 partyIsWalking = true;
+             } break;
+ 
++            case PARTY_FastStrafeLeft:
++            {
++                float sin_y = sinf(2 * pi_double * pParty->_viewYaw / 2048.0);
++                float dx = sin_y * pParty->walkSpeed * fWalkSpeedMultiplier;
++                partyInputSpeed.x -= 3 * dx / 2;
++
++                float cos_y = cosf(2 * pi_double * pParty->_viewYaw / 2048.0);
++                float dy = cos_y * pParty->walkSpeed * fWalkSpeedMultiplier;
++                partyInputSpeed.y += 3 * dy / 2;
++
++                partyIsWalking = true;
++            } break;
++
++            case PARTY_FastStrafeRight:
++            {
++                float sin_y = sinf(2 * pi_double * pParty->_viewYaw / 2048.0);
++                float dx = sin_y * pParty->walkSpeed * fWalkSpeedMultiplier;
++                partyInputSpeed.x += 3 * dx / 2;
++
++                float cos_y = cosf(2 * pi_double * pParty->_viewYaw / 2048.0);
++                float dy = cos_y * pParty->walkSpeed * fWalkSpeedMultiplier;
++                partyInputSpeed.y -= 3 * dy / 2;
++
++                partyIsWalking = true;
++            } break;
++
+             case PARTY_WalkForward:
+             {
+                 float sin_y = sinf(2 * pi_double * pParty->_viewYaw / 2048.0),
+@@ -1859,4 +1885,3 @@ double OutdoorLocation::GetPolygonMaxZ(RenderVertexSoft *pVertex, unsigned int u
+     }
+     return result;
+ }
+-
+diff --git a/src/Engine/PartyEnums.h b/src/Engine/PartyEnums.h
+index d26de19..47775fe 100644
+--- a/src/Engine/PartyEnums.h
++++ b/src/Engine/PartyEnums.h
+@@ -174,7 +174,9 @@ enum class PartyAction : uint32_t {
+     PARTY_RunBackward = 17,
+     PARTY_FastTurnLeft = 18,
+     PARTY_FastTurnRight = 19,
+-    PARTY_UNUSED = 20, // was MouseLook
++    PARTY_FastStrafeLeft = 20,
++    PARTY_FastStrafeRight = 21,
++    PARTY_UNUSED = 22, // was MouseLook
+ 
+     PARTY_dword = 0xFFFFFFFF
+ };
+diff --git a/src/Io/KeyboardInputHandler.cpp b/src/Io/KeyboardInputHandler.cpp
+index 05a5519..fee31e9 100644
+--- a/src/Io/KeyboardInputHandler.cpp
++++ b/src/Io/KeyboardInputHandler.cpp
+@@ -43,7 +43,8 @@ static bool PartyDoTurnBasedAwareAction(PartyAction action) {
+ }
+ 
+ static bool PartyStrafe(PartyAction direction) {
+-    if (direction != PARTY_StrafeLeft && direction != PARTY_StrafeRight) {
++    if (direction != PARTY_StrafeLeft && direction != PARTY_StrafeRight &&
++        direction != PARTY_FastStrafeLeft && direction != PARTY_FastStrafeRight) {
+         return false;
+     }
+ 
+@@ -146,20 +147,23 @@ void Io::KeyboardInputHandler::ProcessGameplayAction(InputAction action) {
+ 
+     case INPUT_ACTION_STRAFE_LEFT:
+         if (current_screen_type == SCREEN_GAME) {
+-            PartyStrafe(PARTY_StrafeLeft);
++            PartyStrafe(engine->config->gameplay.RunStrafe.value() && pParty->uFlags2 & PARTY_FLAGS_2_RUNNING
++                            ? PARTY_FastStrafeLeft : PARTY_StrafeLeft);
+         }
+         break;
+ 
+     case INPUT_ACTION_STRAFE_RIGHT:
+         if (current_screen_type == SCREEN_GAME) {
+-            PartyStrafe(PARTY_StrafeRight);
++            PartyStrafe(engine->config->gameplay.RunStrafe.value() && pParty->uFlags2 & PARTY_FLAGS_2_RUNNING
++                            ? PARTY_FastStrafeRight : PARTY_StrafeRight);
+         }
+         break;
+ 
+     case INPUT_ACTION_TURN_LEFT:
+         if (current_screen_type == SCREEN_GAME) {
+             if (IsTurnStrafingToggled()) {
+-                if (!PartyStrafe(PARTY_StrafeLeft)) {
++                if (!PartyStrafe(engine->config->gameplay.RunStrafe.value() && pParty->uFlags2 & PARTY_FLAGS_2_RUNNING
++                                     ? PARTY_FastStrafeLeft : PARTY_StrafeLeft)) {
+                     break;
+                 }
+             } else {
+@@ -174,7 +178,8 @@ void Io::KeyboardInputHandler::ProcessGameplayAction(InputAction action) {
+     case INPUT_ACTION_TURN_RIGHT:
+         if (current_screen_type == SCREEN_GAME) {
+             if (IsTurnStrafingToggled()) {
+-                if (!PartyStrafe(PARTY_StrafeRight)) {
++                if (!PartyStrafe(engine->config->gameplay.RunStrafe.value() && pParty->uFlags2 & PARTY_FLAGS_2_RUNNING
++                                     ? PARTY_FastStrafeRight : PARTY_StrafeRight)) {
+                     break;
+                 }
+             } else {
+-- 
+2.50.1
+

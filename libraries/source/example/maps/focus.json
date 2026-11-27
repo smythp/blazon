@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "example.focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "example.focus",
+    "collection_kind": "example.focus",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Source example",
+      "basis": "Explicit fields observed by example/Program.cs",
+      "context": "Standalone demonstration",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "libraries/source/example/Program.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "label",
+        "provenance": {
+          "author": "Blazon Source example",
+          "basis": "Explicit fields observed by example/Program.cs",
+          "context": "Standalone demonstration",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "libraries/source/example/Program.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "focus",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.label.value.display",
+      "fields.label.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.label.value.text}",
+    "delivery": "interrupt",
+    "category": "example",
+    "provenance": {
+      "author": "Blazon Source example",
+      "basis": "Explicit fields observed by example/Program.cs",
+      "context": "Standalone demonstration",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "libraries/source/example/Program.cs"
+        }
+      ]
+    }
+  }
+}

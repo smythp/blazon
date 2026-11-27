@@ -1,0 +1,68 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.condition",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.condition",
+    "collection_kind": "qud.condition.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "snag-0909, Patrick's ask in the fourth smoke (2026-09-09): a state change such as Wet should be heard and not cut by the next turn's log",
+      "basis": "one change in the player's conditions: an effect the ability bar would list appearing or leaving, by the text the bar shows (AbilityBar.cs:239-246: not SuppressInStageDisplay, Duration above zero, a non-empty GetDescription - the game hides some from the player that way), or the stomach's hunger or thirst word changing. The mod polls every ten ticker frames on the Stage, reads and compares on the game thread through the game's singleton task queue (one queued check at a time, dropped harmlessly when a load or a new game clears the queue), seeds silently on the first read of a player or a new body, and emits one instance per change, the next displacing it without an explicit end (so a change queued behind an explicit read is retained for its trigger, like a log batch)",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonConditions.cs; repos/qud/decomp/Qud.UI/AbilityBar.cs:239-241 (the bar's effect filter); repos/qud/decomp/XRL.World.Parts/Stomach.cs:87-140 (the hunger and thirst words)"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Condition",
+        "provenance": {
+          "author": "snag-0909",
+          "basis": "BlazonConditions.ComposeChanges (mirrored as compose_condition_changes): effects gained by the bar's description text, effects lost as 'no longer <name>', then the new hunger word, then the new thirst word, comma-separated, markup stripped",
+          "context": "composed change",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonConditions.cs ComposeChanges"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "condition.change",
+    "trigger": "automatic",
+    "retain_occurrence": true,
+    "command": "condition",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "queue",
+    "category": "condition",
+    "provenance": {
+      "author": "snag-0909, Patrick's call in the fourth smoke (2026-09-09)",
+      "basis": "its own category, so a turn's log batch and a step name (both delivery supplant, scoped to their categories) never cut it; queued, so it waits its turn rather than cutting them, and a popup or the stop key still ends it. The voice's command is not the read key's, so a stale change never answers F4. retain_occurrence, like the message stream: two changes queued behind an explicit read displace each other in the store before the first evaluates, and without it the first ('Wet') records superseded and only the second speaks (Fell round 3)",
+      "context": "player state change",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09 fourth smoke: Patrick asked that a state change (wet etc.) play uninterrupted by the next incoming message"
+        }
+      ]
+    }
+  }
+}

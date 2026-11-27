@@ -1,0 +1,798 @@
+From 0741f0a9262e92ddb67a8be5eed357af6b6eba2c Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 18:14:44 -0400
+Subject: [PATCH] GUI: speak the character record
+
+---
+ src/GUI/UI/CMakeLists.txt                     |   2 +
+ .../UI/Tests/UIBlazonCharacterRecord_ut.cpp   |  21 +
+ src/GUI/UI/UIBlazon.cpp                       | 453 +++++++++++++++++-
+ src/GUI/UI/UIBlazon.h                         |  45 ++
+ src/GUI/UI/UIBlazonCharacterRecord.h          |  24 +
+ src/GUI/UI/UICharacter.cpp                    |  14 +-
+ src/GUI/UI/UICharacter.h                      |  12 +-
+ 7 files changed, 566 insertions(+), 5 deletions(-)
+ create mode 100644 src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
+ create mode 100644 src/GUI/UI/UIBlazonCharacterRecord.h
+
+diff --git a/src/GUI/UI/CMakeLists.txt b/src/GUI/UI/CMakeLists.txt
+index 70fd7a6..4ff4326 100644
+--- a/src/GUI/UI/CMakeLists.txt
++++ b/src/GUI/UI/CMakeLists.txt
+@@ -50,6 +50,7 @@ set(GUI_UI_HEADERS
+         UISpell.h
+         UIStatusBar.h
+         UIBlazon.h
++        UIBlazonCharacterRecord.h
+         UIBlazonPartyCreation.h
+         UIBlazonPortraits.h
+         UITransition.h
+@@ -74,6 +75,7 @@ add_subdirectory(Houses)
+ if(OE_BUILD_TESTS)
+     set(TEST_GUI_UI_SOURCES
+             Tests/UIBlazon_ut.cpp
++            Tests/UIBlazonCharacterRecord_ut.cpp
+             Tests/UIBlazonPartyCreation_ut.cpp
+             Tests/UIBlazonPortraits_ut.cpp)
+ 
+diff --git a/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp b/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
+new file mode 100644
+index 0000000..e97b671
+--- /dev/null
++++ b/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
+@@ -0,0 +1,21 @@
++#include <string>
++
++#include "Testing/Unit/UnitTest.h"
++
++#include "GUI/UI/UIBlazonCharacterRecord.h"
++
++UNIT_TEST(UIBlazonCharacterRecord, UnmodifiedValueOmitsDuplicateBase) {
++    EXPECT_EQ(BlazonCharacterRecord::currentAndBase("Might", 30, 30), "Might 30");
++}
++
++UNIT_TEST(UIBlazonCharacterRecord, ModifiedValueIncludesBase) {
++    EXPECT_EQ(BlazonCharacterRecord::currentAndBase("Might", 30, 25), "Might 30 of 25");
++}
++
++UNIT_TEST(UIBlazonCharacterRecord, ResourceValueAlwaysIncludesMaximum) {
++    EXPECT_EQ(BlazonCharacterRecord::currentAndMaximum("Hit Points", 7, 30), "Hit Points 7 of 30");
++}
++
++UNIT_TEST(UIBlazonCharacterRecord, SkillIncludesLevelAndMastery) {
++    EXPECT_EQ(BlazonCharacterRecord::skill("Sword", 4, "Expert"), "Sword 4 Expert");
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 1d566bc..dc344d2 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -1,4 +1,5 @@
+ #include "UIBlazon.h"
++#include "UIBlazonCharacterRecord.h"
+ #include "UIBlazonPartyCreation.h"
+ #include "UIBlazonPortraits.h"
+ 
+@@ -16,18 +17,26 @@
+ #include <exception>
+ #include <random>
+ #include <string>
++#include <tuple>
++#include <unordered_set>
+ #include <utility>
+ #include <vector>
+ 
+ #include <nlohmann/json.hpp>
+ 
++#include "Engine/AssetsManager.h"
+ #include "Engine/EngineIocContainer.h"
+ #include "Engine/Localization.h"
+ #include "Engine/Objects/Character.h"
++#include "Engine/Objects/CharacterEnumFunctions.h"
++#include "Engine/Objects/ItemEnumFunctions.h"
+ #include "Engine/Party.h"
++#include "Engine/Spells/Spells.h"
++#include "Engine/mm7_data.h"
+ 
+ #include "GUI/GUIButton.h"
+ #include "GUI/GUIWindow.h"
++#include "GUI/UI/UICharacter.h"
+ 
+ #include "Io/Mouse.h"
+ 
+@@ -53,11 +62,15 @@ constexpr const char *kPartyCreationStateCollectionKind = "mm7.party_creation.ch
+ constexpr const char *kPartyCreationEntryCollectionKind = "mm7.party_creation.entry.state";
+ constexpr const char *kPartyCreationFocusCollectionKind = "mm7.party_creation.focus.state";
+ constexpr const char *kPartyCreationChangeCollectionKind = "mm7.party_creation.change.state";
++constexpr const char *kCharacterRecordStateCollectionKind = "mm7.character_record.tab.state";
++constexpr const char *kCharacterRecordEntryCollectionKind = "mm7.character_record.entry.state";
++constexpr const char *kCharacterRecordFocusCollectionKind = "mm7.character_record.focus.state";
+ constexpr const char *kPortraitVitalsCollectionKind = "mm7.portrait_vitals.state";
+ constexpr const char *kPortraitSelectionVitalsCollectionKind = "mm7.portrait_selection_vitals.state";
+ constexpr const char *kSubjectId = "mm7/pointer";
+ constexpr const char *kGameSubjectId = "mm7/game";
+ constexpr const char *kPartyCreationSubjectId = "mm7/party-creation";
++constexpr const char *kCharacterRecordSubjectId = "mm7/character-record";
+ 
+ Json makeLifetime(const char *kind, const std::string &id) {
+     return Json{{"kind", kind}, {"id", id}};
+@@ -243,6 +256,223 @@ std::string gameTextToUtf8(std::string_view text) {
+     return txt::encodedToUtf8(text, ENCODING_WINDOWS_1252);
+ }
+ 
++struct CharacterRecordRow {
++    std::string key;
++    std::string text;
++    Recti rect;
++};
++
++std::string characterRecordLocalized(LstrId id) {
++    return gameTextToUtf8(localization->str(id));
++}
++
++std::string characterRecordCurrentAndBase(LstrId label, int current, int base) {
++    return gameTextToUtf8(BlazonCharacterRecord::currentAndBase(
++        characterRecordLocalized(label), current, base));
++}
++
++std::string characterRecordCurrentAndMaximum(LstrId label, int current, int maximum) {
++    return gameTextToUtf8(BlazonCharacterRecord::currentAndMaximum(
++        characterRecordLocalized(label), current, maximum));
++}
++
++std::string characterRecordSkill(Character &character, Skill skill) {
++    CombinedSkillValue value = character.getSkillValue(skill);
++    return gameTextToUtf8(BlazonCharacterRecord::skill(
++        gameTextToUtf8(localization->skillName(skill)), value.level(),
++        gameTextToUtf8(localization->masteryName(value.mastery()))));
++}
++
++std::string characterRecordSkillFocus(Character &character, Skill skill) {
++    CombinedSkillValue value = character.getSkillValue(skill);
++    std::string result = characterRecordSkill(character, skill);
++    int cost = value.level() + 1;
++    if (skills_max_level[skill] == 1) {
++        return result;
++    } else if (skills_max_level[skill] <= value.level()) {
++        result += ", maximum level";
++    } else if (character.uSkillPoints < cost) {
++        result += fmt::format(", needs {} more skill points", cost - character.uSkillPoints);
++    } else {
++        result += fmt::format(", costs {} skill points", cost);
++    }
++    return gameTextToUtf8(result);
++}
++
++std::vector<CharacterRecordRow> characterRecordStatsRows(Character &character) {
++    std::vector<CharacterRecordRow> rows;
++    int height = assets->pFontArrus->GetHeight();
++    auto add = [&rows](std::string key, std::string text, Recti rect) {
++        rows.push_back({std::move(key), gameTextToUtf8(text), rect});
++    };
++
++    add("skill-points", fmt::format("{} {}", characterRecordLocalized(LSTR_SKILL_POINTS), character.uSkillPoints),
++        Recti(180, 18, 270, height));
++
++    int y = 53;
++    add("might", characterRecordCurrentAndBase(LSTR_MIGHT, character.GetActualMight(), character.GetBaseMight()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("intellect", characterRecordCurrentAndBase(LSTR_INTELLECT, character.GetActualIntelligence(), character.GetBaseIntelligence()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("personality", characterRecordCurrentAndBase(LSTR_PERSONALITY, character.GetActualPersonality(), character.GetBasePersonality()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("endurance", characterRecordCurrentAndBase(LSTR_ENDURANCE, character.GetActualEndurance(), character.GetBaseEndurance()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("accuracy", characterRecordCurrentAndBase(LSTR_ACCURACY, character.GetActualAccuracy(), character.GetBaseAccuracy()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("speed", characterRecordCurrentAndBase(LSTR_SPEED, character.GetActualSpeed(), character.GetBaseSpeed()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("luck", characterRecordCurrentAndBase(LSTR_LUCK, character.GetActualLuck(), character.GetBaseLuck()), Recti(26, y, 226, height));
++
++    y += 2 * height + 5;
++    add("health", characterRecordCurrentAndMaximum(LSTR_HIT_POINTS, character.GetHealth(), character.GetMaxHealth()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("mana", characterRecordCurrentAndMaximum(LSTR_SPELL_POINTS, character.GetMana(), character.GetMaxMana()), Recti(26, y, 226, height));
++    y += height - 2;
++    add("armor-class", characterRecordCurrentAndBase(LSTR_ARMOR_CLASS, character.GetActualAC(), character.GetBaseAC()), Recti(26, y, 226, height));
++    y += 2 * height - 2;
++    add("condition", fmt::format("{} {}", characterRecordLocalized(LSTR_CONDITION),
++                                  gameTextToUtf8(localization->characterConditionName(character.GetMajorConditionIdx()))),
++        Recti(26, y, 226, height));
++    y += height - 1;
++    std::string spellName = characterRecordLocalized(LSTR_NONE);
++    if (character.uQuickSpell != SPELL_NONE)
++        spellName = gameTextToUtf8(pSpellStats->pInfos[character.uQuickSpell].pShortName);
++    add("quick-spell", fmt::format("{} {}", characterRecordLocalized(LSTR_QUICK_SPELL), spellName), Recti(26, y, 226, height));
++
++    y = 50;
++    add("age", characterRecordCurrentAndBase(LSTR_AGE, character.GetActualAge(), character.GetBaseAge()), Recti(266, y, 184, height));
++    y += height - 2;
++    add("level", characterRecordCurrentAndBase(LSTR_LEVEL, character.GetActualLevel(), character.GetBaseLevel()), Recti(266, y, 184, height));
++    y += height - 2;
++    uint64_t nextLevelExperience = 1000ull * character.uLevel * (character.uLevel + 1) / 2;
++    add("experience", fmt::format("{} {} of {}", characterRecordLocalized(LSTR_EXPERIENCE),
++                                   character.experience, nextLevelExperience), Recti(266, y, 184, height));
++
++    y += 2 * height;
++    add("attack", fmt::format("{} {:+}", characterRecordLocalized(LSTR_ATTACK), character.GetActualAttack(false)), Recti(266, y, 184, height));
++    y += height - 2;
++    add("melee-damage", fmt::format("{} {}", characterRecordLocalized(LSTR_DAMAGE), character.GetMeleeDamageString()), Recti(266, y, 184, height));
++    y += height - 2;
++    add("shoot", fmt::format("{} {:+}", characterRecordLocalized(LSTR_SHOOT), character.GetRangedAttack()), Recti(266, y, 184, height));
++    y += height - 2;
++    add("ranged-damage", fmt::format("{} {}", characterRecordLocalized(LSTR_DAMAGE), character.GetRangedDamageString()), Recti(266, y, 184, height));
++
++    y += 2 * height - 4;
++    auto addResistance = [&](std::string key, LstrId label, Attribute attribute, bool immune = false) {
++        std::string text = immune
++            ? fmt::format("{} {}", characterRecordLocalized(label), characterRecordLocalized(LSTR_IMMUNE))
++            : characterRecordCurrentAndBase(label, character.GetActualResistance(attribute), character.GetBaseResistance(attribute));
++        add(std::move(key), std::move(text), Recti(266, y, 184, height));
++        y += height - 2;
++    };
++    addResistance("fire-resistance", LSTR_FIRE, ATTRIBUTE_RESIST_FIRE);
++    addResistance("air-resistance", LSTR_AIR, ATTRIBUTE_RESIST_AIR);
++    addResistance("water-resistance", LSTR_WATER, ATTRIBUTE_RESIST_WATER);
++    addResistance("earth-resistance", LSTR_EARTH, ATTRIBUTE_RESIST_EARTH);
++    addResistance("mind-resistance", LSTR_MIND, ATTRIBUTE_RESIST_MIND,
++                  character.classType == CLASS_LICH && character.GetBaseResistance(ATTRIBUTE_RESIST_MIND) == 200);
++    addResistance("body-resistance", LSTR_BODY, ATTRIBUTE_RESIST_BODY,
++                  character.classType == CLASS_LICH && character.GetBaseResistance(ATTRIBUTE_RESIST_BODY) == 200);
++    return rows;
++}
++
++std::string characterRecordTabName(int tab) {
++    switch (static_cast<WindowType>(tab)) {
++    case WINDOW_CharacterWindow_Stats:
++        return characterRecordLocalized(LSTR_STATS);
++    case WINDOW_CharacterWindow_Skills:
++        return characterRecordLocalized(LSTR_SKILLS);
++    case WINDOW_CharacterWindow_Inventory:
++        return characterRecordLocalized(LSTR_INVENTORY);
++    case WINDOW_CharacterWindow_Awards:
++        return characterRecordLocalized(LSTR_AWARDS);
++    default:
++        assert(false);
++        return {};
++    }
++}
++
++std::string characterRecordSkillGroup(Character &character, std::string_view name,
++                                      std::initializer_list<Skill> skills) {
++    std::string result = gameTextToUtf8(name);
++    result += ": ";
++    bool found = false;
++    for (Skill skill : skills) {
++        if (!character.getSkillValue(skill).level())
++            continue;
++        if (found)
++            result += ", ";
++        result += characterRecordSkill(character, skill);
++        found = true;
++    }
++    if (!found)
++        result += characterRecordLocalized(LSTR_NONE);
++    return gameTextToUtf8(result);
++}
++
++std::string characterRecordInventoryContents(Character &character) {
++    struct GridItem {
++        Pointi position;
++        std::string name;
++    };
++    std::vector<GridItem> gridItems;
++    for (InventoryEntry entry : character.inventory.entries()) {
++        if (entry.zone() == INVENTORY_ZONE_GRID)
++            gridItems.push_back({entry.geometry().topLeft(), gameTextToUtf8(entry->GetDisplayName())});
++    }
++    std::ranges::sort(gridItems, [](const GridItem &left, const GridItem &right) {
++        return std::tie(left.position.y, left.position.x) < std::tie(right.position.y, right.position.x);
++    });
++
++    std::string result = "Bag: ";
++    for (size_t index = 0; index < gridItems.size(); ++index) {
++        if (index)
++            result += ", ";
++        result += gridItems[index].name;
++    }
++    if (gridItems.empty())
++        result += characterRecordLocalized(LSTR_NONE);
++
++    result += ". Equipped: ";
++    std::unordered_set<int> seen;
++    bool equipped = false;
++    for (ItemSlot slot : allItemSlots()) {
++        InventoryEntry entry = character.inventory.entry(slot);
++        if (!entry || !seen.insert(entry.index()).second)
++            continue;
++        if (equipped)
++            result += ", ";
++        result += gameTextToUtf8(entry->GetDisplayName());
++        equipped = true;
++    }
++    if (!equipped)
++        result += characterRecordLocalized(LSTR_NONE);
++    return gameTextToUtf8(result);
++}
++
++std::pair<std::string, std::string> characterRecordButtonFocus(const GUIButton &button,
++                                                                Character &character) {
++    switch (button.msg) {
++    case UIMSG_ClickStatsBtn:
++        return {"tab:stats", gameTextToUtf8(characterRecordTabName(WINDOW_CharacterWindow_Stats) + " tab")};
++    case UIMSG_ClickSkillsBtn:
++        return {"tab:skills", gameTextToUtf8(characterRecordTabName(WINDOW_CharacterWindow_Skills) + " tab")};
++    case UIMSG_ClickInventoryBtn:
++        return {"tab:inventory", gameTextToUtf8(characterRecordTabName(WINDOW_CharacterWindow_Inventory) + " tab")};
++    case UIMSG_ClickAwardsBtn:
++        return {"tab:awards", gameTextToUtf8(characterRecordTabName(WINDOW_CharacterWindow_Awards) + " tab")};
++    case UIMSG_ClickExitCharacterWindowBtn:
++        return {"exit", gameTextToUtf8(localization->str(LSTR_EXIT_DIALOGUE))};
++    case UIMSG_SkillUp: {
++        Skill skill = static_cast<Skill>(button.msg_param);
++        return {fmt::format("skill:{}", button.msg_param), characterRecordSkillFocus(character, skill)};
++    }
++    default:
++        return {};
++    }
++}
++
+ }  // namespace
+ 
+ BlazonBridge &BlazonBridge::instance() {
+@@ -333,7 +563,9 @@ std::string BlazonBridge::stripFontCodes(std::string_view text) {
+ void BlazonBridge::observeStatus(std::string_view text) {
+     if (!_enabled)
+         return;
+-    std::string utf8 = _portraitHoverSlot >= 0 ? std::string() : gameTextToUtf8(text);
++    bool semanticPointer = _portraitHoverSlot >= 0 ||
++                           (_characterRecordInstance != 0 && !_characterRecordPointerKey.empty());
++    std::string utf8 = semanticPointer ? std::string() : gameTextToUtf8(text);
+     if (utf8 == _currentText && (_currentInstance != 0 || utf8.empty()))
+         return;
+     if (_currentInstance != 0)
+@@ -1026,6 +1258,222 @@ void BlazonBridge::endPartyCreation() {
+     _partyCreationChangeOperations.clear();
+ }
+ 
++BlazonBridge::CharacterRecordState BlazonBridge::characterRecordState(
++    const GUIWindow_CharacterRecord &window) const {
++    CharacterRecordState result;
++    result.characterSlot = pParty->activeCharacterIndex() - 1;
++    Character &character = pParty->pCharacters[result.characterSlot];
++    result.characterName = gameTextToUtf8(character.name);
++    result.tab = std::to_underlying(current_character_screen_window);
++    result.tabName = gameTextToUtf8(characterRecordTabName(result.tab));
++
++    switch (current_character_screen_window) {
++    case WINDOW_CharacterWindow_Stats:
++        for (const CharacterRecordRow &row : characterRecordStatsRows(character))
++            appendSentence(result.contents, row.text);
++        break;
++    case WINDOW_CharacterWindow_Skills:
++        appendSentence(result.contents, fmt::format("{} {}", characterRecordLocalized(LSTR_SKILL_POINTS), character.uSkillPoints));
++        appendSentence(result.contents, characterRecordSkillGroup(character, characterRecordLocalized(LSTR_WEAPONS), allWeaponSkills()));
++        appendSentence(result.contents, characterRecordSkillGroup(character, characterRecordLocalized(LSTR_MAGIC), allMagicSkills()));
++        appendSentence(result.contents, characterRecordSkillGroup(character, characterRecordLocalized(LSTR_ARMOR), allArmorSkills()));
++        appendSentence(result.contents, characterRecordSkillGroup(character, characterRecordLocalized(LSTR_MISC), allMiscSkills()));
++        break;
++    case WINDOW_CharacterWindow_Inventory:
++        result.contents = characterRecordInventoryContents(character);
++        break;
++    case WINDOW_CharacterWindow_Awards:
++        for (int index = 0; index < window._achievedAwardsList.size(); ++index)
++            appendSentence(result.contents, stripFontCodes(window.getAchievedAwardsString(index)));
++        if (result.contents.empty())
++            result.contents = characterRecordLocalized(LSTR_NONE);
++        break;
++    default:
++        assert(false);
++        break;
++    }
++    result.contents = gameTextToUtf8(result.contents);
++    return result;
++}
++
++BlazonBridge::CharacterRecordFocus BlazonBridge::characterRecordPointerFocus(
++    const GUIWindow_CharacterRecord &window, const CharacterRecordState &state) const {
++    Pointi pointer = EngineIocContainer::ResolveMouse()->position();
++    Character &character = pParty->pCharacters[state.characterSlot];
++
++    for (GUIButton *button : window.vButtons) {
++        if (!button->Contains(pointer))
++            continue;
++        auto [key, text] = characterRecordButtonFocus(*button, character);
++        if (!key.empty())
++            return {std::move(key), std::move(text)};
++    }
++
++    if (current_character_screen_window == WINDOW_CharacterWindow_Stats) {
++        for (const CharacterRecordRow &row : characterRecordStatsRows(character)) {
++            if (row.rect.contains(pointer))
++                return {"stat:" + row.key, row.text};
++        }
++    } else if (current_character_screen_window == WINDOW_CharacterWindow_Awards) {
++        for (int index = 0; index < window._blazonAwardRows.size(); ++index) {
++            const GUIWindow_CharacterRecord::BlazonAwardRow &row = window._blazonAwardRows[index];
++            if (row.rect.contains(pointer))
++                return {fmt::format("award:{}", window._startAwardElem + index), stripFontCodes(row.text)};
++        }
++    }
++
++    int itemIndex = equipmentHitMap.query(pointer, -1);
++    InventoryEntry entry = character.inventory.entry(itemIndex);
++    if (entry) {
++        return {fmt::format("equipped:{}", itemIndex),
++                gameTextToUtf8(entry->GetDisplayName() + ", equipped")};
++    }
++    return {};
++}
++
++BlazonBridge::CharacterRecordFocus BlazonBridge::characterRecordKeyboardFocus(
++    const GUIWindow_CharacterRecord &window, const CharacterRecordState &state) const {
++    if (!window.receives_keyboard_input || window.pCurrentPosActiveItem < 0 ||
++        window.pCurrentPosActiveItem >= window.vButtons.size()) {
++        return {};
++    }
++    Character &character = pParty->pCharacters[state.characterSlot];
++    auto [key, text] = characterRecordButtonFocus(
++        *window.vButtons[window.pCurrentPosActiveItem], character);
++    return {std::move(key), std::move(text)};
++}
++
++bool BlazonBridge::emitCharacterRecordState(const CharacterRecordState &state) {
++    std::string key = fmt::format("{}\x1f{}\x1f{}\x1f{}", state.characterSlot,
++                                  state.characterName, state.tabName, state.contents);
++    if (key == _characterRecordStateKey)
++        return true;
++
++    std::string instance = "mm7/character-record/" + std::to_string(_characterRecordInstance);
++    std::string collection = instance + "/tab";
++    std::string subjectId = "mm7/party/character/slot/" + std::to_string(state.characterSlot + 1);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "character_record_instance", subjectId,
++                                   "tab", "GUIWindow_CharacterRecord current tab",
++                                   "GUIWindow_CharacterRecord::Update", gameTextToUtf8(state.tabName)));
++    fields.push_back(makeTextField(instance, collection, "character_record_instance", subjectId,
++                                   "contents", "Character state and game tables",
++                                   "GUIWindow_CharacterRecord::Update", gameTextToUtf8(state.contents)));
++    std::string operations = makeCollection(
++        _sourceRun, instance, collection, "character_record_instance",
++        kCharacterRecordStateCollectionKind, subjectId, "character", "Party::pCharacters",
++        gameTextToUtf8(state.characterName), "GUIWindow_CharacterRecord::Update", std::move(fields));
++    if (!sendTransaction(operations))
++        return false;
++    _characterRecordStateKey = std::move(key);
++    _characterRecordOperations = std::move(operations);
++    return true;
++}
++
++bool BlazonBridge::emitCharacterRecordEntry(const CharacterRecordState &state) {
++    if (_characterRecordEntryEmitted)
++        return true;
++    std::string instance = "mm7/character-record/" + std::to_string(_characterRecordInstance);
++    std::string collection = instance + "/entry";
++    std::string subjectId = "mm7/party/character/slot/" + std::to_string(state.characterSlot + 1);
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "character_record_instance", subjectId,
++                                   "entry_tab", "GUIWindow_CharacterRecord current tab",
++                                   "GUIWindow_CharacterRecord::Update", gameTextToUtf8(state.tabName)));
++    std::string operations = makeCollection(
++        _sourceRun, instance, collection, "character_record_instance",
++        kCharacterRecordEntryCollectionKind, subjectId, "character", "Party::pCharacters",
++        gameTextToUtf8(state.characterName), "GUIWindow_CharacterRecord::Update", std::move(fields));
++    if (!sendTransaction(operations))
++        return false;
++    _characterRecordEntryEmitted = true;
++    _characterRecordEntryOperations = std::move(operations);
++    return true;
++}
++
++bool BlazonBridge::emitCharacterRecordFocus(const CharacterRecordFocus &focus) {
++    if (_characterRecordFocusInstance != 0) {
++        endLifetime("character_record_focus_instance",
++                    "mm7/character-record/focus/" + std::to_string(_characterRecordFocusInstance));
++        _characterRecordFocusInstance = 0;
++        _characterRecordFocusOperations.clear();
++    }
++    if (focus.text.empty())
++        return true;
++
++    uint64_t number = ++_instanceSequence;
++    std::string instance = "mm7/character-record/focus/" + std::to_string(number);
++    std::string collection = instance + "/state";
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "character_record_focus_instance",
++                                   kCharacterRecordSubjectId, "focus",
++                                   "GUIWindow controls, character state, equipment hit map, and award table",
++                                   "GUIWindow_CharacterRecord::Update", gameTextToUtf8(focus.text)));
++    std::string operations = makeCollection(
++        _sourceRun, instance, collection, "character_record_focus_instance",
++        kCharacterRecordFocusCollectionKind, kCharacterRecordSubjectId, "screen",
++        "GUIWindow_CharacterRecord", gameTextToUtf8("Character Record"),
++        "GUIWindow_CharacterRecord::Update", std::move(fields));
++    if (!sendTransaction(operations))
++        return false;
++    _characterRecordFocusInstance = number;
++    _characterRecordFocusOperations = std::move(operations);
++    return true;
++}
++
++void BlazonBridge::observeCharacterRecord(GUIWindow_CharacterRecord &window) {
++    if (!_enabled)
++        return;
++    if (_characterRecordInstance == 0) {
++        _characterRecordInstance = ++_instanceSequence;
++        _characterRecordEntryEmitted = false;
++        _characterRecordStateKey.clear();
++        _characterRecordPointerKey.clear();
++        _characterRecordKeyboardKey.clear();
++        _characterRecordOperations.clear();
++        _characterRecordEntryOperations.clear();
++        _characterRecordFocusOperations.clear();
++    }
++
++    CharacterRecordState state = characterRecordState(window);
++    emitCharacterRecordState(state);
++    emitCharacterRecordEntry(state);
++    CharacterRecordFocus pointerFocus = characterRecordPointerFocus(window, state);
++    CharacterRecordFocus keyboardFocus = characterRecordKeyboardFocus(window, state);
++    if (pointerFocus.key != _characterRecordPointerKey) {
++        if (emitCharacterRecordFocus(pointerFocus)) {
++            _characterRecordPointerKey = pointerFocus.key;
++            _characterRecordKeyboardKey = keyboardFocus.key;
++        }
++    } else if (keyboardFocus.key != _characterRecordKeyboardKey) {
++        if (emitCharacterRecordFocus(keyboardFocus)) {
++            _characterRecordPointerKey = pointerFocus.key;
++            _characterRecordKeyboardKey = keyboardFocus.key;
++        }
++    }
++    _characterRecordState = std::move(state);
++}
++
++void BlazonBridge::endCharacterRecord() {
++    if (!_enabled || _characterRecordInstance == 0)
++        return;
++    if (_characterRecordFocusInstance != 0) {
++        endLifetime("character_record_focus_instance",
++                    "mm7/character-record/focus/" + std::to_string(_characterRecordFocusInstance));
++        _characterRecordFocusInstance = 0;
++    }
++    endLifetime("character_record_instance",
++                "mm7/character-record/" + std::to_string(_characterRecordInstance));
++    _characterRecordInstance = 0;
++    _characterRecordEntryEmitted = false;
++    _characterRecordStateKey.clear();
++    _characterRecordPointerKey.clear();
++    _characterRecordKeyboardKey.clear();
++    _characterRecordOperations.clear();
++    _characterRecordEntryOperations.clear();
++    _characterRecordFocusOperations.clear();
++}
++
+ bool BlazonBridge::emitPortraitVitals(int characterSlot, const std::string &instance,
+                                       const char *lifetimeKind, const char *collectionKind,
+                                       const char *hook, std::string *operations) {
+@@ -1303,6 +1751,9 @@ bool BlazonBridge::sendResync() {
+     appendOperations(operations, _partyCreationEntryOperations);
+     appendOperations(operations, _partyCreationFocusOperations);
+     appendOperations(operations, _partyCreationChangeOperations);
++    appendOperations(operations, _characterRecordOperations);
++    appendOperations(operations, _characterRecordEntryOperations);
++    appendOperations(operations, _characterRecordFocusOperations);
+     appendOperations(operations, _portraitHoverOperations);
+     appendOperations(operations, _portraitSelectionOperations);
+     if (operations.empty())
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 56aa6ec..f8341bf 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -9,6 +9,7 @@
+ #include <vector>
+ 
+ class GUIWindow;
++class GUIWindow_CharacterRecord;
+ 
+ /**
+  * Blazon bridge for OpenEnroth.
+@@ -115,6 +116,16 @@ class BlazonBridge {
+     void observePartyCreation(GUIWindow &window);
+     void endPartyCreation();
+ 
++    /**
++     * Character record content and focus, observed after the current tab and
++     * paper doll have been composed. Values come from character state and game
++     * tables. The entry collection is emitted once per window lifetime.
++     *
++     * @param window                    Character record window and its controls.
++     */
++    void observeCharacterRecord(GUIWindow_CharacterRecord &window);
++    void endCharacterRecord();
++
+     /**
+      * Observes the party portrait under the pointer once per HUD frame. A
+      * portrait entry begins one vitals instance. Leaving or entering another
+@@ -193,6 +204,21 @@ class BlazonBridge {
+         std::string text;
+     };
+ 
++    struct CharacterRecordState {
++        int characterSlot = -1;
++        int tab = 0;
++        std::string characterName;
++        std::string tabName;
++        std::string contents;
++
++        bool operator==(const CharacterRecordState &) const = default;
++    };
++
++    struct CharacterRecordFocus {
++        std::string key;
++        std::string text;
++    };
++
+     PartyCreationState partyCreationState() const;
+     PartyCreationFocus partyCreationPointerFocus(const GUIWindow &window, const PartyCreationState &state) const;
+     PartyCreationFocus partyCreationKeyboardFocus(const GUIWindow &window, const PartyCreationState &state) const;
+@@ -201,6 +227,14 @@ class BlazonBridge {
+     bool emitPartyCreationEntry(const PartyCreationState &state);
+     bool emitPartyCreationFocus(const PartyCreationFocus &focus);
+     bool emitPartyCreationChange(const std::string &text);
++    CharacterRecordState characterRecordState(const GUIWindow_CharacterRecord &window) const;
++    CharacterRecordFocus characterRecordPointerFocus(const GUIWindow_CharacterRecord &window,
++                                                       const CharacterRecordState &state) const;
++    CharacterRecordFocus characterRecordKeyboardFocus(const GUIWindow_CharacterRecord &window,
++                                                        const CharacterRecordState &state) const;
++    bool emitCharacterRecordState(const CharacterRecordState &state);
++    bool emitCharacterRecordEntry(const CharacterRecordState &state);
++    bool emitCharacterRecordFocus(const CharacterRecordFocus &focus);
+     bool emitPortraitVitals(int characterSlot, const std::string &instance,
+                             const char *lifetimeKind, const char *collectionKind,
+                             const char *hook, std::string *operations);
+@@ -272,6 +306,17 @@ class BlazonBridge {
+     std::string _partyCreationFocusOperations;
+     std::string _partyCreationChangeOperations;
+ 
++    uint64_t _characterRecordInstance = 0;
++    uint64_t _characterRecordFocusInstance = 0;
++    bool _characterRecordEntryEmitted = false;
++    CharacterRecordState _characterRecordState;
++    std::string _characterRecordStateKey;
++    std::string _characterRecordPointerKey;
++    std::string _characterRecordKeyboardKey;
++    std::string _characterRecordOperations;
++    std::string _characterRecordEntryOperations;
++    std::string _characterRecordFocusOperations;
++
+     uint64_t _portraitHoverInstance = 0;
+     int _portraitHoverSlot = -1;
+     std::string _portraitHoverOperations;
+diff --git a/src/GUI/UI/UIBlazonCharacterRecord.h b/src/GUI/UI/UIBlazonCharacterRecord.h
+new file mode 100644
+index 0000000..a0619f8
+--- /dev/null
++++ b/src/GUI/UI/UIBlazonCharacterRecord.h
+@@ -0,0 +1,24 @@
++#pragma once
++
++#include <string>
++#include <string_view>
++
++#include "Utility/String/Format.h"
++
++namespace BlazonCharacterRecord {
++
++inline std::string currentAndBase(std::string_view label, int current, int base) {
++    if (current == base)
++        return fmt::format("{} {}", label, current);
++    return fmt::format("{} {} of {}", label, current, base);
++}
++
++inline std::string currentAndMaximum(std::string_view label, int current, int maximum) {
++    return fmt::format("{} {} of {}", label, current, maximum);
++}
++
++inline std::string skill(std::string_view name, int level, std::string_view mastery) {
++    return fmt::format("{} {} {}", name, level, mastery);
++}
++
++}  // namespace BlazonCharacterRecord
+diff --git a/src/GUI/UI/UICharacter.cpp b/src/GUI/UI/UICharacter.cpp
+index 2eb57b3..8d0aa01 100644
+--- a/src/GUI/UI/UICharacter.cpp
++++ b/src/GUI/UI/UICharacter.cpp
+@@ -30,6 +30,7 @@
+ #include "GUI/GUIButton.h"
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/UI/ItemGrid.h"
++#include "GUI/UI/UIBlazon.h"
+ #include "GUI/UI/UIInventory.h"
+ 
+ #include "Io/Mouse.h"
+@@ -596,6 +597,10 @@ GUIWindow_CharacterRecord::GUIWindow_CharacterRecord(int uActiveCharacter, Scree
+     scrollstop = assets->getImage_ColorKey("con_x");
+ }
+ 
++GUIWindow_CharacterRecord::~GUIWindow_CharacterRecord() {
++    BlazonBridge::instance().endCharacterRecord();
++}
++
+ void GUIWindow_CharacterRecord::releaseAwardsScrollBar() {
+     if (_awardsScrollBarCreated) {
+         _awardsScrollBarCreated = false;
+@@ -675,6 +680,8 @@ void GUIWindow_CharacterRecord::Update() {
+         CharacterUI_DrawPaperdollWithRingOverlay(player);
+     else
+         CharacterUI_DrawPaperdoll(player);
++
++    BlazonBridge::instance().observeCharacterRecord(*this);
+ }
+ 
+ void GUIWindow_CharacterRecord::ShowStatsTab() {
+@@ -849,7 +856,7 @@ void GUIWindow_CharacterRecord::CharacterUI_SkillsTab_Draw(Character *player) {
+     y = drawSkillTable(player, 248, y, allMiscSkills(), 177, localization->str(LSTR_MISC));
+ }
+ 
+-std::string GUIWindow_CharacterRecord::getAchievedAwardsString(int idx) {
++std::string GUIWindow_CharacterRecord::getAchievedAwardsString(int idx) const {
+     std::string str;
+ 
+     // TODO(captainurist): fmt can throw
+@@ -933,12 +940,15 @@ void GUIWindow_CharacterRecord::CharacterUI_AwardsTab_Draw(Character *player) {
+         fillAwardsData();
+     }
+ 
++    _blazonAwardRows.clear();
+     int currentlyDisplayedElems = 0;
+     for (int i = _startAwardElem; i < _achievedAwardsList.size(); ++i) {
+         std::string str = getAchievedAwardsString(i);
+ 
+         GUIWindow::DrawText(assets->pFontArrus.get(), {0, 0}, ui_character_award_color[pAwards[_achievedAwardsList[i]].uPriority % 6], str, window);
+-        window.y = assets->pFontArrus->CalcTextHeight(str, window.w, 0) + window.y + 8;
++        int textHeight = assets->pFontArrus->CalcTextHeight(str, window.w, 0);
++        _blazonAwardRows.push_back({Recti(window.x, window.y, window.w, textHeight), str});
++        window.y = textHeight + window.y + 8;
+         currentlyDisplayedElems++;
+         if (window.y > window.h) {
+             break;
+diff --git a/src/GUI/UI/UICharacter.h b/src/GUI/UI/UICharacter.h
+index f68c3c7..a1dc8aa 100644
+--- a/src/GUI/UI/UICharacter.h
++++ b/src/GUI/UI/UICharacter.h
+@@ -11,7 +11,7 @@
+ class GUIWindow_CharacterRecord : public GUIWindow {
+  public:
+     GUIWindow_CharacterRecord(int uActiveCharacter, ScreenType screen);
+-    virtual ~GUIWindow_CharacterRecord() {}
++    virtual ~GUIWindow_CharacterRecord();
+ 
+     virtual void Update() override;
+ 
+@@ -44,15 +44,23 @@ class GUIWindow_CharacterRecord : public GUIWindow {
+      */
+     void fillAwardsData();
+ 
+-    std::string getAchievedAwardsString(int idx);
++    std::string getAchievedAwardsString(int idx) const;
+ 
+  private:
++    struct BlazonAwardRow {
++        Recti rect;
++        std::string text;
++    };
++
++    friend class BlazonBridge;
++
+     bool _awardsScrollBarCreated = false;
+     int _awardsCharacterId = -1;
+     int _startAwardElem = 0;
+     int _scrollableAwardSteps = 0;
+     bool _awardLimitReached = false;
+     std::vector<AwardId> _achievedAwardsList;
++    std::vector<BlazonAwardRow> _blazonAwardRows;
+ };
+ 
+ bool ringscreenactive();
+-- 
+2.50.1
+

@@ -1,0 +1,86 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.looker",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.looker",
+    "collection_kind": "qud.cursor.state",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), from the second live smoke's look-mode captures of 2026-09-08",
+      "basis": "the look cursor in keyboard look mode (game view Looker), polled from the looker's screen-buffer focus position each ticker frame: each cell the cursor lands on is a new instance naming the highest remarkable object there by the ring scan's rule (or 'clear'; 'not visible' outside sight) and its bearing from the player; the looker's own tooltip refines the name when it pages through a cell's objects. Ended when look mode closes. Hover tooltips outside look mode stay silent (qud.look.state, read on demand). The map id sorts after look, so F4 in look mode reads the full look when the cell has one and falls through to the cursor when it does not (a cell without a tooltip also ends the live look)",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08 captures 11-14: qud.look.state followed the cursor (Yyukat, brick walkway) but nothing spoke"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "name",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Under cursor",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), from the second live smoke's look-mode captures of 2026-09-08",
+          "basis": "the tooltip's display name, markup stripped; 'clear' when the object is one the game's pass-by rule skips (floor, walkway), matching the ring scan",
+          "context": "look cursor name",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCursor.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "bearing",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Bearing",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), from the second live smoke's look-mode captures of 2026-09-08",
+          "basis": "the cursor cell's offset from the player as counts and directions ('2 north, 3 east'; 'here' on the player), composed by BlazonOrientation.ComposeBearing and mirrored as compose_bearing",
+          "context": "look cursor bearing",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonOrientation.cs ComposeBearing"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "looker.move",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.name.value.display",
+      "fields.name.value.text",
+      "fields.bearing.value.display",
+      "fields.bearing.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.name.value.display}, {fields.bearing.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.name.value.text}:{fields.bearing.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "position",
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), from the second live smoke's look-mode captures of 2026-09-08",
+      "basis": "each cursor move speaks at once and the next move supersedes; the bearing makes the name actionable for a listener who cannot see the reticle. Answers the read key after the look: bare floor has no tooltip, so without this F4 would read the previous cell (Fell round 2)",
+      "context": "look mode",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08: Patrick, next thing is the look menu"
+        }
+      ]
+    }
+  }
+}

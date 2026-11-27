@@ -1,0 +1,23 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.legacy-preview",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.legacy.preview",
+    "collection_kind": "cultist.legacy.preview",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Fresh first uGUI hit resolves under the selected controller's elementsHolder to one visible ElementStackSimple populated for the selected Legacy.Effects entry.", "context": "Cultist 2026.1.g.2; settled selected panel only.", "confirmations": [{"kind": "source-audit", "record": "LegacyObservation.cs; ElementStackSimple.Populate"}]},
+    "fields": [
+      {"key": "label", "value_type": "text", "source_label": false, "supplied_label": "Starting card", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Localized nonhidden Element.Label verified against ElementStackSimple's bound displayed text.", "context": "Selected legacy preview.", "confirmations": [{"kind": "source-audit", "record": "ElementStackSimple.DisplayInfo"}]}},
+      {"key": "count", "value_type": "integer", "source_label": false, "supplied_label": "Count", "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Private _quantity assigned by ElementStackSimple.Populate and verified against the selected Legacy.Effects entry and displayed badge when greater than one.", "context": "Selected legacy preview.", "confirmations": [{"kind": "source-audit", "record": "ElementStackSimple.Populate/DisplayInfo"}]}}
+    ]
+  },
+  "voice": {
+    "id": "legacy.preview.read", "trigger": "command", "command": "read_collection",
+    "dependencies": ["collection.lifetime", "fields.label.value.display", "fields.count.value.integer"],
+    "bounded_iterations": {}, "render": "{fields.label.value.display}. Count {fields.count.value.integer}.",
+    "semantic_key": "{collection.lifetime}", "delivery": "supplant", "category": "cultist.interaction",
+    "provenance": {"author": "Blazon Cultist legacy-selection slice", "basis": "Hover and F4 share the current settled starter-card preview snapshot.", "context": "Native hover pending root integration.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/tests/legacy_maps.py"}]}
+  }
+}

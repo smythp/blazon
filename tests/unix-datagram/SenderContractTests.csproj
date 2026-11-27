@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><AssemblyName>SenderContractTests</AssemblyName>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks><LangVersion>7.2</LangVersion>
+    <NuGetAudit>false</NuGetAudit><RestoreFallbackFolders></RestoreFallbackFolders><RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride Condition="'$(TargetFramework)' == 'net48'">/usr/lib/mono/4.8-api</FrameworkPathOverride>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems><GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ApiChecks.cs" /><Compile Include="SpecSupport.cs" /><Compile Include="PrimaryPort.cs" />
+    <Compile Include="Shadow.cs" /><Compile Include="ContractTests.cs" /><Compile Include="Program.cs" />
+    <Compile Include="RetentionCheck.cs" /><Compile Include="GuardControls.cs" />
+    <Compile Include="PublicApiChecks.cs" />
+    <ProjectReference Include="../../libraries/unix-datagram/Blazon.UnixDatagrams.csproj" Condition="'$(SenderLibrary)' == ''" />
+    <Reference Include="Blazon.UnixDatagrams" Condition="'$(SenderLibrary)' != ''"><HintPath>$(SenderLibrary)</HintPath></Reference>
+  </ItemGroup>
+</Project>

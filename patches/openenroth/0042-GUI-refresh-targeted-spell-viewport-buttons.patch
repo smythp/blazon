@@ -1,0 +1,99 @@
+From 304b22927318d3da44414a05dc4938194d09ee6e Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Sat, 29 Aug 2026 00:05:40 -0400
+Subject: [PATCH] GUI: refresh targeted spell viewport buttons
+
+---
+ src/Application/GameWindowHandler.cpp |  3 +++
+ src/GUI/UI/UISpell.cpp                | 17 ++++++++++++++---
+ src/GUI/UI/UISpell.h                  |  5 +++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/src/Application/GameWindowHandler.cpp b/src/Application/GameWindowHandler.cpp
+index cc8b357..330f796 100644
+--- a/src/Application/GameWindowHandler.cpp
++++ b/src/Application/GameWindowHandler.cpp
+@@ -8,6 +8,7 @@
+ #include "Arcomage/Arcomage.h"
+ 
+ #include "GUI/UI/UIPopup.h"
++#include "GUI/UI/UISpell.h"
+ 
+ #include "Engine/Engine.h"
+ #include "Engine/Resources/EngineFileSystem.h"
+@@ -299,6 +300,8 @@ void GameWindowHandler::OnKey(PlatformKey key) {
+         if (current_screen_type == SCREEN_GAME) {
+             engine->config->graphics.FullscreenView.toggle();
+             render->updateViewport();
++            if (pGUIWindow_CastTargetedSpell)
++                pGUIWindow_CastTargetedSpell->updateViewportButtons();
+             if (mouse->_mouseLook == Io::Mouse::MouseLookState::Enabled)
+                 mouse->setPosition(pViewport.center());
+         }
+diff --git a/src/GUI/UI/UISpell.cpp b/src/GUI/UI/UISpell.cpp
+index 6dfdebd..eb6bcf6 100644
+--- a/src/GUI/UI/UISpell.cpp
++++ b/src/GUI/UI/UISpell.cpp
+@@ -6,6 +6,8 @@
+ #include "Engine/Graphics/Image.h"
+ #include "Engine/Time/Timer.h"
+ 
++#include "GUI/GUIButton.h"
++
+ #include "Io/Mouse.h"
+ 
+ #include "UIStatusBar.h"
+@@ -35,18 +37,27 @@ TargetedSpellUI_Character::TargetedSpellUI_Character(Pointi position, Sizei dime
+ 
+ TargetedSpellUI_Actor::TargetedSpellUI_Actor(Pointi position, Sizei dimensions, CastSpellInfo *spellInfo, std::string_view hint)
+     : TargetedSpellUI(WINDOW_CastSpell, position, dimensions, spellInfo, hint) {
+-    CreateButton(pViewport.topLeft(), pViewport.size(), BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_TargetActor, 0);
++    createViewportButton(UIMSG_CastSpell_TargetActor);
+ }
+ 
+ TargetedSpellUI_ActorOrCharacter::TargetedSpellUI_ActorOrCharacter(Pointi position, Sizei dimensions, CastSpellInfo *spellInfo, std::string_view hint)
+     : TargetedSpellUI(WINDOW_CastSpell, position, dimensions, spellInfo, hint) {
+     CreateButtonsTargetCharacters();
+-    CreateButton(pViewport.topLeft(), pViewport.size(), BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_TargetActorBuff, 0);
++    createViewportButton(UIMSG_CastSpell_TargetActorBuff);
+ }
+ 
+ TargetedSpellUI_Telekinesis::TargetedSpellUI_Telekinesis(Pointi position, Sizei dimensions, CastSpellInfo *spellInfo, std::string_view hint)
+     : TargetedSpellUI(WINDOW_CastSpell, position, dimensions, spellInfo, hint) {
+-    CreateButton(pViewport.topLeft(), pViewport.size(), BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_Telekinesis, 0);
++    createViewportButton(UIMSG_CastSpell_Telekinesis);
++}
++
++void TargetedSpellUI::createViewportButton(UIMessageType message) {
++    _viewportButton = CreateButton(pViewport.topLeft(), pViewport.size(), BUTTON_TYPE_NORMAL, 0, message, 0);
++}
++
++void TargetedSpellUI::updateViewportButtons() {
++    if (_viewportButton)
++        _viewportButton->rect = Recti(pViewport.topLeft() + frameRect.topLeft(), {pViewport.w + 1, pViewport.h + 1});
+ }
+ 
+ void TargetedSpellUI::CreateButtonsTargetCharacters() {
+diff --git a/src/GUI/UI/UISpell.h b/src/GUI/UI/UISpell.h
+index a082c1a..b9515ea 100644
+--- a/src/GUI/UI/UISpell.h
++++ b/src/GUI/UI/UISpell.h
+@@ -14,10 +14,15 @@ class TargetedSpellUI : public GUIWindow {
+         return _spellInfo;
+     }
+ 
++    void updateViewportButtons();
+     void CreateButtonsTargetCharacters();
+ 
++ protected:
++    void createViewportButton(UIMessageType message);
++
+  private:
+     CastSpellInfo *_spellInfo = nullptr;
++    GUIButton *_viewportButton = nullptr;
+ };
+ 
+ class TargetedSpellUI_Hirelings : public TargetedSpellUI {
+-- 
+2.50.1
+

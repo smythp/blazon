@@ -1,0 +1,34 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.ending",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.ending",
+    "collection_kind": "cultist.ending",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist source",
+      "basis": "The exact ending controller initialized, its bound displayed title and body became visible, and its black fade reached zero alpha.",
+      "context": "Cultist 2026.1.g.2 S5GameOver; shipped level6 field bindings inspected; native speech pending.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/EndingObservation.cs and PatchRegistry.cs"}]
+    },
+    "fields": [
+      {"key": "title", "value_type": "text", "source_label": false, "supplied_label": "Ending title", "provenance": {"author": "Cultist Simulator", "basis": "Cleaned visible text from the initialized controller's bound header field.", "context": "settled ending screen", "confirmations": [{"kind": "source-audit", "record": "GameOverScreenController.InitEnding and EndingObservation.Observe"}]}},
+      {"key": "body", "value_type": "text", "source_label": false, "supplied_label": "Ending description", "provenance": {"author": "Cultist Simulator", "basis": "Cleaned visible text from the initialized controller's bound flavor field.", "context": "settled ending screen", "confirmations": [{"kind": "source-audit", "record": "GameOverScreenController.InitEnding and EndingObservation.Observe"}]}}
+    ]
+  },
+  "voice": {
+    "id": "ending.event",
+    "trigger": "automatic",
+    "command": "ending_displayed",
+    "dependencies": ["collection.lifetime", "fields.title.value.display", "fields.body.value.display"],
+    "bounded_iterations": {},
+    "render": "{fields.title.value.display}. {fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "provenance": {"author": "Blazon Cultist source", "basis": "A fresh occurrence lifetime queues each distinct initialized ending screen and permits F12 review without inferring defeat or victory.", "context": "ending display and bounded event history", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

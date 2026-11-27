@@ -1,0 +1,74 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "world-of-xeen.en.phase1",
+  "version": "0.1.0",
+  "structure": {
+    "id": "xeen.character-information",
+    "collection_kind": "xeen.character-information.fields",
+    "provenance": {
+      "author": "Blazon Phase 1",
+      "basis": "typed Character and Party state at CharacterInfo::execute redraw",
+      "context": "ScummVM e453f61d, English World of Xeen",
+      "confirmations": [
+        {"kind": "source-audit", "record": "library/targets/xeen-engine.md"}
+      ]
+    },
+    "fields": [
+      {"key": "might", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute MIGHT and Resources::STAT_NAMES[0]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "intellect", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute INTELLECT and Resources::STAT_NAMES[1]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "personality", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute PERSONALITY and Resources::STAT_NAMES[2]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "endurance", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute ENDURANCE and Resources::STAT_NAMES[3]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "speed", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute SPEED and Resources::STAT_NAMES[4]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "accuracy", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute ACCURACY and Resources::STAT_NAMES[5]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "luck", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Attribute LUCK and Resources::STAT_NAMES[6]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "age", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getAge and Resources::STAT_NAMES[7]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "level", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getCurrentLevel and Resources::STAT_NAMES[8]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "armor_class", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getArmorClass and Resources::STAT_NAMES[9]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "hit_points", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::_currentHp and Resources::STAT_NAMES[10]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "spell_points", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::_currentSp and Resources::STAT_NAMES[11]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "resistances", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "six typed resistance pairs and Resources::STAT_NAMES[12]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "skills", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getNumSkills and Resources::STAT_NAMES[13]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "awards", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getNumAwards and Resources::STAT_NAMES[14]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "experience", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Character::getCurrentExperience and Resources::STAT_NAMES[15]", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "party_gold", "value_type": "integer", "source_label": true, "provenance": {"author": "Blazon Phase 1", "basis": "Party::_gold and Resources::PARTY_GOLD", "context": "character-information hook", "confirmations": [{"kind": "source-audit", "record": "xeen-engine.md"}]}},
+      {"key": "party_gems", "value_type": "integer", "source_label": false, "supplied_label": "Gems", "provenance": {"author": "Blazon Phase 1", "basis": "English CHARACTER_DETAILS semantic transcription", "context": "ScummVM e453f61d, English World of Xeen", "confirmations": [{"kind": "renderer-audit", "record": "xeen-engine.md"}]}},
+      {"key": "party_food", "value_type": "integer", "source_label": false, "supplied_label": "Food", "provenance": {"author": "Blazon Phase 1", "basis": "English CHARACTER_DETAILS semantic transcription", "context": "ScummVM e453f61d, English World of Xeen", "confirmations": [{"kind": "renderer-audit", "record": "xeen-engine.md"}]}},
+      {"key": "condition", "value_type": "enum", "source_label": false, "supplied_label": "Condition", "provenance": {"author": "Blazon Phase 1", "basis": "English CHARACTER_DETAILS semantic transcription", "context": "ScummVM e453f61d, English World of Xeen", "confirmations": [{"kind": "renderer-audit", "record": "xeen-engine.md"}]}}
+    ]
+  },
+  "voice": {
+    "id": "character-information.read-collection",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.id",
+      "subject.name",
+      "fields.level.label",
+      "fields.level.value.display",
+      "fields.hit_points.label",
+      "fields.hit_points.value.display",
+      "fields.spell_points.label",
+      "fields.spell_points.value.display",
+      "fields.condition.label",
+      "fields.condition.value.display",
+      "fields.armor_class.label",
+      "fields.armor_class.value.display",
+      "fields.party_gold.label",
+      "fields.party_gold.value.display",
+      "fields.party_gems.label",
+      "fields.party_gems.value.display",
+      "fields.party_food.label",
+      "fields.party_food.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}. {fields.level.label} {fields.level.value.display}. {fields.hit_points.label} {fields.hit_points.value.display}. {fields.spell_points.label} {fields.spell_points.value.display}. {fields.condition.label} {fields.condition.value.display}. {fields.armor_class.label} {fields.armor_class.value.display}. {fields.party_gold.label} {fields.party_gold.value.display}. {fields.party_gems.label} {fields.party_gems.value.display}. {fields.party_food.label} {fields.party_food.value.display}.",
+    "semantic_key": "{subject.id}:{subject.name}:{fields.level.value.display}:{fields.hit_points.value.display}:{fields.spell_points.value.display}:{fields.condition.value.display}:{fields.armor_class.value.display}:{fields.party_gold.value.display}:{fields.party_gems.value.display}:{fields.party_food.value.display}",
+    "delivery": "interrupt_no_repeat",
+    "category": "status",
+    "provenance": {
+      "author": "Patrick's disposable Phase 1 Voice",
+      "basis": "one useful overview, intentionally narrower than all acquired facts",
+      "context": "read collection on Xeen character-information page",
+      "confirmations": []
+    }
+  }
+}

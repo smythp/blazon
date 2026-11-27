@@ -1,0 +1,94 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.menu-summary",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.menu.summary",
+    "collection_kind": "cultist.menu.summary",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist menu prototype",
+      "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_0",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hint",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "hint",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "menu.summary",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.option_0.value.display",
+      "fields.hint.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Main menu. {fields.option_0.value.display}. F11 for choices.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist menu prototype",
+      "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "unavailable-key",
+        "when": {
+          "path": "fields.hint.value.integer",
+          "equals": 0
+        },
+        "render": "Main menu. {fields.option_0.value.display}."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1397 @@
+diff --git a/engines/mm/metaengine.cpp b/engines/mm/metaengine.cpp
+index e6a75f0c..c78df284 100644
+--- a/engines/mm/metaengine.cpp
++++ b/engines/mm/metaengine.cpp
+@@ -23,6 +23,8 @@
+ #include "backends/keymapper/keymap.h"
+ #include "backends/keymapper/standard-actions.h"
+ #include "base/plugins.h"
++#include "common/config-manager.h"
++#include "common/language.h"
+ #include "engines/advancedDetector.h"
+ #include "common/savefile.h"
+ #include "common/system.h"
+@@ -33,6 +35,7 @@
+ #include "mm/mm1/mm1.h"
+ #endif
+ #ifdef ENABLE_XEEN
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/xeen.h"
+ #include "mm/xeen/metaengine.h"
+ #include "mm/xeen/worldofxeen/worldofxeen.h"
+@@ -111,6 +114,7 @@ private:
+ 	 * Returns true if the game is a Xeen game
+ 	 */
+ 	static bool isXeenGame(const Common::String &target);
++	static bool isBlazonGame(const Common::String &target);
+ public:
+ 	const char *getName() const override {
+ 		return "mm";
+@@ -195,6 +199,21 @@ Common::KeymapArray MMMetaEngine::initKeymaps(const char *target) const {
+ 	act->addDefaultInputMapping("JOY_B");
+ 	mainKeymap->addAction(act);
+ 
++#ifdef ENABLE_XEEN
++	if (isBlazonGame(target) && ConfMan.hasKey("blazon_socket", target) &&
++			!ConfMan.get("blazon_socket", target).empty()) {
++		act = new Action("BLAZON_READ", _("Read character information"));
++		act->addDefaultInputMapping("C+r");
++		act->setCustomEngineActionEvent(MM::Xeen::kBlazonReadCollection);
++		mainKeymap->addAction(act);
++
++		act = new Action("BLAZON_STOP", _("Stop Blazon speech"));
++		act->addDefaultInputMapping("C+v");
++		act->setCustomEngineActionEvent(MM::Xeen::kBlazonStop);
++		mainKeymap->addAction(act);
++	}
++#endif
++
+ 	keymaps.push_back(mainKeymap);
+ 
+ #ifdef ENABLE_MM1
+@@ -231,6 +250,11 @@ bool MMMetaEngine::isXeenGame(const Common::String &target) {
+ 	return true;
+ }
+ 
++bool MMMetaEngine::isBlazonGame(const Common::String &target) {
++	return getGameId(target) == "worldofxeen" &&
++		Common::parseLanguage(ConfMan.get("language", target)) == Common::EN_ANY;
++}
++
+ #if PLUGIN_ENABLED_DYNAMIC(MM)
+ 	REGISTER_PLUGIN_DYNAMIC(MM, PLUGIN_TYPE_ENGINE, MMMetaEngine);
+ #else
+diff --git a/engines/mm/module.mk b/engines/mm/module.mk
+index cc6c4b28..cc0fa5a6 100644
+--- a/engines/mm/module.mk
++++ b/engines/mm/module.mk
+@@ -300,6 +300,7 @@ MODULE_OBJS += \
+ 	xeen/worldofxeen/worldofxeen.o \
+ 	xeen/swordsofxeen/swordsofxeen.o \
+ 	xeen/swordsofxeen/swordsofxeen_menu.o \
++	xeen/blazon.o \
+ 	xeen/dialogs/credits_screen.o \
+ 	xeen/dialogs/dialogs.o \
+ 	xeen/dialogs/dialogs_awards.o \
+diff --git a/engines/mm/xeen/blazon.cpp b/engines/mm/xeen/blazon.cpp
+new file mode 100644
+index 00000000..4b328aa2
+--- /dev/null
++++ b/engines/mm/xeen/blazon.cpp
+@@ -0,0 +1,750 @@
++/* ScummVM - Graphic Adventure Engine
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ */
++
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++
++#include "common/config-manager.h"
++#include "common/formats/json.h"
++#include "common/system.h"
++#include "common/textconsole.h"
++#include "mm/xeen/blazon.h"
++#include "mm/xeen/character.h"
++#include "mm/xeen/font.h"
++#include "mm/xeen/party.h"
++#include "mm/xeen/resources.h"
++#include "mm/xeen/window.h"
++#include "mm/xeen/xeen.h"
++
++#if defined(POSIX)
++#include <errno.h>
++#include <fcntl.h>
++#include <sys/socket.h>
++#include <sys/un.h>
++#include <unistd.h>
++#endif
++
++namespace MM {
++namespace Xeen {
++
++static const char *const kFieldKeys[20] = {
++	"might", "intellect", "personality", "endurance", "speed",
++	"accuracy", "luck", "age", "level", "armor_class", "hit_points",
++	"spell_points", "resistances", "skills", "awards", "experience",
++	"party_gold", "party_gems", "party_food", "condition"
++};
++
++static const char *const kConditionCodes[17] = {
++	"cursed", "heart_broken", "weak", "poisoned", "diseased", "insane",
++	"in_love", "drunk", "asleep", "depressed", "confused", "paralyzed",
++	"unconscious", "dead", "stoned", "eradicated", "good"
++};
++
++static Common::JSONObject makeLifetime(const char *kind, const Common::String &id) {
++	Common::JSONObject result;
++	result["kind"] = new Common::JSONValue(kind);
++	result["id"] = new Common::JSONValue(id);
++	return result;
++}
++
++static Common::JSONObject makeProvenance() {
++	Common::JSONObject result;
++	result["source"] = new Common::JSONValue("ScummVM Xeen");
++	result["build"] = new Common::JSONValue("e453f61d+blazon-phase1");
++	result["hook"] = new Common::JSONValue(
++		"CharacterInfo::execute.before-loadCharacterDetails");
++	return result;
++}
++
++static Common::JSONObject makePieceBase(const Common::String &id, const char *kind,
++		const Common::String &lifetime, const char *origin) {
++	Common::JSONObject result;
++	result["id"] = new Common::JSONValue(id);
++	result["kind"] = new Common::JSONValue(kind);
++	result["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", lifetime));
++	result["origin"] = new Common::JSONValue(origin);
++	result["authority"] = new Common::JSONValue("game");
++	result["currency"] = new Common::JSONValue("current");
++	result["provenance"] = new Common::JSONValue(makeProvenance());
++	return result;
++}
++
++static Common::JSONObject makeRelationships(const Common::String &collection,
++		const Common::String &subject) {
++	Common::JSONObject result;
++	result["collection"] = new Common::JSONValue(collection);
++	result["subject"] = new Common::JSONValue(subject);
++	return result;
++}
++
++static Common::JSONValue *makeIntegerField(const Common::String &instance,
++		const Common::String &collection, const Common::String &subject,
++		const char *key, const char *origin, long long value,
++		const Common::String &display, const char *label) {
++	Common::String id = Common::String::format("%s/character/%s/field/%s",
++		instance.c_str(), subject.c_str() + subject.findLastOf('/') + 1, key);
++	Common::JSONObject field = makePieceBase(id, "field", instance, origin);
++	field["key"] = new Common::JSONValue(key);
++	field["authority_scope"] = new Common::JSONValue("collection");
++	field["relationships"] = new Common::JSONValue(
++		makeRelationships(collection, subject));
++	if (label) {
++		Common::JSONObject labelValue;
++		labelValue["text"] = new Common::JSONValue(label);
++		labelValue["origin"] = new Common::JSONValue("runtime_resource");
++		field["label"] = new Common::JSONValue(labelValue);
++	}
++	Common::JSONObject typed;
++	typed["type"] = new Common::JSONValue("integer");
++	typed["integer"] = new Common::JSONValue(value);
++	typed["display"] = new Common::JSONValue(display);
++	field["value"] = new Common::JSONValue(typed);
++	return new Common::JSONValue(field);
++}
++
++static Common::JSONValue *makeEnumField(const Common::String &instance,
++		const Common::String &collection, const Common::String &subject,
++		const char *key, const char *origin, const char *code,
++		const Common::String &display) {
++	Common::String id = Common::String::format("%s/character/%s/field/%s",
++		instance.c_str(), subject.c_str() + subject.findLastOf('/') + 1, key);
++	Common::JSONObject field = makePieceBase(id, "field", instance, origin);
++	field["key"] = new Common::JSONValue(key);
++	field["authority_scope"] = new Common::JSONValue("collection");
++	field["relationships"] = new Common::JSONValue(
++		makeRelationships(collection, subject));
++	Common::JSONObject typed;
++	typed["type"] = new Common::JSONValue("enum");
++	typed["code"] = new Common::JSONValue(code);
++	typed["display"] = new Common::JSONValue(display);
++	field["value"] = new Common::JSONValue(typed);
++	return new Common::JSONValue(field);
++}
++
++static Common::JSONValue *makeFocusPiece(uint64 instanceNumber, int cursorCell) {
++	Common::String instance = Common::String::format(
++		"xeen/character-info/%llu", (unsigned long long)instanceNumber);
++	Common::String collection = instance + "/fields";
++	Common::JSONObject focus = makePieceBase(instance + "/focus", "focus",
++		instance, "CharacterInfo::_cursorCell");
++	Common::JSONObject relationships;
++	relationships["collection"] = new Common::JSONValue(collection);
++	focus["relationships"] = new Common::JSONValue(relationships);
++	Common::JSONObject value;
++	value["type"] = new Common::JSONValue("focus");
++	value["target_kind"] = new Common::JSONValue(
++		cursorCell >= 0 && cursorCell < 20 ? "field" : "action");
++	value["key"] = new Common::JSONValue(
++		cursorCell >= 0 && cursorCell < 20 ? kFieldKeys[cursorCell] : "items");
++	value["cursor_cell"] = new Common::JSONValue((long long int)cursorCell);
++	focus["value"] = new Common::JSONValue(value);
++	return new Common::JSONValue(focus);
++}
++
++BlazonXeenBridge::BlazonXeenBridge(XeenEngine *vm) :
++		_vm(vm), _transactionSequence(0), _inputSequence(0),
++		_instanceSequence(0), _rawSequence(0), _rawSocket(-1),
++		_enabled(false), _warned(false) {
++	if (!ConfMan.hasKey("blazon_socket"))
++		return;
++	_socketPath = ConfMan.get("blazon_socket");
++	if (_socketPath.empty())
++		return;
++#if defined(POSIX)
++	if (_vm->getGameID() != GType_WorldOfXeen) {
++		warning("Xeen Blazon Phase 1 is available only for World of Xeen");
++		return;
++	}
++	if (_vm->getLanguage() != Common::EN_ANY) {
++		warning("Xeen Blazon Phase 1 is available only for English games");
++		return;
++	}
++	_enabled = true;
++	TimeDate now;
++	g_system->getTimeAndDate(now, true);
++	_sourceRun = Common::String::format(
++		"scummvm-xeen:%s:%04d%02d%02dT%02d%02d%02d:pid%ld:%u",
++		ConfMan.getActiveDomainName().c_str(), now.tm_year + 1900,
++		now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min, now.tm_sec,
++		(long)getpid(), g_system->getMillis(true));
++#else
++	warning("Xeen Blazon bridge is configured but Unix sockets are unavailable");
++#endif
++}
++
++BlazonXeenBridge::~BlazonXeenBridge() {
++#if defined(POSIX)
++	if (_rawSocket >= 0)
++		close(_rawSocket);
++#endif
++}
++
++bool BlazonXeenBridge::handleAction(uint32 action) {
++	if (!_enabled)
++		return false;
++	if (action == kBlazonReadCollection) {
++		// An ask lands from any screen; the runtime answers honestly and
++		// journals the unmet ones. No screen may swallow it silently.
++		sendInput("read_collection");
++		return true;
++	}
++	if (action == kBlazonStop) {
++		sendInput("stop");
++		return true;
++	}
++	return false;
++}
++
++uint64 BlazonXeenBridge::beginCharacterInfo() {
++	return ++_instanceSequence;
++}
++
++void BlazonXeenBridge::emitCharacterInfo(uint64 instanceNumber,
++		const Character &character, const Party &party, int cursorCell) {
++	if (!_enabled)
++		return;
++	Common::String instance = Common::String::format(
++		"xeen/character-info/%llu", (unsigned long long)instanceNumber);
++	Common::String collection = instance + "/fields";
++	Common::String subject = Common::String::format(
++		"xeen/character/%d", character._rosterId);
++
++	Common::JSONArray upsertPieces;
++	Common::JSONObject characterPiece;
++	characterPiece["id"] = new Common::JSONValue(subject);
++	characterPiece["kind"] = new Common::JSONValue("character");
++	characterPiece["lifetime"] = new Common::JSONValue(
++		makeLifetime("game_session", _sourceRun));
++	characterPiece["origin"] = new Common::JSONValue("Character::_rosterId");
++	characterPiece["authority"] = new Common::JSONValue("game");
++	characterPiece["currency"] = new Common::JSONValue("current");
++	characterPiece["provenance"] = new Common::JSONValue(makeProvenance());
++	Common::JSONObject characterValue;
++	characterValue["type"] = new Common::JSONValue("text");
++	characterValue["text"] = new Common::JSONValue(character._name);
++	characterPiece["value"] = new Common::JSONValue(characterValue);
++	upsertPieces.push_back(new Common::JSONValue(characterPiece));
++	upsertPieces.push_back(makeFocusPiece(instanceNumber, cursorCell));
++	Common::JSONObject upsert;
++	upsert["op"] = new Common::JSONValue("upsert");
++	upsert["pieces"] = new Common::JSONValue(upsertPieces);
++
++	int totalResistance =
++		character._fireResistance._permanent + character.itemScan(11) + character._fireResistance._temporary +
++		character._coldResistance._permanent + character.itemScan(13) + character._coldResistance._temporary +
++		character._electricityResistance._permanent + character.itemScan(12) + character._electricityResistance._temporary +
++		character._poisonResistance._permanent + character.itemScan(14) + character._poisonResistance._temporary +
++		character._energyResistance._permanent + character.itemScan(15) + character._energyResistance._temporary +
++		character._magicResistance._permanent + character.itemScan(16) + character._magicResistance._temporary;
++	int food = party._food / party._activeParty.size() / 3;
++	Condition condition = character.worstCondition();
++	const char **conditionNames = character._sex == FEMALE ?
++		(const char **)Res.CONDITION_NAMES_F : (const char **)Res.CONDITION_NAMES_M;
++
++	long long values[19] = {
++		character.getStat(MIGHT), character.getStat(INTELLECT),
++		character.getStat(PERSONALITY), character.getStat(ENDURANCE),
++		character.getStat(SPEED), character.getStat(ACCURACY),
++		character.getStat(LUCK), character.getAge(), character.getCurrentLevel(),
++		character.getArmorClass(), character._currentHp, character._currentSp,
++		totalResistance, character.getNumSkills(), character.getNumAwards(),
++		character.getCurrentExperience(), party._gold, party._gems, food
++	};
++	const char *origins[19] = {
++		"Character::getStat(MIGHT)", "Character::getStat(INTELLECT)",
++		"Character::getStat(PERSONALITY)", "Character::getStat(ENDURANCE)",
++		"Character::getStat(SPEED)", "Character::getStat(ACCURACY)",
++		"Character::getStat(LUCK)", "Character::getAge",
++		"Character::getCurrentLevel", "Character::getArmorClass",
++		"Character::_currentHp", "Character::_currentSp",
++		"typed resistance sum", "Character::getNumSkills",
++		"Character::getNumAwards", "Character::getCurrentExperience",
++		"Party::_gold", "Party::_gems", "Party::_food per active character"
++	};
++
++	Common::JSONArray fields;
++	for (int index = 0; index < 19; ++index) {
++		Common::String display;
++		if (index == 18) {
++			display = Common::String::format("%d day%s", food, food == 1 ? "" : "s");
++		} else {
++			display = Common::String::format("%lld", values[index]);
++		}
++		const char *label = index < 16 ? Res.STAT_NAMES[index] :
++			(index == 16 ? Res.PARTY_GOLD : nullptr);
++		fields.push_back(makeIntegerField(instance, collection, subject,
++			kFieldKeys[index], origins[index], values[index], display, label));
++	}
++	fields.push_back(makeEnumField(instance, collection, subject, "condition",
++		"Character::worstCondition", kConditionCodes[condition],
++		conditionNames[condition]));
++
++	Common::JSONObject collectionValue;
++	collectionValue["id"] = new Common::JSONValue(collection);
++	collectionValue["kind"] = new Common::JSONValue(
++		"xeen.character-information.fields");
++	collectionValue["complete"] = new Common::JSONValue(true);
++	collectionValue["subject"] = new Common::JSONValue(subject);
++	collectionValue["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", instance));
++	Common::JSONObject replace;
++	replace["op"] = new Common::JSONValue("replace");
++	replace["collection"] = new Common::JSONValue(collectionValue);
++	replace["pieces"] = new Common::JSONValue(fields);
++
++	Common::JSONArray operations;
++	operations.push_back(new Common::JSONValue(upsert));
++	operations.push_back(new Common::JSONValue(replace));
++	uint32 sequence = ++_transactionSequence;
++	Common::JSONObject transaction;
++	transaction["type"] = new Common::JSONValue("transaction");
++	transaction["schema"] = new Common::JSONValue(
++		"blazon.semantic-pieces/draft-1");
++	transaction["source_run"] = new Common::JSONValue(_sourceRun);
++	transaction["sequence"] = new Common::JSONValue((long long int)sequence);
++	transaction["transaction_id"] = new Common::JSONValue(
++		Common::String::format("%s:transaction:%u", _sourceRun.c_str(), sequence));
++	transaction["operations"] = new Common::JSONValue(operations);
++	Common::JSONValue root(transaction);
++	sendDatagram(root.stringify());
++}
++
++void BlazonXeenBridge::emitCharacterInfoFocus(uint64 instance, int cursorCell) {
++	if (_enabled)
++		emitFocusTransaction(instance, cursorCell);
++}
++
++void BlazonXeenBridge::emitFocusTransaction(uint64 instance, int cursorCell) {
++	Common::JSONArray pieces;
++	pieces.push_back(makeFocusPiece(instance, cursorCell));
++	Common::JSONObject upsert;
++	upsert["op"] = new Common::JSONValue("upsert");
++	upsert["pieces"] = new Common::JSONValue(pieces);
++	Common::JSONArray operations;
++	operations.push_back(new Common::JSONValue(upsert));
++	uint32 sequence = ++_transactionSequence;
++	Common::JSONObject transaction;
++	transaction["type"] = new Common::JSONValue("transaction");
++	transaction["schema"] = new Common::JSONValue(
++		"blazon.semantic-pieces/draft-1");
++	transaction["source_run"] = new Common::JSONValue(_sourceRun);
++	transaction["sequence"] = new Common::JSONValue((long long int)sequence);
++	transaction["transaction_id"] = new Common::JSONValue(
++		Common::String::format("%s:transaction:%u", _sourceRun.c_str(), sequence));
++	transaction["operations"] = new Common::JSONValue(operations);
++	Common::JSONValue root(transaction);
++	sendDatagram(root.stringify());
++}
++
++void BlazonXeenBridge::endCharacterInfo(uint64 instanceNumber) {
++	if (!_enabled)
++		return;
++	Common::String instance = Common::String::format(
++		"xeen/character-info/%llu", (unsigned long long)instanceNumber);
++	Common::JSONObject operation;
++	operation["op"] = new Common::JSONValue("end_lifetime");
++	operation["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", instance));
++	Common::JSONArray operations;
++	operations.push_back(new Common::JSONValue(operation));
++	uint32 sequence = ++_transactionSequence;
++	Common::JSONObject transaction;
++	transaction["type"] = new Common::JSONValue("transaction");
++	transaction["schema"] = new Common::JSONValue(
++		"blazon.semantic-pieces/draft-1");
++	transaction["source_run"] = new Common::JSONValue(_sourceRun);
++	transaction["sequence"] = new Common::JSONValue((long long int)sequence);
++	transaction["transaction_id"] = new Common::JSONValue(
++		Common::String::format("%s:transaction:%u", _sourceRun.c_str(), sequence));
++	transaction["operations"] = new Common::JSONValue(operations);
++	Common::JSONValue root(transaction);
++	sendDatagram(root.stringify());
++}
++
++// Walk a Xeen-formatted resource string with the same control grammar
++// as the font parser (font.cpp) and keep only the visible text. Codes
++// that move the pen to a fresh position (\r, \n, x-skip, y-set) become
++// run separators; argument bytes are consumed exactly the way fontAtoi
++// consumes them, so a letter after a short color argument (as in "\fd"
++// for the default color) is never eaten.
++static Common::String stripXeenCodes(const Common::String &text) {
++	Common::String result;
++	uint index = 0;
++	while (index < text.size()) {
++		byte value = (byte)text[index++];
++		switch (value) {
++		case 1:
++		case 2:
++		case 5:
++			break;
++		case 3:
++		case 8:
++			// One argument character (justification mode, outline char)
++			if (index < text.size())
++				++index;
++			break;
++		case 4:
++		case 7:
++		case 9:
++		case 11: {
++			// Numeric argument, at most three characters, stopping at
++			// and consuming the first non-digit like fontAtoi does
++			for (int digits = 0; digits < 3 && index < text.size(); ++digits) {
++				char argument = text[index++];
++				if (argument != ' ' && (argument < '0' || argument > '9'))
++					break;
++			}
++			if (value == 9 || value == 11)
++				result += '\n';
++			break;
++		}
++		case 12:
++			// Color argument, at most two characters
++			for (int digits = 0; digits < 2 && index < text.size(); ++digits) {
++				char argument = text[index++];
++				if (argument != ' ' && (argument < '0' || argument > '9'))
++					break;
++			}
++			break;
++		case 6:
++			result += ' ';
++			break;
++		case '\r':
++		case '\n':
++			result += '\n';
++			break;
++		default:
++			if (value >= ' ')
++				result += (char)value;
++			break;
++		}
++	}
++	return result;
++}
++
++// Join the separator-delimited runs of stripped text, dropping empty
++// runs and surrounding spaces.
++static Common::String joinRuns(const Common::String &text, const char *glue) {
++	Common::String result;
++	Common::String run;
++	for (uint index = 0; index <= text.size(); ++index) {
++		char value = index < text.size() ? text[index] : '\n';
++		if (value != '\n') {
++			run += value;
++			continue;
++		}
++		run.trim();
++		if (!run.empty()) {
++			if (!result.empty())
++				result += glue;
++			result += run;
++		}
++		run.clear();
++	}
++	return result;
++}
++
++Common::String BlazonXeenBridge::stripMenuText(const Common::String &text) {
++	return joinRuns(stripXeenCodes(text), ", ");
++}
++
++Common::String BlazonXeenBridge::stripMessageText(const Common::String &text) {
++	return joinRuns(stripXeenCodes(text), " ");
++}
++
++static Common::JSONObject makeLocationProvenance(const char *hook) {
++	Common::JSONObject result;
++	result["source"] = new Common::JSONValue("ScummVM Xeen");
++	result["build"] = new Common::JSONValue("44e29deb+blazon-tavern");
++	result["hook"] = new Common::JSONValue(hook);
++	return result;
++}
++
++static Common::JSONValue *makeLocationField(const Common::String &instance,
++		const Common::String &collection, const Common::String &subject,
++		const char *key, const char *origin, Common::JSONObject &typedValue) {
++	Common::JSONObject field;
++	field["id"] = new Common::JSONValue(instance + "/field/" + key);
++	field["kind"] = new Common::JSONValue("field");
++	field["key"] = new Common::JSONValue(key);
++	field["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", instance));
++	field["origin"] = new Common::JSONValue(origin);
++	field["authority"] = new Common::JSONValue("game");
++	field["authority_scope"] = new Common::JSONValue("collection");
++	field["currency"] = new Common::JSONValue("current");
++	field["provenance"] = new Common::JSONValue(
++		makeLocationProvenance("BaseLocation::show"));
++	field["relationships"] = new Common::JSONValue(
++		makeRelationships(collection, subject));
++	field["value"] = new Common::JSONValue(typedValue);
++	return new Common::JSONValue(field);
++}
++
++uint64 BlazonXeenBridge::beginLocation() {
++	return ++_instanceSequence;
++}
++
++void BlazonXeenBridge::emitLocationState(uint64 instanceNumber,
++		const char *locationType, const Character &character,
++		const Party &party, bool menu, const Common::String &body) {
++	if (!_enabled)
++		return;
++	Common::String instance = Common::String::format("xeen/location/%s/%llu",
++		locationType, (unsigned long long)instanceNumber);
++	Common::String collection = instance + "/state";
++	Common::String subject = Common::String::format(
++		"xeen/character/%d", character._rosterId);
++
++	Common::JSONObject characterPiece;
++	characterPiece["id"] = new Common::JSONValue(subject);
++	characterPiece["kind"] = new Common::JSONValue("character");
++	characterPiece["lifetime"] = new Common::JSONValue(
++		makeLifetime("game_session", _sourceRun));
++	characterPiece["origin"] = new Common::JSONValue("Character::_rosterId");
++	characterPiece["authority"] = new Common::JSONValue("game");
++	characterPiece["currency"] = new Common::JSONValue("current");
++	characterPiece["provenance"] = new Common::JSONValue(
++		makeLocationProvenance("BaseLocation::show"));
++	Common::JSONObject characterValue;
++	characterValue["type"] = new Common::JSONValue("text");
++	characterValue["text"] = new Common::JSONValue(character._name);
++	characterPiece["value"] = new Common::JSONValue(characterValue);
++	Common::JSONArray upsertPieces;
++	upsertPieces.push_back(new Common::JSONValue(characterPiece));
++	Common::JSONObject upsert;
++	upsert["op"] = new Common::JSONValue("upsert");
++	upsert["pieces"] = new Common::JSONValue(upsertPieces);
++
++	const char *stateKind = menu ? "menu" : "message";
++	Common::JSONArray fields;
++	Common::JSONObject kindValue;
++	kindValue["type"] = new Common::JSONValue("enum");
++	kindValue["code"] = new Common::JSONValue(stateKind);
++	kindValue["display"] = new Common::JSONValue(stateKind);
++	fields.push_back(makeLocationField(instance, collection, subject,
++		"body_kind", "location dialog state", kindValue));
++	Common::JSONObject bodyValue;
++	bodyValue["type"] = new Common::JSONValue("text");
++	bodyValue["text"] = new Common::JSONValue(body);
++	bodyValue["display"] = new Common::JSONValue(body);
++	fields.push_back(makeLocationField(instance, collection, subject,
++		"body", "location resource strings, codes stripped", bodyValue));
++	Common::JSONObject goldValue;
++	goldValue["type"] = new Common::JSONValue("integer");
++	goldValue["integer"] = new Common::JSONValue((long long int)party._gold);
++	goldValue["display"] = new Common::JSONValue(
++		Common::String::format("%u", party._gold));
++	fields.push_back(makeLocationField(instance, collection, subject,
++		"gold", "Party::_gold", goldValue));
++
++	Common::JSONObject collectionValue;
++	collectionValue["id"] = new Common::JSONValue(collection);
++	collectionValue["kind"] = new Common::JSONValue(
++		Common::String::format("xeen.location.%s.state", locationType));
++	collectionValue["complete"] = new Common::JSONValue(true);
++	collectionValue["subject"] = new Common::JSONValue(subject);
++	collectionValue["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", instance));
++	Common::JSONObject replace;
++	replace["op"] = new Common::JSONValue("replace");
++	replace["collection"] = new Common::JSONValue(collectionValue);
++	replace["pieces"] = new Common::JSONValue(fields);
++
++	Common::JSONArray operations;
++	operations.push_back(new Common::JSONValue(upsert));
++	operations.push_back(new Common::JSONValue(replace));
++	uint32 sequence = ++_transactionSequence;
++	Common::JSONObject transaction;
++	transaction["type"] = new Common::JSONValue("transaction");
++	transaction["schema"] = new Common::JSONValue(
++		"blazon.semantic-pieces/draft-1");
++	transaction["source_run"] = new Common::JSONValue(_sourceRun);
++	transaction["sequence"] = new Common::JSONValue((long long int)sequence);
++	transaction["transaction_id"] = new Common::JSONValue(
++		Common::String::format("%s:transaction:%u", _sourceRun.c_str(), sequence));
++	transaction["operations"] = new Common::JSONValue(operations);
++	Common::JSONValue root(transaction);
++	sendDatagram(root.stringify());
++}
++
++void BlazonXeenBridge::endLocation(uint64 instanceNumber,
++		const char *locationType) {
++	if (!_enabled)
++		return;
++	Common::String instance = Common::String::format("xeen/location/%s/%llu",
++		locationType, (unsigned long long)instanceNumber);
++	Common::JSONObject operation;
++	operation["op"] = new Common::JSONValue("end_lifetime");
++	operation["lifetime"] = new Common::JSONValue(
++		makeLifetime("dialog_instance", instance));
++	Common::JSONArray operations;
++	operations.push_back(new Common::JSONValue(operation));
++	uint32 sequence = ++_transactionSequence;
++	Common::JSONObject transaction;
++	transaction["type"] = new Common::JSONValue("transaction");
++	transaction["schema"] = new Common::JSONValue(
++		"blazon.semantic-pieces/draft-1");
++	transaction["source_run"] = new Common::JSONValue(_sourceRun);
++	transaction["sequence"] = new Common::JSONValue((long long int)sequence);
++	transaction["transaction_id"] = new Common::JSONValue(
++		Common::String::format("%s:transaction:%u", _sourceRun.c_str(), sequence));
++	transaction["operations"] = new Common::JSONValue(operations);
++	Common::JSONValue root(transaction);
++	sendDatagram(root.stringify());
++}
++
++void BlazonXeenBridge::sendInput(const char *action) {
++	uint32 sequence = ++_inputSequence;
++	Common::JSONObject input;
++	input["type"] = new Common::JSONValue("input");
++	input["action"] = new Common::JSONValue(action);
++	input["source_run"] = new Common::JSONValue(_sourceRun);
++	input["input_id"] = new Common::JSONValue(Common::String::format(
++		"%s:input:%u", _sourceRun.c_str(), sequence));
++	Common::JSONValue root(input);
++	sendDatagram(root.stringify());
++}
++
++static Common::String sanitizeRawText(const Common::String &text) {
++	// Xeen strings carry formatting control codes and non-UTF-8 high
++	// bytes; ScummVM's JSON writer truncates at invalid UTF-8, so every
++	// byte outside printable ASCII becomes a deterministic \xNN escape.
++	Common::String result;
++	for (uint index = 0; index < text.size(); ++index) {
++		byte value = (byte)text[index];
++		if (value == '\\')
++			result += "\\\\";
++		else if (value >= 0x20 && value <= 0x7E)
++			result += (char)value;
++		else
++			result += Common::String::format("\\x%02X", value);
++	}
++	return result;
++}
++
++int BlazonXeenBridge::windowIndex(const FontSurface *surface) const {
++	if (_vm->_windows == nullptr)
++		return -1;
++	Windows &windows = *_vm->_windows;
++	// Bound by the container's real element count: the array holds fewer
++	// windows than its declared capacity, and reading past size aborts.
++	int count = MIN((int)windows.size(), kRawDedupeSlots - 1);
++	for (int index = 0; index < count; ++index) {
++		if (static_cast<const FontSurface *>(&windows[index]) == surface)
++			return index;
++	}
++	return -1;
++}
++
++void BlazonXeenBridge::emitRawDraw(const FontSurface *surface,
++		const Common::String &text, const Common::Rect &bounds) {
++	if (!_enabled || text.empty())
++		return;
++	int window = windowIndex(surface);
++	int slot = window < 0 ? kRawDedupeSlots - 1 : window;
++	Common::String sanitized = sanitizeRawText(text);
++	if (_lastRawDraw[slot] == sanitized)
++		return;
++	_lastRawDraw[slot] = sanitized;
++	uint32 sequence = ++_rawSequence;
++	Common::JSONArray boundsArray;
++	boundsArray.push_back(new Common::JSONValue((long long int)bounds.left));
++	boundsArray.push_back(new Common::JSONValue((long long int)bounds.top));
++	boundsArray.push_back(new Common::JSONValue((long long int)bounds.right));
++	boundsArray.push_back(new Common::JSONValue((long long int)bounds.bottom));
++	Common::JSONObject event;
++	event["type"] = new Common::JSONValue("raw_draw");
++	event["source_run"] = new Common::JSONValue(_sourceRun);
++	event["mode"] = new Common::JSONValue((long long int)_vm->_mode);
++	event["window"] = new Common::JSONValue((long long int)window);
++	event["bounds"] = new Common::JSONValue(boundsArray);
++	event["text"] = new Common::JSONValue(sanitized);
++	event["draw_sequence"] = new Common::JSONValue((long long int)sequence);
++	Common::JSONValue root(event);
++	sendRawDatagram(root.stringify());
++}
++
++bool BlazonXeenBridge::sendRawDatagram(const Common::String &payload) {
++#if defined(POSIX)
++	if (_socketPath.size() >= sizeof(sockaddr_un::sun_path))
++		return false;
++	if (_rawSocket < 0) {
++		_rawSocket = socket(AF_UNIX, SOCK_DGRAM, 0);
++		if (_rawSocket < 0)
++			return false;
++		int flags = fcntl(_rawSocket, F_GETFL, 0);
++		if (flags >= 0)
++			fcntl(_rawSocket, F_SETFL, flags | O_NONBLOCK);
++		sockaddr_un address;
++		memset(&address, 0, sizeof(address));
++		address.sun_family = AF_UNIX;
++		Common::strlcpy(address.sun_path, _socketPath.c_str(),
++			sizeof(address.sun_path));
++		if (connect(_rawSocket, (const sockaddr *)&address,
++				sizeof(address)) < 0) {
++			close(_rawSocket);
++			_rawSocket = -1;
++			return false;
++		}
++	}
++	ssize_t sent = send(_rawSocket, payload.c_str(), payload.size(),
++		MSG_DONTWAIT);
++	if (sent != (ssize_t)payload.size()) {
++		// Raw evidence is fire-and-forget: drop, reconnect on the next
++		// draw, and never warn per draw.
++		close(_rawSocket);
++		_rawSocket = -1;
++		return false;
++	}
++	return true;
++#else
++	return false;
++#endif
++}
++
++bool BlazonXeenBridge::sendDatagram(const Common::String &payload) {
++#if defined(POSIX)
++	if (_socketPath.size() >= sizeof(sockaddr_un::sun_path)) {
++		if (!_warned) {
++			warning("Xeen Blazon socket path is too long: %s", _socketPath.c_str());
++			_warned = true;
++		}
++		return false;
++	}
++	int descriptor = socket(AF_UNIX, SOCK_DGRAM, 0);
++	if (descriptor < 0)
++		return false;
++	int flags = fcntl(descriptor, F_GETFL, 0);
++	if (flags >= 0)
++		fcntl(descriptor, F_SETFL, flags | O_NONBLOCK);
++	sockaddr_un address;
++	memset(&address, 0, sizeof(address));
++	address.sun_family = AF_UNIX;
++	Common::strlcpy(address.sun_path, _socketPath.c_str(), sizeof(address.sun_path));
++	ssize_t sent = sendto(descriptor, payload.c_str(), payload.size(), MSG_DONTWAIT,
++		(const sockaddr *)&address, sizeof(address));
++	int sendError = errno;
++	close(descriptor);
++	if (sent != (ssize_t)payload.size()) {
++		if (!_warned) {
++			warning("Xeen Blazon datagram failed for %s: errno %d",
++				_socketPath.c_str(), sendError);
++			_warned = true;
++		}
++		return false;
++	}
++	_warned = false;
++	return true;
++#else
++	return false;
++#endif
++}
++
++} // End of namespace Xeen
++} // End of namespace MM
+diff --git a/engines/mm/xeen/blazon.h b/engines/mm/xeen/blazon.h
+new file mode 100644
+index 00000000..e282bffc
+--- /dev/null
++++ b/engines/mm/xeen/blazon.h
+@@ -0,0 +1,102 @@
++/* ScummVM - Graphic Adventure Engine
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ */
++
++#ifndef XEEN_BLAZON_H
++#define XEEN_BLAZON_H
++
++#include "common/events.h"
++#include "common/rect.h"
++#include "common/str.h"
++#include "common/types.h"
++
++namespace MM {
++namespace Xeen {
++
++class Character;
++class FontSurface;
++class Party;
++class XeenEngine;
++
++enum BlazonXeenAction {
++	kBlazonReadCollection = 0x424c5a01,
++	kBlazonStop = 0x424c5a02
++};
++
++/**
++ * Private Phase 1 bridge to Blazon. It is inert unless the active ScummVM
++ * target declares a blazon_socket path.
++ */
++class BlazonXeenBridge {
++private:
++	// One dedupe slot per possible Windows array entry, and the final
++	// slot for draws to surfaces that are not in the array. The scan is
++	// always bounded by the array's real size, never by this capacity.
++	static const int kRawDedupeSlots = 49;
++
++	XeenEngine *_vm;
++	Common::String _socketPath;
++	Common::String _sourceRun;
++	uint32 _transactionSequence;
++	uint32 _inputSequence;
++	uint64 _instanceSequence;
++	uint32 _rawSequence;
++	int _rawSocket;
++	bool _enabled;
++	bool _warned;
++	Common::String _lastRawDraw[kRawDedupeSlots];
++
++	bool sendDatagram(const Common::String &payload);
++	bool sendRawDatagram(const Common::String &payload);
++	void sendInput(const char *action);
++	void emitFocusTransaction(uint64 instance, int cursorCell);
++	int windowIndex(const FontSurface *surface) const;
++
++public:
++	explicit BlazonXeenBridge(XeenEngine *vm);
++	~BlazonXeenBridge();
++
++	bool enabled() const { return _enabled; }
++	bool handleAction(uint32 action);
++
++	/**
++	 * Raw evidence tap: every drawn string, deduplicated per window.
++	 * Calibration and authoring evidence only, never semantic authority.
++	 */
++	void emitRawDraw(const FontSurface *surface, const Common::String &text,
++		const Common::Rect &bounds);
++
++	uint64 beginCharacterInfo();
++	void emitCharacterInfo(uint64 instance, const Character &character,
++		const Party &party, int cursorCell);
++	void emitCharacterInfoFocus(uint64 instance, int cursorCell);
++	void endCharacterInfo(uint64 instance);
++
++	/**
++	 * Town location dialog coverage (Companion-authored from blind-ask
++	 * evidence). The body arrives as clean text; use the strip helpers to
++	 * derive it from the formatted resource string the dialog draws.
++	 */
++	uint64 beginLocation();
++	void emitLocationState(uint64 instance, const char *locationType,
++		const Character &character, const Party &party, bool menu,
++		const Common::String &body);
++	void endLocation(uint64 instance, const char *locationType);
++
++	/**
++	 * Plain text of a Xeen-formatted resource string, following the
++	 * font parser's control grammar (font.cpp). Menu form joins the
++	 * option runs with commas; message form joins prose runs with spaces.
++	 */
++	static Common::String stripMenuText(const Common::String &text);
++	static Common::String stripMessageText(const Common::String &text);
++};
++
++} // End of namespace Xeen
++} // End of namespace MM
++
++#endif
+diff --git a/engines/mm/xeen/dialogs/dialogs_char_info.cpp b/engines/mm/xeen/dialogs/dialogs_char_info.cpp
+index 44eeda4f..3b7f0069 100644
+--- a/engines/mm/xeen/dialogs/dialogs_char_info.cpp
++++ b/engines/mm/xeen/dialogs/dialogs_char_info.cpp
+@@ -25,6 +25,7 @@
+ #include "mm/xeen/dialogs/dialogs_items.h"
+ #include "mm/xeen/dialogs/dialogs_quick_ref.h"
+ #include "mm/xeen/resources.h"
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/xeen.h"
+ 
+ namespace MM {
+@@ -90,9 +91,12 @@ void CharacterInfo::execute(int charIndex) {
+ 	intf.highlightChar(charIndex);
+ 	Window &w = windows[24];
+ 	w.open();
++	uint64 blazonInstance = _vm->_blazon ? _vm->_blazon->beginCharacterInfo() : 0;
+ 
+ 	do {
+ 		if (redrawFlag) {
++			if (_vm->_blazon)
++				_vm->_blazon->emitCharacterInfo(blazonInstance, *c, party, _cursorCell);
+ 			Common::String charDetails = loadCharacterDetails(*c);
+ 			Common::String ttsMessage;
+ 			w.writeString(Common::String::format(Res.CHARACTER_TEMPLATE, charDetails.c_str()), false, &ttsMessage);
+@@ -143,6 +147,8 @@ void CharacterInfo::execute(int charIndex) {
+ 			if (_cursorCell > 0) {
+ 				showCursor(false);
+ 				--_cursorCell;
++				if (_vm->_blazon)
++					_vm->_blazon->emitCharacterInfoFocus(blazonInstance, _cursorCell);
+ 				showCursor(true);
+ #ifdef USE_TTS
+ 				_vm->sayText(_buttonTexts[_buttons[_cursorCell]._ttsIndex], Common::TextToSpeechManager::INTERRUPT);
+@@ -155,6 +161,8 @@ void CharacterInfo::execute(int charIndex) {
+ 			if (_cursorCell < 20) {
+ 				showCursor(false);
+ 				++_cursorCell;
++				if (_vm->_blazon)
++					_vm->_blazon->emitCharacterInfoFocus(blazonInstance, _cursorCell);
+ 				showCursor(true);
+ #ifdef USE_TTS
+ 				_vm->sayText(_buttonTexts[_buttons[_cursorCell]._ttsIndex], Common::TextToSpeechManager::INTERRUPT);
+@@ -167,6 +175,8 @@ void CharacterInfo::execute(int charIndex) {
+ 			if (_cursorCell >= 5) {
+ 				showCursor(false);
+ 				_cursorCell -= 5;
++				if (_vm->_blazon)
++					_vm->_blazon->emitCharacterInfoFocus(blazonInstance, _cursorCell);
+ 				showCursor(true);
+ #ifdef USE_TTS
+ 				_vm->sayText(_buttonTexts[_buttons[_cursorCell]._ttsIndex], Common::TextToSpeechManager::INTERRUPT);
+@@ -179,6 +189,8 @@ void CharacterInfo::execute(int charIndex) {
+ 			if (_cursorCell <= 15) {
+ 				showCursor(false);
+ 				_cursorCell += 5;
++				if (_vm->_blazon)
++					_vm->_blazon->emitCharacterInfoFocus(blazonInstance, _cursorCell);
+ 				showCursor(true);
+ #ifdef USE_TTS
+ 				_vm->sayText(_buttonTexts[_buttons[_cursorCell]._ttsIndex], Common::TextToSpeechManager::INTERRUPT);
+@@ -208,6 +220,8 @@ void CharacterInfo::execute(int charIndex) {
+ 				   1020 == _buttonValue) {
+ 			showCursor(false);
+ 			_cursorCell = _buttonValue - 1001;
++			if (_vm->_blazon)
++				_vm->_blazon->emitCharacterInfoFocus(blazonInstance, _cursorCell);
+ 			showCursor(true);
+ 			w.update();
+ 			bool result = expandStat(_cursorCell, *c);
+@@ -255,6 +269,8 @@ void CharacterInfo::execute(int charIndex) {
+ 
+ 	} while (!_vm->shouldExit());
+ exit:
++	if (_vm->_blazon)
++		_vm->_blazon->endCharacterInfo(blazonInstance);
+ 	w.close();
+ 	intf.unhighlightChar();
+ 	_vm->_mode = oldMode;
+diff --git a/engines/mm/xeen/events.cpp b/engines/mm/xeen/events.cpp
+index e7b00ff2..effc1847 100644
+--- a/engines/mm/xeen/events.cpp
++++ b/engines/mm/xeen/events.cpp
+@@ -25,6 +25,7 @@
+ #include "common/endian.h"
+ #include "engines/util.h"
+ #include "mm/xeen/xeen.h"
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/events.h"
+ #include "mm/xeen/screen.h"
+ 
+@@ -87,6 +88,10 @@ void EventsManager::pollEvents() {
+ 			if (!isModifierKey(event.kbd.keycode))
+ 				addEvent(event.kbd);
+ 			break;
++		case Common::EVENT_CUSTOM_ENGINE_ACTION_START:
++			if (_vm->_blazon)
++				_vm->_blazon->handleAction(event.customType);
++			break;
+ 		case Common::EVENT_MOUSEMOVE:
+ 			_mousePos = event.mouse;
+ #ifdef USE_TTS
+diff --git a/engines/mm/xeen/font.cpp b/engines/mm/xeen/font.cpp
+index adc437c0..6660ac0a 100644
+--- a/engines/mm/xeen/font.cpp
++++ b/engines/mm/xeen/font.cpp
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include "common/endian.h"
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/font.h"
+ #include "mm/xeen/resources.h"
+ #include "mm/xeen/xeen.h"
+@@ -113,6 +114,10 @@ const char *FontSurface::writeString(const Common::String &s, const Common::Rect
+ 	_displayString = s.c_str();
+ 	assert(_fontData);
+ 
++	// Blazon raw evidence tap: every drawn string flows through here.
++	if (g_vm && g_vm->_blazon)
++		g_vm->_blazon->emitRawDraw(this, s, bounds);
++
+ #ifdef USE_TTS
+ 	bool deleteTTSMessage = false;
+ 	if (!ttsMessage) {
+diff --git a/engines/mm/xeen/locations.cpp b/engines/mm/xeen/locations.cpp
+index 60becc5e..ccd3e4b7 100644
+--- a/engines/mm/xeen/locations.cpp
++++ b/engines/mm/xeen/locations.cpp
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include "mm/xeen/locations.h"
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/dialogs/dialogs_input.h"
+ #include "mm/xeen/dialogs/dialogs_items.h"
+ #include "mm/xeen/dialogs/dialogs_party.h"
+@@ -100,11 +101,36 @@ BaseLocation::BaseLocation(LocationAction action) : ButtonContainer(g_vm),
+ 	_drawCtr1 = _drawCtr2 = 0;
+ 	_animPos = Common::Point(8, 8);
+ 	_ttsVoiceText = false;
++	_blazonInstance = 0;
+ #ifdef USE_TTS
+ 	_resetText = false;
+ #endif
+ }
+ 
++void BaseLocation::blazonEmitState(const Character &ch, bool menu,
++		const Common::String &body) {
++	const char *locationType = blazonLocationType();
++	if (locationType == nullptr || g_vm->_blazon == nullptr ||
++			!g_vm->_blazon->enabled())
++		return;
++	if (!_blazonInstance)
++		_blazonInstance = g_vm->_blazon->beginLocation();
++	g_vm->_blazon->emitLocationState(_blazonInstance, locationType, ch,
++		*g_vm->_party, menu, body);
++}
++
++void BaseLocation::blazonEmitMenu(const Character &ch) {
++	blazonEmitState(ch, true, blazonMenuBody());
++}
++
++void BaseLocation::blazonEnd() {
++	if (!_blazonInstance || g_vm->_blazon == nullptr ||
++			!g_vm->_blazon->enabled())
++		return;
++	g_vm->_blazon->endLocation(_blazonInstance, blazonLocationType());
++	_blazonInstance = 0;
++}
++
+ BaseLocation::~BaseLocation() {
+ 	Interface &intf = *g_vm->_interface;
+ 
+@@ -137,20 +163,29 @@ int BaseLocation::show() {
+ 	drawBackground();
+ 	drawWindow();
+ 	drawAnim(true);
++	blazonEmitMenu(*charP);
+ 
+ 	// Play the welcome speech
+ 	sound.playVoice(_vocName);
+ 
+ 	do {
+ 		wait();
++		// Option handling owns the screen from here: it can draw over this
++		// location or hand off to a nested dialog that never returns to it.
++		// Currency follows what is displayed, not the call stack, so the
++		// location stops claiming to be current until it draws again.
++		blazonEnd();
+ 		charP = doOptions(charP);
+-		if (_vm->shouldExit() || _exitToUi)
++		if (_vm->shouldExit() || _exitToUi) {
++			blazonEnd();
+ 			return 0;
++		}
+ 
+ 		Common::String ttsMessage;
+ 		Common::String msg = createLocationText(*charP);
+ 		windows[10].writeString(msg, _ttsVoiceText, &ttsMessage);
+ 		_ttsVoiceText = false;
++		blazonEmitMenu(*charP);
+ 
+ #ifdef USE_TTS
+ 		if (_resetText) {
+@@ -163,6 +198,8 @@ int BaseLocation::show() {
+ 		drawButtons(&windows[0]);
+ 	} while (_buttonValue != Common::KEYCODE_ESCAPE);
+ 
++	blazonEnd();
++
+ 	// Handle any farewell message
+ 	farewell();
+ 
+@@ -765,6 +802,13 @@ Common::String TavernLocation::createLocationText(Character &ch) {
+ 		Res.FOOD_AND_DRINK, XeenEngine::printMil(party._gold).c_str());
+ }
+ 
++Common::String TavernLocation::blazonMenuBody() const {
++	// The drawn menu body is FOOD_AND_DRINK; the Sign in and ESC actions
++	// live in the TAVERN_TEXT frame itself (renderer-audited wording)
++	return BlazonXeenBridge::stripMenuText(Res.FOOD_AND_DRINK) +
++		", Sign in, Escape";
++}
++
+ Character *TavernLocation::doOptions(Character *c) {
+ 	EventsManager &events = *g_vm->_events;
+ 	Interface &intf = *g_vm->_interface;
+@@ -813,6 +857,8 @@ Character *TavernLocation::doOptions(Character *c) {
+ #endif
+ 				drawButtons(&windows[0]);
+ 				windows[10].update();
++				blazonEmitState(*c, false,
++					BlazonXeenBridge::stripMessageText(Res.GOOD_STUFF));
+ 
+ 				if (_vm->getRandomNumber(100) < 26) {
+ 					++c->_conditions[DRUNK];
+@@ -860,6 +906,7 @@ Character *TavernLocation::doOptions(Character *c) {
+ 		windows[12].open();
+ 		windows[12].writeString(msg);
+ 		windows[12].update();
++		blazonEmitState(*c, false, BlazonXeenBridge::stripMessageText(msg));
+ 
+ 		if (YesNo::show(_vm, false, true)) {
+ 			if (party._food >= _v22) {
+@@ -902,6 +949,7 @@ Character *TavernLocation::doOptions(Character *c) {
+ 		w.open();
+ 		w.writeString(msg);
+ 		w.update();
++		blazonEmitState(*c, false, BlazonXeenBridge::stripMessageText(msg));
+ 
+ 		wait();
+ #ifdef USE_TTS
+@@ -970,6 +1018,13 @@ Character *TavernLocation::doOptions(Character *c) {
+ 		// Show the party dialog
+ 		PartyDialog::show(g_vm);
+ 
++		// If the dialog was aborted (quit, exit to menu, or a pending savegame
++		// load) it returns without restoring a world, leaving the party flagged
++		// as being in the non-existent maze 0. Fall back to the tavern's maze
++		// so it's never loaded or written out to a savegame
++		if (party._mazeId == 0)
++			party._mazeId = partyId;
++
+ 		if (party._mazeId != partyId)
+ 			map.load(party._mazeId);
+ 		_exitToUi = true;
+@@ -985,6 +1040,8 @@ Character *TavernLocation::doOptions(Character *c) {
+ 					XeenEngine::printMil(party._gold).c_str()), false, &ttsMessage);
+ 				drawButtons(&windows[0]);
+ 				windows[10].update();
++				blazonEmitState(*c, false,
++					BlazonXeenBridge::stripMessageText(Res.HAVE_A_DRINK));
+ 
+ #ifdef USE_TTS
+ 				speakNotificationText(ttsMessage);
+@@ -1006,6 +1063,8 @@ Character *TavernLocation::doOptions(Character *c) {
+ 						XeenEngine::printMil(party._gold).c_str()), false, &ttsMessage);
+ 					drawButtons(&windows[0]);
+ 					windows[10].update();
++					blazonEmitState(*c, false,
++						BlazonXeenBridge::stripMessageText(Res.YOURE_DRUNK));
+ 
+ #ifdef USE_TTS
+ 					speakNotificationText(ttsMessage);
+@@ -1043,6 +1102,8 @@ Character *TavernLocation::doOptions(Character *c) {
+ 					w.open();
+ 					w.writeString(Common::String::format("\x03""c\x0B""012%s", msg.c_str()));
+ 					w.update();
++					blazonEmitState(*c, false,
++						BlazonXeenBridge::stripMessageText(msg));
+ 					wait();
+ #ifdef USE_TTS
+ 					enableButtonVoicing(0, _buttons.size());
+diff --git a/engines/mm/xeen/locations.h b/engines/mm/xeen/locations.h
+index c5970dc8..9a97681b 100644
+--- a/engines/mm/xeen/locations.h
++++ b/engines/mm/xeen/locations.h
+@@ -93,6 +93,39 @@ protected:
+ 	 */
+ 	virtual void farewell() {
+ 	}
++
++	/**
++	 * Blazon location coverage: the collection kind suffix for this
++	 * location, or nullptr while the location has no authored map
++	 */
++	virtual const char *blazonLocationType() const {
++		return nullptr;
++	}
++
++	/**
++	 * Clean menu body for Blazon: the options this location offers
++	 */
++	virtual Common::String blazonMenuBody() const {
++		return "";
++	}
++
++	/**
++	 * Emit the location dialog state as curated semantic pieces
++	 */
++	void blazonEmitState(const Character &ch, bool menu,
++		const Common::String &body);
++
++	/**
++	 * Emit the standing menu state
++	 */
++	void blazonEmitMenu(const Character &ch);
++
++	/**
++	 * End the location dialog lifetime
++	 */
++	void blazonEnd();
++
++	uint64 _blazonInstance;
+ public:
+ 	BaseLocation(LocationAction action);
+ 	~BaseLocation() override;
+@@ -245,6 +278,12 @@ protected:
+ 	 * Handles options for the particular location
+ 	 */
+ 	Character *doOptions(Character *c) override;
++
++	const char *blazonLocationType() const override {
++		return "tavern";
++	}
++
++	Common::String blazonMenuBody() const override;
+ public:
+ 	TavernLocation();
+ 	~TavernLocation() override {
+diff --git a/engines/mm/xeen/saves.cpp b/engines/mm/xeen/saves.cpp
+index 86c3635d..1303018e 100644
+--- a/engines/mm/xeen/saves.cpp
++++ b/engines/mm/xeen/saves.cpp
+@@ -196,6 +196,12 @@ Common::Error SavesManager::loadGameState(int slot) {
+ 	// Load the character roster and party
+ 	files._currentSave->loadParty();
+ 
++	// Savegames could previously be written during tavern sign-in, while the
++	// party was in no world (maze Id 0); land them in the prior maze instead
++	// of failing to load the non-existent maze 0
++	if (party._mazeId == 0)
++		party._mazeId = party._priorMazeId;
++
+ 	// Reset any combat information from the previous game
+ 	combat.reset();
+ 	party._treasure.reset();
+diff --git a/engines/mm/xeen/window.h b/engines/mm/xeen/window.h
+index dbb004e7..0435d226 100644
+--- a/engines/mm/xeen/window.h
++++ b/engines/mm/xeen/window.h
+@@ -65,6 +65,13 @@ public:
+ 		return _windows[index];
+ 	}
+ 
++	/**
++	 * Returns the number of defined windows
++	 */
++	uint size() const {
++		return _windows.size();
++	}
++
+ 	/**
+ 	 * Close all currently open windows
+ 	 */
+diff --git a/engines/mm/xeen/xeen.cpp b/engines/mm/xeen/xeen.cpp
+index fceb3e18..4162a497 100644
+--- a/engines/mm/xeen/xeen.cpp
++++ b/engines/mm/xeen/xeen.cpp
+@@ -25,6 +25,7 @@
+ #include "common/events.h"
+ #include "engines/util.h"
+ #include "mm/xeen/xeen.h"
++#include "mm/xeen/blazon.h"
+ #include "mm/xeen/files.h"
+ #include "mm/xeen/resources.h"
+ 
+@@ -45,6 +46,7 @@ XeenEngine *g_vm = nullptr;
+ 
+ XeenEngine::XeenEngine(OSystem *syst, const MightAndMagicGameDescription *gameDesc)
+ 		: MMEngine(syst, gameDesc) {
++	_blazon = nullptr;
+ 	_combat = nullptr;
+ 	_debugger = nullptr;
+ 	_events = nullptr;
+@@ -76,6 +78,10 @@ XeenEngine::XeenEngine(OSystem *syst, const MightAndMagicGameDescription *gameDe
+ }
+ 
+ XeenEngine::~XeenEngine() {
++	delete _blazon;
++	// The raw draw tap consults _blazon through g_vm, which stays set for
++	// the rest of teardown; a dangling pointer here must stay impossible.
++	_blazon = nullptr;
+ 	delete _combat;
+ 	//_debugger is deleted by Engine
+ 	delete _events;
+@@ -102,6 +108,7 @@ bool XeenEngine::initialize() {
+ 		return false;
+ 
+ 	_resources = new Resources();
++	_blazon = new BlazonXeenBridge(this);
+ 	_combat = new Combat(this);
+ 	_debugger = new Debugger(this);
+ 	setDebugger(_debugger);
+@@ -246,7 +253,11 @@ bool XeenEngine::canLoadGameStateCurrently(Common::U32String *msg) {
+ }
+ 
+ bool XeenEngine::canSaveGameStateCurrently(Common::U32String *msg) {
++	// A maze Id of 0 means no world is active (tavern sign-in in progress);
++	// such a state must never be written to a savegame, since loading it
++	// would try to load the non-existent maze 0
+ 	return _mode != MODE_COMBAT && _mode != MODE_STARTUP && _mode != MODE_SCRIPT_IN_PROGRESS
++		&& _party->_mazeId != 0
+ 		&& (_map->mazeData()._mazeFlags & RESTRICTION_SAVE) == 0;
+ }
+ 
+diff --git a/engines/mm/xeen/xeen.h b/engines/mm/xeen/xeen.h
+index fcb0fa04..a926175e 100644
+--- a/engines/mm/xeen/xeen.h
++++ b/engines/mm/xeen/xeen.h
+@@ -62,6 +62,8 @@
+ namespace MM {
+ namespace Xeen {
+ 
++class BlazonXeenBridge;
++
+ enum Mode {
+ 	MODE_FF = -1,
+ 	MODE_STARTUP = 0,
+@@ -171,6 +173,7 @@ protected:
+ 	 */
+ 	virtual void death() = 0;
+ public:
++	BlazonXeenBridge *_blazon;
+ 	Combat *_combat;
+ 	Debugger *_debugger;
+ 	EventsManager *_events;

@@ -1,0 +1,128 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.talk-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.talk-focus",
+    "collection_kind": "qud.talk.focus.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp), kind reconciled by speck-0903 (brief-20260903-zclu)",
+      "basis": "swarm synthesis finding-20260903-0ls1: the live highlight is PopupMessage.controller.selectedOption while a conversation popup is showing in modern mode, and ConversationUI.SelectedChoice in classic mode; the mod polls it from its ticker and re-emits this collection when it changes. The kind string is the mod's constant verbatim. Emitted only on change after the page opens: the first poll records a silent baseline",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs:449 UpdateTalkFocus names the collection kind qud.talk.focus.state; the silent first-poll baseline is BlazonBridge.cs:433-439; the polls are BlazonTicker.cs:89-101"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-pi7o evidence: repos/qud/decomp/Qud.UI/QudBaseMenuController.cs:41-50,81-129 — _selectedOption/selectedOption and menuData hold modern focus and displayed choice data"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused choice",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the highlighted choice's text, markup stripped by the mod",
+          "context": "conversation focus label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:723 emits the label text field (FocusFields)"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-pi7o evidence: repos/qud/decomp/Qud.UI/QudBaseMenuController.cs:41-50,81-129 — _selectedOption/selectedOption and menuData hold modern focus and displayed choice data"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Index",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the highlighted choice's position in the talk options collection, or -1 when the highlight rests on one of the window's bottom buttons (Look, Trade, End), which are not conversation choices and have no option_N. The Voice depends on it for the semantic key alone: two identically labelled choices at different positions are different moves, so the key pairs index with label, matching the change key the mod itself compares (BlazonBridge.cs UpdateTalkFocus)",
+          "context": "conversation focus index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:725 emits the index integer field; BlazonTicker.cs:89-91 maps a bottom-button highlight to -1 so the index never runs past the options count"
+            },
+            {
+              "kind": "source-audit",
+              "record": "brief-20260903-9jnp contract: qud.talk.focus (label, index) from the modern popup controller's selectedOption while a conversation popup is showing, or ConversationUI.SelectedChoice in classic mode"
+            }
+          ]
+        }
+      },
+      {
+        "key": "label_is_ellipsis",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Label is ellipsis",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "the stripped focus label is exactly ASCII ... or Unicode ellipsis; emitted as 1 or 0, without changing the original label",
+          "context": "conversation choice punctuation",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge BeginTalkPage/UpdateTalkFocus and BlazonMarkup.IsEllipsisLabel; issue-20260917-c5hd"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "talk.focus",
+    "trigger": "automatic",
+    "command": "talk_focus",
+    "dependencies": [
+      "fields.index.value.integer",
+      "fields.label.value.display",
+      "fields.label.value.text",
+      "fields.label_is_ellipsis.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "semantic_key": "{fields.index.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp)",
+      "basis": "moving the highlight speaks just the newly focused choice, the way house-ware-focus and shop-option do for MM7; an unchanged highlight is silent through the no-repeat key, which pairs index with label so consecutive identical labels at different positions still speak. An ellipsis-only label is spoken as Ellipsis using the typed punctuation flags: capture input 37 at 2026-09-17T01:38:19Z and issue-20260917-c5hd show literal dots completing silently in espeak-ng. Prose containing ellipses keeps its original wording.",
+      "context": "conversation focus changes",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260903-9jnp deliverable: talk-focus.json focused choice on change"
+        },
+        {
+          "kind": "source-audit",
+          "record": "PopupMessage.AcceptCancelTradeButton writes the opening hotkey bracket in its [W markup action; BlazonMarkup preserves it before StripLabel removes the complete bracketed token, so the bottom-row label is Trade rather than Tab] Trade"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "ellipsis",
+        "when": {
+          "path": "fields.label_is_ellipsis.value.integer",
+          "equals": 1
+        },
+        "render": "Ellipsis"
+      }
+    ]
+  }
+}

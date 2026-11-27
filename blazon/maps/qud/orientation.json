@@ -1,0 +1,88 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.orientation",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.orientation",
+    "collection_kind": "qud.orientation.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "one explicit F7 ring scan. The mod composes the body deterministically from authoritative world state - Zone bounds, Cell.IsVisible, Cell.IsPassable(player), the visible blocking object, and GetHighestRenderLayerInteractableObjectFor(player) - in the fixed clockwise perimeter order NW,N,NE,E,SE,S,SW,W (top edge eastward, right edge southward, bottom edge westward, left edge northward at every radius). Each press is a new instance; successful movement retires the live scan silently and resets the ring to 1. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/XRL.World/Cell.cs:3490 IsVisible, :5920 IsPassable, :2583 GetHighestRenderLayerInteractableObjectFor"
+        },
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonOrientation.cs ring walk and body composition, mirrored in tools/qud/listen.py"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "ring",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Ring",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the Chebyshev radius this scan describes; 1 on the first press after opening or after movement, incremented by each further press up to the bound",
+          "context": "orientation ring",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonOrientation.cs ring state: movement resets to 1, presses expand, the bound stops expansion"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Scan",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the precomposed ring description: every perimeter position in order, each reported as clear, not visible, zone edge, blocked (by the visible blocker when one shows), or the important visible object's stripped name",
+          "context": "orientation scan body",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "brief-20260905-vrc3 item 2: include every immediate position, including clear/not-visible, from authoritative Qud APIs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "orientation.scan",
+    "trigger": "automatic",
+    "command": "orient",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.ring.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.ring.value.integer}",
+    "delivery": "interrupt",
+    "category": "orientation",
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "an explicit scan answers now: it interrupts whatever is speaking, and every press speaks even when two scans render identically, because each press is a new instance under a new lifetime. Nothing speaks on movement - the scan retires silently and the existing message stream keeps carrying failed-move feedback",
+      "context": "explicit F7 orientation scans",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 2: do not auto-speak rings or coordinates on movement; bound outer scans sensibly and stop at the bound"
+        }
+      ]
+    }
+  }
+}

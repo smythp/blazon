@@ -1,0 +1,308 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.input-popup",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-input",
+    "collection_kind": "qud.popup.input.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "flicker-0910 (brief-20260910-o7rv)",
+      "basis": "PopupMessage.inputBox is the typed value authority for modern AskNumber and AskString popups. This retained collection shares the popup lifetime and is updated from the ticker only while that exact field owns selection and focus. It also retains the popup's submit and cancel controls from its own buttons. Its identity sorts before qud.en.popup so the read key answers with prompt, current value and controls while an input popup is live.",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "issue-20260910-6fwi and finding-20260910-h3a0: PopupMessage.cs:787-824 types and initializes inputBox; QudBaseMenuController.cs:81-129,414-427 establishes its selection and focus authority"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "prompt",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Prompt",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv)",
+          "basis": "the stripped PopupMessage.ShowPopup message, falling back to its stripped title as the ordinary popup surface does; retained here because explicit reads select one map and must answer with both prompt and value",
+          "context": "input popup prompt",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:721-778 receives and renders the message"
+            }
+          ]
+        }
+      },
+      {
+        "key": "value",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Value",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv)",
+          "basis": "PopupMessage.inputBox.text, initialized from inputDefault and polled on change; an empty field carries whitespace because protocol text must be nonempty, while the typed empty field selects the map's neutral wording",
+          "context": "current input value",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:814 assigns inputBox.text from inputDefault"
+            }
+          ]
+        }
+      },
+      {
+        "key": "numeric",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Number requested",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv); label and basis corrected by input-controls-0917 (fix/qud-input-controls)",
+          "basis": "1 when the popup asked for a number: ShowPopup received askingNumber=true (AskNumberAsync always passes it) or the inputBox content type is IntegerNumber or DecimalNumber. 0 for ordinary text. It does not mean the field accepts only digits: TradeScreen.HandleTradeSome calls AskNumberAsync with empty RestrictChars, so ShowPopup leaves the content type Standard and filters nothing, and letters and spaces stay in the field as typed. Carried as typed context; no wording depends on it.",
+          "context": "input field request",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.UI/Popup.cs:1349 passes askingNumber=true from AskNumberAsync; repos/qud/decomp/Qud.UI/TradeScreen.cs:247 passes no RestrictChars; repos/qud/decomp/Qud.UI/PopupMessage.cs:785-796 selects IntegerNumber only for the digit masks and Standard otherwise, and :992-1001 filters text only when RestrictChars is nonempty"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: a trade quantity field with numeric 1 held '0o ', a letter and a space kept as typed and spoken as the value"
+            }
+          ]
+        }
+      },
+      {
+        "key": "empty",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Empty field",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv)",
+          "basis": "1 exactly when inputBox.text has length zero, allowing English for an empty value to remain in the map while protocol text stays nonempty",
+          "context": "empty input representation",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs EmitPopupInputLocked derives the flag from the typed string length"
+            }
+          ]
+        }
+      },
+      {
+        "key": "controls",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Controls with keys",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "1 when the popup's submit control has both a label and a key, plus 2 when its cancel control does. Submit is the first ShowPopup button whose hotkey is Submit, Accept or CmdOptions, the button OnInputSubmit selects; cancel is the first button whose command is Cancel. A control with no key is left out of the spoken controls, so a remapped-away or unbound key is never replaced by a guessed Return or Escape",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:946-958 (OnInputSubmit), repos/qud/decomp/Qud.UI/QudBaseMenuController.cs:465 (Cancel command); tools/qud/mod/blazon/BlazonPopupInput.cs BlazonPopupControls.Read and BlazonBridge.ControlsMask"
+            }
+          ]
+        }
+      },
+      {
+        "key": "controls_if_empty",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Controls with keys, empty value",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "the controls bitmask when inputBox.text is empty and -1 otherwise. A Voice variant tests one integer and the read wording depends on both the empty value and the controls, so the bridge carries their conjunction beside them, as talk options carry sole_is_ellipsis",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs EmitPopupInputLocked"
+            }
+          ]
+        }
+      },
+      {
+        "key": "submit_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Submit control",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "the submit button's own text with markup and its bracketed key removed, as popup focus speaks the button; whitespace when the popup has no such button",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597 builds '[key] Submit' and '[key] Cancel'; BlazonMarkup.StripLabel"
+            }
+          ]
+        }
+      },
+      {
+        "key": "submit_key",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Submit key",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "ControlManager.getCommandInputDescription for the submit button's own hotkey command, the call its visible text was built from, so a remapped binding is named as remapped; key glyphs and punctuation named as words as in the F11 legend; whitespace when the command has nothing bound or the hotkey is not one command",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597; repos/qud/decomp/ControlManager.cs:1315-1450"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cancel_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Cancel control",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "the cancel button's own text with markup and its bracketed key removed, as popup focus speaks the button; whitespace when the popup has no such button",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597 builds '[key] Submit' and '[key] Cancel'; BlazonMarkup.StripLabel"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cancel_key",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Cancel key",
+        "provenance": {
+          "author": "input-controls-0917 (fix/qud-input-controls)",
+          "basis": "ControlManager.getCommandInputDescription for the cancel button's own hotkey command, the call its visible text was built from, so a remapped binding is named as remapped; key glyphs and punctuation named as words as in the F11 legend; whitespace when the command has nothing bound or the hotkey is not one command",
+          "context": "input popup controls, retained for the read key",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:555-597; repos/qud/decomp/ControlManager.cs:1315-1450"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.input.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.cancel_key.value.display",
+      "fields.cancel_key.value.text",
+      "fields.cancel_label.value.display",
+      "fields.cancel_label.value.text",
+      "fields.controls.value.integer",
+      "fields.controls_if_empty.value.integer",
+      "fields.empty.value.integer",
+      "fields.numeric.value.integer",
+      "fields.prompt.value.display",
+      "fields.prompt.value.text",
+      "fields.submit_key.value.display",
+      "fields.submit_key.value.text",
+      "fields.submit_label.value.display",
+      "fields.submit_label.value.text",
+      "fields.value.value.display",
+      "fields.value.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.prompt.value.display} {fields.value.value.display}. {fields.submit_label.value.display}: {fields.submit_key.value.display}. {fields.cancel_label.value.display}: {fields.cancel_key.value.display}.",
+    "semantic_key": "{collection.lifetime}:{fields.prompt.value.text}:{fields.value.value.text}:{fields.numeric.value.integer}:{fields.empty.value.integer}:{fields.controls.value.integer}:{fields.submit_label.value.text}:{fields.submit_key.value.text}:{fields.cancel_label.value.text}:{fields.cancel_key.value.text}",
+    "variants": [
+      {
+        "id": "empty-both",
+        "when": {
+          "path": "fields.controls_if_empty.value.integer",
+          "equals": 3
+        },
+        "render": "{fields.prompt.value.display} empty. {fields.submit_label.value.display}: {fields.submit_key.value.display}. {fields.cancel_label.value.display}: {fields.cancel_key.value.display}."
+      },
+      {
+        "id": "empty-submit",
+        "when": {
+          "path": "fields.controls_if_empty.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.prompt.value.display} empty. {fields.submit_label.value.display}: {fields.submit_key.value.display}."
+      },
+      {
+        "id": "empty-cancel",
+        "when": {
+          "path": "fields.controls_if_empty.value.integer",
+          "equals": 2
+        },
+        "render": "{fields.prompt.value.display} empty. {fields.cancel_label.value.display}: {fields.cancel_key.value.display}."
+      },
+      {
+        "id": "empty",
+        "when": {
+          "path": "fields.controls_if_empty.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.prompt.value.display} empty"
+      },
+      {
+        "id": "submit",
+        "when": {
+          "path": "fields.controls.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.prompt.value.display} {fields.value.value.display}. {fields.submit_label.value.display}: {fields.submit_key.value.display}."
+      },
+      {
+        "id": "cancel",
+        "when": {
+          "path": "fields.controls.value.integer",
+          "equals": 2
+        },
+        "render": "{fields.prompt.value.display} {fields.value.value.display}. {fields.cancel_label.value.display}: {fields.cancel_key.value.display}."
+      },
+      {
+        "id": "no-controls",
+        "when": {
+          "path": "fields.controls.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.prompt.value.display} {fields.value.value.display}"
+      }
+    ],
+    "delivery": "interrupt_no_repeat",
+    "category": "popup",
+    "provenance": {
+      "author": "flicker-0910 (brief-20260910-o7rv); controls by input-controls-0917 (fix/qud-input-controls)",
+      "basis": "The read key must answer with the prompt, the current value and how to submit or cancel. Reader selects one map in identity order, so the input state retains all three and this command-only rule sorts before the ordinary popup rule. The empty-value variants test controls_if_empty, which is -1 for a nonempty value, so the nonempty variants that follow test controls alone. A control without a key is not named; with neither, the read is prompt and value as before. Opening and edits are announced by the popup map, the input-change sibling and, once, the controls sibling.",
+      "context": "number and text input popup explicit read",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "issue-20260910-6fwi"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: the trade quantity popup showed [Return] Submit and [Escape] Cancel, and the input speech named neither"
+        }
+      ]
+    }
+  }
+}

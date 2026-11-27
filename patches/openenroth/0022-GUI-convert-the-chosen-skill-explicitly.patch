@@ -1,0 +1,25 @@
+From 3ae3040df75992b8ec6ad3142d27fdb016920643 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 13:08:43 -0400
+Subject: [PATCH] GUI: convert the chosen skill explicitly
+
+---
+ src/GUI/UI/UIBlazon.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index d4d8a36..1085b23 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -668,7 +668,7 @@ BlazonBridge::PartyCreationFocus BlazonBridge::partyCreationPointerFocus(
+             Character &character = pParty->pCharacters[state.activeSlot];
+             Skill skill = character.GetSkillIdxByOrder(button->msg_param + 4);
+             std::string name = localization->skillName(skill);
+-            bool chosen = character.pActiveSkills[skill];
++            bool chosen = static_cast<bool>(character.pActiveSkills[skill]);
+             return {fmt::format("available-skill:{}", button->msg_param),
+                     "Available skill " + name + (chosen ? ", chosen" : "")};
+         }
+-- 
+2.50.1
+

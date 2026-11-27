@@ -1,0 +1,56 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.character-record-entry",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.character-record.entry",
+    "collection_kind": "mm7.character_record.entry.state",
+    "subject_kind": "character",
+    "focus_required": false,
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "the composer emits this collection once when GUIWindow_CharacterRecord first has an active character and current tab",
+      "context": "SCREEN_CHARACTERS entry",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-p3eh entry wording"},
+        {"kind": "source-audit", "record": "BlazonBridge::emitCharacterRecordEntry"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "entry_tab",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Tab",
+        "provenance": {
+          "author": "marlowe-0828-1",
+          "basis": "current_character_screen_window named through Localization",
+          "context": "character-record entry",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_CharacterRecord::Update"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "character-record.announce-entry",
+    "trigger": "automatic",
+    "command": "character_record_entry",
+    "dependencies": [
+      "subject.name",
+      "subject.id",
+      "fields.entry_tab.value.display",
+      "fields.entry_tab.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}. {fields.entry_tab.value.display} tab.",
+    "semantic_key": "{subject.id}:{subject.name}:{fields.entry_tab.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "character",
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "entry announces the character and tab once before element focus speaks",
+      "context": "character-record entry",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-p3eh"}]
+    }
+  }
+}

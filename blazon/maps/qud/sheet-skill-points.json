@@ -1,0 +1,71 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.ui-balance-skills",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.skill-points",
+    "collection_kind": "qud.skill-points.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-by3y)",
+      "basis": "the Skills tab's saved skill point balance, the header SkillsAndPowersStatusScreen.UpdateData draws from GO.GetStat(\"SP\").Value on show and after every purchase. It is not a row, so it has its own lifetime per presentation of the tab beside the tab's one live semantic list",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260917-by3y, capture input 61: header Skill Points (SP): 304, speech only the Skills list and row costs"
+        },
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/SkillsAndPowersStatusScreen.cs:333-340 UpdateData; Qud.UI/SkillsAndPowersLine.cs:72-81 Accept; tools/qud/mod/blazon/BlazonSheet.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "skill_points",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Skill points",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-by3y)",
+          "basis": "GO.GetStat(\"SP\").Value read in the UpdateData postfix, the value and moment the header is drawn",
+          "context": "Skills tab header",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SkillsAndPowersStatusScreen.cs:338"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "skill-points.balance",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.skill_points.value.display",
+      "fields.skill_points.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Skill points: {fields.skill_points.value.display}.",
+    "semantic_key": "{collection.lifetime}:{fields.skill_points.value.integer}",
+    "delivery": "supplant",
+    "category": "points",
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-by3y)",
+      "basis": "the balance speaks once when the tab is shown, behind the list announcement that would otherwise flush it, once per change, and again when the tab returns from a purchase's popup, never on a cursor move. Each body is the whole balance, so the newest supplants an older one still queued or speaking and nothing else. F10 on the tab restates it as a new lifetime after the vitals. The read key reaches it only when no row detail is live: the identity sorts after tip and tutorial and before ui-build-summary, ui-focus and ui-list, so the focused row's description keeps F4",
+      "context": "Skills tab balance on entry, after spending, and on request",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260917-by3y"
+        }
+      ]
+    }
+  }
+}

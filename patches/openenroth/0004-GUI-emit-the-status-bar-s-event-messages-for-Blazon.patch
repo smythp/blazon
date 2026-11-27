@@ -1,0 +1,190 @@
+From e43e6385e15c9ec7369bf5555bb9003bc7a090ca Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 17:44:01 -0400
+Subject: [PATCH] GUI: emit the status bar's event messages for Blazon
+
+The timed event channel behind Game Saved!, Nothing here and the other
+feedback messages is observed once per frame beside the hover text. A new
+expiry stamp is a new event instance even when the text repeats, so two
+quicksaves both announce. The text collection helpers now take the
+subject, the event's subject is the game rather than the pointer.
+---
+ src/GUI/UI/UIBlazon.cpp    | 55 +++++++++++++++++++++++++++++++-------
+ src/GUI/UI/UIBlazon.h      | 15 +++++++++++
+ src/GUI/UI/UIStatusBar.cpp |  2 ++
+ 3 files changed, 62 insertions(+), 10 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 56c8590..6684fcb 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -26,7 +26,9 @@ constexpr const char *kSchema = "blazon.semantic-pieces/draft-1";
+ constexpr const char *kBuild = "8673e3e7+blazon-pointer";
+ constexpr const char *kPointerCollectionKind = "mm7.under_pointer.state";
+ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
++constexpr const char *kEventCollectionKind = "mm7.status_event.state";
+ constexpr const char *kSubjectId = "mm7/pointer";
++constexpr const char *kGameSubjectId = "mm7/game";
+ 
+ Json makeLifetime(const char *kind, const std::string &id) {
+     return Json{{"kind", kind}, {"id", id}};
+@@ -49,31 +51,34 @@ Json makePieceBase(const std::string &id, const char *kind, const Json &lifetime
+ }
+ 
+ Json makeField(const std::string &instance, const std::string &collection, const char *lifetimeKind,
+-               const char *key, const char *origin, const char *hook, Json value) {
++               const char *subjectId, const char *key, const char *origin, const char *hook, Json value) {
+     Json field = makePieceBase(instance + "/field/" + key, "field", makeLifetime(lifetimeKind, instance), origin, hook);
+     field["key"] = key;
+     field["authority_scope"] = "collection";
+-    field["relationships"] = Json{{"collection", collection}, {"subject", kSubjectId}};
++    field["relationships"] = Json{{"collection", collection}, {"subject", subjectId}};
+     field["value"] = std::move(value);
+     return field;
+ }
+ 
+-Json makeSubject(const std::string &sourceRun, const char *hook) {
+-    Json subject = makePieceBase(kSubjectId, "pointer", makeLifetime("game_session", sourceRun), "Io::Mouse", hook);
+-    subject["value"] = Json{{"type", "text"}, {"text", "pointer"}};
++Json makeSubject(const std::string &sourceRun, const char *subjectId, const char *subjectKind, const char *origin,
++                 const char *hook) {
++    Json subject = makePieceBase(subjectId, subjectKind, makeLifetime("game_session", sourceRun), origin, hook);
++    subject["value"] = Json{{"type", "text"}, {"text", subjectKind}};
+     return subject;
+ }
+ 
+ // One complete text collection: the subject plus a text field and a kind field.
+ std::string makeTextCollection(const std::string &sourceRun, const std::string &instance, const char *lifetimeKind,
+-                               const char *collectionKind, const char *origin, const char *hook,
++                               const char *collectionKind, const char *subjectId, const char *subjectKind,
++                               const char *subjectOrigin, const char *origin, const char *hook,
+                                const std::string &text, const char *kindCode) {
+     std::string collection = instance + "/state";
+-    Json upsert = Json{{"op", "upsert"}, {"pieces", Json::array({makeSubject(sourceRun, hook)})}};
++    Json upsert = Json{{"op", "upsert"},
++                       {"pieces", Json::array({makeSubject(sourceRun, subjectId, subjectKind, subjectOrigin, hook)})}};
+     Json fields = Json::array();
+-    fields.push_back(makeField(instance, collection, lifetimeKind, "text", origin, hook,
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId, "text", origin, hook,
+                                Json{{"type", "text"}, {"text", text}, {"display", text}}));
+-    fields.push_back(makeField(instance, collection, lifetimeKind, "kind", origin, hook,
++    fields.push_back(makeField(instance, collection, lifetimeKind, subjectId, "kind", origin, hook,
+                                Json{{"type", "enum"}, {"code", kindCode}, {"display", kindCode}}));
+     Json replace = Json{
+         {"op", "replace"},
+@@ -81,7 +86,7 @@ std::string makeTextCollection(const std::string &sourceRun, const std::string &
+             {"id", collection},
+             {"kind", collectionKind},
+             {"complete", true},
+-            {"subject", kSubjectId},
++            {"subject", subjectId},
+             {"lifetime", makeLifetime(lifetimeKind, instance)},
+         }},
+         {"pieces", fields},
+@@ -183,6 +188,7 @@ void BlazonBridge::beginPointer(const std::string &text) {
+     uint64_t number = ++_instanceSequence;
+     std::string instance = "mm7/under-pointer/" + std::to_string(number);
+     std::string operations = makeTextCollection(_sourceRun, instance, "hover_instance", kPointerCollectionKind,
++                                                kSubjectId, "pointer", "Io::Mouse",
+                                                 "StatusBar::_statusString", "StatusBar::draw", text, "status");
+     if (sendTransaction(operations))
+         _currentInstance = number;
+@@ -194,6 +200,34 @@ void BlazonBridge::endPointer() {
+     _currentInstance = 0;
+ }
+ 
++void BlazonBridge::observeEvent(std::string_view text, int stamp) {
++    if (!_enabled)
++        return;
++    if (stamp == _eventStamp)
++        return;
++    _eventStamp = stamp;
++    if (_eventInstance != 0)
++        endEvent();
++    if (stamp != 0 && !text.empty())
++        beginEvent(std::string(text));
++}
++
++void BlazonBridge::beginEvent(const std::string &text) {
++    uint64_t number = ++_instanceSequence;
++    std::string instance = "mm7/status-event/" + std::to_string(number);
++    std::string operations = makeTextCollection(_sourceRun, instance, "event_instance", kEventCollectionKind,
++                                                kGameSubjectId, "game", "Engine",
++                                                "StatusBar::_eventStatusString", "StatusBar::draw", text, "event");
++    if (sendTransaction(operations))
++        _eventInstance = number;
++}
++
++void BlazonBridge::endEvent() {
++    std::string instance = "mm7/status-event/" + std::to_string(_eventInstance);
++    sendTransaction(makeEnd("event_instance", instance));
++    _eventInstance = 0;
++}
++
+ void BlazonBridge::observePopupHold(bool holding) {
+     if (!_enabled)
+         return;
+@@ -281,6 +315,7 @@ void BlazonBridge::endPopupFrame() {
+ void BlazonBridge::emitPopup(const std::string &text) {
+     std::string instance = "mm7/popup/" + std::to_string(_popupInstance);
+     std::string operations = makeTextCollection(_sourceRun, instance, "popup_instance", kPopupCollectionKind,
++                                                kSubjectId, "pointer", "Io::Mouse",
+                                                 "GUIWindow::DrawText", "UI_OnMouseRightClick", text, "unknown");
+     if (sendTransaction(operations)) {
+         _popupEmitted = true;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 2a7038e..3ceb5cd 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -34,6 +34,16 @@ class BlazonBridge {
+      */
+     void observeStatus(std::string_view text);
+ 
++    /**
++     * Per-frame observation of the status bar's timed event message, the
++     * channel behind "Game Saved!", "Nothing here" and similar feedback. Each
++     * new message is a new event instance even when its text repeats.
++     *
++     * @param text                      Event text, empty when no event is showing.
++     * @param stamp                     The event's expiry tick, zero when none is showing.
++     */
++    void observeEvent(std::string_view text, int stamp);
++
+     /**
+      * Per-frame observation of the right-button hold. A rising edge begins a
+      * popup instance, a falling edge ends it.
+@@ -88,6 +98,8 @@ class BlazonBridge {
+     void emitPopup(const std::string &text);
+     void endPopup();
+     void emitRawDraw(std::string_view text, int x, int y, int w, int h);
++    void beginEvent(const std::string &text);
++    void endEvent();
+ 
+     std::string _socketPath;
+     std::string _sourceRun;
+@@ -109,6 +121,9 @@ class BlazonBridge {
+     std::vector<std::string> _popupTitles;
+     std::vector<std::string> _popupBody;
+ 
++    int _eventStamp = 0;
++    uint64_t _eventInstance = 0;
++
+     uint64_t _frame = 0;
+     uint64_t _rawSequence = 0;
+     std::unordered_map<std::string, uint64_t> _rawSeen;
+diff --git a/src/GUI/UI/UIStatusBar.cpp b/src/GUI/UI/UIStatusBar.cpp
+index 348216b..4b12a6c 100644
+--- a/src/GUI/UI/UIStatusBar.cpp
++++ b/src/GUI/UI/UIStatusBar.cpp
+@@ -25,6 +25,8 @@ const std::string &StatusBar::get() {
+ void StatusBar::draw() {
+     // Blazon observes the hover text once per frame here, in both game loops.
+     BlazonBridge::instance().observeStatus(_statusString);
++    BlazonBridge::instance().observeEvent(_eventStatusExpireTime ? std::string_view(_eventStatusString) : std::string_view(),
++                                          _eventStatusExpireTime);
+ 
+     render->DrawQuad2D(game_ui_statusbar, {0, 352});
+ 
+-- 
+2.50.1
+

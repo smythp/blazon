@@ -1,0 +1,572 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/orient/1/state",
+     "kind": "qud.orientation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "orientation_instance",
+      "id": "qud/orient/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/orient/1/field/ring",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/1"
+      },
+      "origin": "BlazonOrientation ring",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "ring",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/orient/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/1"
+      },
+      "origin": "BlazonOrientation composed scan",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ring 1: northwest blocked by shale wall; east blocked by snapjaw scavenger; southeast not visible.",
+       "display": "Ring 1: northwest blocked by shale wall; east blocked by snapjaw scavenger; southeast not visible."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "orientation_instance",
+     "id": "qud/orient/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/orient/2/state",
+     "kind": "qud.orientation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "orientation_instance",
+      "id": "qud/orient/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/orient/2/field/ring",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/2"
+      },
+      "origin": "BlazonOrientation ring",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "ring",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/orient/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/2"
+      },
+      "origin": "BlazonOrientation composed scan",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ring 2: zone edge from northwest to northeast.",
+       "display": "Ring 2: zone edge from northwest to northeast."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "orientation_instance",
+     "id": "qud/orient/2"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/orient/3/state",
+     "kind": "qud.orientation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "orientation_instance",
+      "id": "qud/orient/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/orient/3/field/ring",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/3"
+      },
+      "origin": "BlazonOrientation ring",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "ring",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/orient/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/3"
+      },
+      "origin": "BlazonOrientation composed scan",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ring 1: northwest blocked by shale wall; east blocked by snapjaw scavenger; southeast not visible.",
+       "display": "Ring 1: northwest blocked by shale wall; east blocked by snapjaw scavenger; southeast not visible."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "orientation_instance",
+     "id": "qud/orient/3"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 7,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:7",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/orient/4/state",
+     "kind": "qud.orientation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "orientation_instance",
+      "id": "qud/orient/4"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/orient/4/field/ring",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/4"
+      },
+      "origin": "BlazonOrientation ring",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "ring",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 6,
+       "display": "6"
+      }
+     },
+     {
+      "id": "qud/orient/4/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/4"
+      },
+      "origin": "BlazonOrientation composed scan",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Scan bound at ring 6.",
+       "display": "Scan bound at ring 6."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 8,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:8",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/orient/4/state",
+     "kind": "qud.orientation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "orientation_instance",
+      "id": "qud/orient/4"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/orient/4/field/ring",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/4"
+      },
+      "origin": "BlazonOrientation ring",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "ring",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 6,
+       "display": "6"
+      }
+     },
+     {
+      "id": "qud/orient/4/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "orientation_instance",
+       "id": "qud/orient/4"
+      },
+      "origin": "BlazonOrientation composed scan",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update Blazon_Orient poll"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/orient/4/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Scan bound at ring 6.",
+       "display": "Scan bound at ring 6."
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

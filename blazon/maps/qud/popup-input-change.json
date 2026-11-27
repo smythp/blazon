@@ -1,0 +1,117 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup-input-change",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-input-change",
+    "collection_kind": "qud.popup.input.change.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "flicker-0910 (brief-20260910-o7rv)",
+      "basis": "a value-only sibling of retained qud.popup.input.state, replaced on open and each focused inputBox.text change so automatic speech never repeats the prompt",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260910-h3a0: the ticker can observe PopupMessage.inputBox.text through the same selected and focused field used by Qud's input suppression"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "value",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Value",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv)",
+          "basis": "the current typed inputBox.text value; whitespace is the protocol-safe carrier when empty and the typed empty flag selects spoken wording",
+          "context": "changed input value",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:814,992-1037 writes and filters inputBox.text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "numeric",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Number requested",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv); label and basis corrected by input-controls-0917 (fix/qud-input-controls)",
+          "basis": "1 when the popup asked for a number: ShowPopup received askingNumber=true (AskNumberAsync always passes it) or the inputBox content type is IntegerNumber or DecimalNumber. 0 for ordinary text. It does not mean the field accepts only digits: TradeScreen.HandleTradeSome calls AskNumberAsync with empty RestrictChars, so ShowPopup leaves the content type Standard and filters nothing, and letters and spaces stay in the field as typed. Carried as typed context; no wording depends on it.",
+          "context": "input field request",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.UI/Popup.cs:1349 passes askingNumber=true from AskNumberAsync; repos/qud/decomp/Qud.UI/TradeScreen.cs:247 passes no RestrictChars; repos/qud/decomp/Qud.UI/PopupMessage.cs:785-796 selects IntegerNumber only for the digit masks and Standard otherwise, and :992-1001 filters text only when RestrictChars is nonempty"
+            },
+            {
+              "kind": "live-capture",
+              "record": "capture capture_qud-mod_20260916T232740_pid609168_randomb658cca236e04314_input_43: a trade quantity field with numeric 1 held '0o ', a letter and a space kept as typed and spoken as the value"
+            }
+          ]
+        }
+      },
+      {
+        "key": "empty",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Empty field",
+        "provenance": {
+          "author": "flicker-0910 (brief-20260910-o7rv)",
+          "basis": "1 when the typed value is empty, selecting map-owned neutral wording",
+          "context": "empty input representation",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs EmitPopupInputLocked"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.input.change",
+    "trigger": "automatic",
+    "command": "popup_input_change",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.empty.value.integer",
+      "fields.numeric.value.integer",
+      "fields.value.value.display",
+      "fields.value.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.value.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.value.value.text}:{fields.numeric.value.integer}:{fields.empty.value.integer}",
+    "variants": [
+      {
+        "id": "empty",
+        "when": {
+          "path": "fields.empty.value.integer",
+          "equals": 1
+        },
+        "render": "empty"
+      }
+    ],
+    "delivery": "supplant",
+    "category": "popup-input",
+    "provenance": {
+      "author": "flicker-0910 (brief-20260910-o7rv)",
+      "basis": "The opening value queues behind the popup prompt because supplant affects only its own category. Each focused edit replaces a pending or speaking older value in that category, preventing a backlog of stale per-keystroke values while leaving popup speech alone.",
+      "context": "number and text input popup opening and edits",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "issue-20260910-6fwi"
+        }
+      ]
+    }
+  }
+}

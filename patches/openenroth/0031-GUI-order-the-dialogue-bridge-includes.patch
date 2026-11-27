@@ -1,0 +1,31 @@
+From 46fc36c9c2aa190463089b80482e6139733e7952 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 18:12:47 -0400
+Subject: [PATCH] GUI: order the dialogue bridge includes
+
+Keep the dialogue translation unit in cpplint include order now that it is part of the bridge regression boundary.
+---
+ src/GUI/UI/UIDialogue.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/GUI/UI/UIDialogue.cpp b/src/GUI/UI/UIDialogue.cpp
+index 98a4b17..722b9d3 100644
+--- a/src/GUI/UI/UIDialogue.cpp
++++ b/src/GUI/UI/UIDialogue.cpp
+@@ -1,10 +1,11 @@
+-#include "GUI/UI/UIBlazon.h"
+ #include "UIDialogue.h"
+ 
+ #include <memory>
++#include <string>
+ #include <utility>
+ #include <vector>
+-#include <string>
++
++#include "GUI/UI/UIBlazon.h"
+ 
+ #include "Engine/Graphics/Renderer/Renderer.h"
+ #include "Engine/Graphics/Image.h"
+-- 
+2.50.1
+

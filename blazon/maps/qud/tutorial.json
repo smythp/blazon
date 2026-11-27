@@ -1,0 +1,137 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.tutorial",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.tutorial",
+    "collection_kind": "qud.tutorial.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "one live tutorial coach-mark instruction. The mod patches TutorialManager's semantic highlight methods (HighlightObject, HighlightCell, HighlightByCID, Highlight), resolves ~/% hotkey placeholders through the manager's own hotkeyReplace, strips markup, deduplicates the per-frame repaint by normalized instruction plus target identity, and retires the instance on clear or tutorial end. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/TutorialManager.cs:425,491,643,663 highlight methods; :430 hotkeyReplace; ClearHighlight funnels through Highlight(null, null, null)"
+        },
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonTutorial.cs emission, delegation guard, and dedupe"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "instruction",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Instruction",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the coach-mark text with hotkey placeholders resolved and markup stripped; always nonempty for an emitted instance (an empty or sentinel-only text retires instead)",
+          "context": "tutorial instruction",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/TutorialManager.cs:430 hotkeyReplace resolves ~Command and %Command placeholders to the live bindings"
+            }
+          ]
+        }
+      },
+      {
+        "key": "target_kind",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Target kind",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "which highlight family produced the instruction: object, cell, control, or ui. Always present",
+          "context": "tutorial target kind",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonTutorial.cs maps each patched method to its target kind"
+            }
+          ]
+        }
+      },
+      {
+        "key": "target",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Target",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the human target identity: the highlighted object's stripped display name, the control ID, or the cell coordinates as supplementary evidence; emitted only when nonempty and never rendered by default (coordinates are not narrated)",
+          "context": "tutorial target",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "brief-20260905-vrc3 item 5 and the mapping: retain control ID or coordinates as supplementary evidence, do not narrate raw coordinates by default"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pointer",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Pointer",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), from the live smoke of 2026-09-08",
+          "basis": "1 when the highlight carried no message and rests on a popup menu item - the tutorial pointing at the command it wants (MoveToChest.cs:149-153 highlights \"QudTextMenuItem:equip (auto)\" with <no message>) - so the instruction field holds that item's label; 0 for a worded coach mark",
+          "context": "tutorial pointer highlights",
+          "confirmations": [
+            {
+              "kind": "live-smoke",
+              "record": "2026-09-08: the chest popup announced its true focus 'get', Space did nothing because the step allowed only equip (auto), and the highlight had no words to speak"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "tutorial.instruction",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.instruction.value.display",
+      "fields.instruction.value.text",
+      "fields.pointer.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.instruction.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.instruction.value.text}",
+    "delivery": "queue_no_repeat",
+    "category": "tutorial",
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "each new coach-mark instruction speaks once, queued so it never interrupts a combat message mid-burst; the mod's dedupe already collapses the every-frame repaint, and a repeated instruction with a new target is a new instance, so the lifetime-scoped key never suppresses it",
+      "context": "tutorial coach marks",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 5: deduplicate repaint loops by normalized instruction plus target identity, and retire on clear/end"
+        },
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08: a highlight with no message on a popup item speaks as 'The tutorial points at equip (auto).' and again when the tutorial refuses a command"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "pointer",
+        "when": {
+          "path": "fields.pointer.value.integer",
+          "equals": 1
+        },
+        "render": "The tutorial points at {fields.instruction.value.display}."
+      }
+    ]
+  }
+}

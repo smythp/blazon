@@ -1,0 +1,16 @@
+template       = { literal | escaped-open | escaped-close | hole } ;
+literal        = literal-character, { literal-character } ;
+literal-character = ? any Unicode character except "{" and "}" ? ;
+escaped-open   = "{{" ;
+escaped-close  = "}}" ;
+hole           = "{", path, "}" ;
+path           = identifier, { ".", identifier | "[", index, "]" } ;
+identifier     = identifier-start, { identifier-rest } ;
+identifier-start = "_" | letter ;
+identifier-rest  = identifier-start | digit | "-" ;
+index          = digit, { digit } ;
+letter         = "A" ... "Z" | "a" ... "z" ;
+digit          = "0" ... "9" ;
+
+(* Whitespace is literal outside a hole and invalid inside one. A single unmatched
+   brace is invalid. Double braces render one literal brace. *)

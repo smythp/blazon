@@ -1,0 +1,362 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup-option",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-option",
+    "collection_kind": "qud.popup.option.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+      "basis": "one options collection per popup, not one instance per choice: the store keeps a single live collection per kind, so per-choice instances displace each other and only the newest survives (the displacement burst both implementers hit). The mod emits every choice as an option_N field plus a count inside this one collection - menu items first, then bottom-row buttons, one index space matching the popup focus index. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs:241-253 BeginPopup emits one qud.popup.option.state collection when the popup has options; BlazonPatches.cs:88-105 builds the labels, items then buttons"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-cw3f evidence: repos/qud/decomp/Qud.UI/PopupMessage.cs lines 781-782 assign controller.menuData and controller.bottomContextOptions"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Choices",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "how many choices the page carries; always present and at least 1, because the mod does not emit an options collection with zero choices (the protocol forbids empty replace pieces). The one field a fixed Voice dependency manifest can always anchor on",
+          "context": "popup choice count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:706-708 OptionFields emits count first, as an integer field"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:241 gates emission on options.Count > 0"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected index",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), adding the authoritative initial selection per finding-20260905-m1mo",
+          "basis": "the popup's actual initial selection, 0-based in the same index space as option_N (menu items then bottom buttons): PopupMessage.ShowPopup finishes controller.Reselect(DefaultSelected) and one controller update before the postfix runs, so the postfix reads controller.selectedOption instead of assuming option_0. The live journal proved the assumption wrong twice (popups 44/45 announced equip (auto) while Qud focus was get)",
+          "context": "popup initial selection index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs:871-872 ShowPopup ends with controller.Reselect(DefaultSelected); controller.Update()"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs ShowPopup postfix reads controller.selectedOption past inputFields into the shared index space"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_position",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected position",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), adding the authoritative initial selection per finding-20260905-m1mo",
+          "basis": "selected_index plus one: the 1-based position the render speaks, precomputed by the mod because the template language has holes only and cannot add",
+          "context": "popup initial selection position",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs OptionFields emits selected_position = selected_index + 1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Selected choice",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), adding the authoritative initial selection per finding-20260905-m1mo",
+          "basis": "the label of the actually selected choice, markup stripped by the mod; always present when the options collection exists, so the Voice can depend on it. The opening announcement names this label, not option_0",
+          "context": "popup initial selection label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs OptionFields emits selected_label from options[selected_index]"
+            },
+            {
+              "kind": "live-journal",
+              "record": "session-session_20260905T022804.577637Z_bc0a34a51e2740bf90deb3476c419089: popup 44 announced equip (auto) from option_0 while Qud's actionable selection was get; popup 45 repeated the pattern"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 1",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 1's label, markup stripped by the mod; present only when the page has more than 0 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 1",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_1",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 2",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 2's label, markup stripped by the mod; present only when the page has more than 1 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 2",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_2",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 3",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 3's label, markup stripped by the mod; present only when the page has more than 2 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 3",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_3",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 4",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 4's label, markup stripped by the mod; present only when the page has more than 3 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 4",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_4",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 5",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 5's label, markup stripped by the mod; present only when the page has more than 4 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 5",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_5",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 6",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 6's label, markup stripped by the mod; present only when the page has more than 5 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 6",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_6",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 7",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 7's label, markup stripped by the mod; present only when the page has more than 6 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 7",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_7",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 8",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 8's label, markup stripped by the mod; present only when the page has more than 7 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 8",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_8",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 9",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 9's label, markup stripped by the mod; present only when the page has more than 8 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 9",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_9",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 10",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 10's label, markup stripped by the mod; present only when the page has more than 9 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "popup choice 10",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs:88-105 strips each QudMenuItem.text, menu items before bottom buttons"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.option",
+    "trigger": "automatic",
+    "command": "popup_option",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.count.value.display",
+      "fields.count.value.integer",
+      "fields.selected_index.value.integer",
+      "fields.selected_label.value.display",
+      "fields.selected_label.value.text",
+      "fields.selected_position.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.selected_label.value.display}, {fields.selected_position.value.display} of {fields.count.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.count.value.integer}:{fields.selected_index.value.integer}:{fields.selected_label.value.text}",
+    "variants": [
+      {
+        "id": "singleton",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.selected_label.value.display}"
+      }
+    ],
+    "delivery": "queue_no_repeat",
+    "category": "popup",
+    "provenance": {
+      "author": "speck-0903 (brief-20260903-zclu); selection fields and singleton variant by nub-0904 (brief-20260905-vrc3) per finding-20260905-m1mo",
+      "basis": "the opening announcement names the popup's actual initial selection - selected_position of count, selected_label - because the mod now reads controller.selectedOption after ShowPopup's Reselect instead of assuming option_0 (the live popup 44/45 defect). The template language still has holes only, so the render depends on the fixed selected_* fields every emitted instance carries; the remaining choices reach speech through focus movement. A one-choice page speaks the label alone through the typed singleton variant (voice.variants, guarded on count == 1) rather than 'Option 1 of 1' positional noise or English special-casing in C#. Read-all-options stays undeliverable and is recorded in QUD.md; the explicit read key answers with the page body, not this map. Wording: the entry first, its position after ('get, 3 of 6'), Patrick's call in the fourth smoke (2026-09-09): 'right now you hear it's the first thing before what it is'",
+      "context": "popup choices on entry, queued behind the body",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-yvvk decision item 1: choices are option_0..option_N fields plus a count in one options collection per page"
+        },
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 4: opening narration must use Qud's actual actionable selection; singleton choices speak the label without 1-of-1 positional noise through a typed runtime/map mechanism"
+        }
+      ]
+    }
+  }
+}

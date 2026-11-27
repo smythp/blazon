@@ -1,0 +1,26 @@
+From 447d772af5858734e3b98de6555d514b85820b61 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 14:04:20 -0400
+Subject: [PATCH] GUI: order the party creation test includes
+
+---
+ src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+index dbc4069..91f11c2 100644
+--- a/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+@@ -1,7 +1,7 @@
+-#include "Testing/Unit/UnitTest.h"
+-
+ #include <string>
+ 
++#include "Testing/Unit/UnitTest.h"
++
+ #include "GUI/UI/UIBlazonPartyCreation.h"
+ 
+ UNIT_TEST(UIBlazonPartyCreation, StatSlot) {
+-- 
+2.50.1
+

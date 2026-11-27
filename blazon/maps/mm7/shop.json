@@ -1,0 +1,110 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.shop",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.house",
+    "collection_kind": "mm7.house.state",
+    "subject_kind": "house",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 6, iterate-and-smoke)",
+      "basis": "GUIWindow_House::Update calls one houseDialogManager that draws the proprietor heading, the greeting or response body, and the option labels; the bridge brackets that call and reads the text in draw order, first title is the heading because drawNpcHouseNameAndTitle runs first",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII, screen type SCREEN_HOUSE. One seam covers every business: tavern, temple, bank, town hall, blacksmith, guilds, training, shops, and map transitions",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "Patrick 2026-08-27: I'm on a new screen that doesn't speak, the businesses, this one is a tavern"
+        },
+        {
+          "kind": "evidence",
+          "record": "raw draws session 20260827T221012 screen 13: 'Aaron the Innkeep', 'Rent Room for 3 gold', 'Fill Packs to 6 days for 2 gold', 'Learn Skills', 'Exit Building'; screenshot mm7-tavern-20260828.png"
+        },
+        {
+          "kind": "source-audit",
+          "record": "src/GUI/UI/UIHouses.cpp houseNPCDialogue calls drawNpcHouseNameAndTitle, drawNpcHouseGreetingMessage, drawNpcHouseDialogueOptions, drawNpcHouseDialogueResponse in that order"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "say",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Says",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "the line to speak, composed by the Source from the parts the screen actually has: the heading on the first read of a house, the message when there is one, and the option list. Composing in the Source is a scaffold, the same debt as the bare-string chokepoints, and goes away when the per-kind composers are instrumented",
+          "context": "business screen line",
+          "confirmations": [
+            {
+              "kind": "impetus",
+              "record": "Patrick 2026-08-28: there is a line that says No message options but then you hear the options"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Says",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "the greeting or the response to the selected topic, joined in draw order, No message when the screen shows none",
+          "context": "business screen body",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "drawNpcHouseGreetingMessage and drawNpcHouseDialogueResponse"
+            }
+          ]
+        }
+      },
+      {
+        "key": "options",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Options",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "every drawn title after the heading, comma separated, which is the option list including Exit Building",
+          "context": "business screen options",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "drawNpcHouseDialogueOptions"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "house.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.id",
+      "subject.name",
+      "fields.say.value.display",
+      "fields.say.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.say.value.display}",
+    "semantic_key": "{subject.id}:{fields.say.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "entering a business reads the building, the proprietor, what they say and the options; moving deeper reads only what changed, because the engine puts the heading in the body on the first read of a house and not after",
+      "context": "business screens",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "Patrick 2026-08-27"
+        }
+      ]
+    }
+  }
+}

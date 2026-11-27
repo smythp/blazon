@@ -1,0 +1,453 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/here/1/state",
+     "kind": "qud.here.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "here_instance",
+      "id": "qud/here/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/here/1/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/1"
+      },
+      "origin": "BlazonOrientation notable objects on the player's cell",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/here/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/1"
+      },
+      "origin": "BlazonOrientation composed names",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "chest",
+       "display": "chest"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "here_instance",
+     "id": "qud/here/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/here/2/state",
+     "kind": "qud.here.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "here_instance",
+      "id": "qud/here/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/here/2/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/2"
+      },
+      "origin": "BlazonOrientation notable objects on the player's cell",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/here/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/2"
+      },
+      "origin": "BlazonOrientation composed names",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "bronze dagger, torch",
+       "display": "bronze dagger, torch"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "here_instance",
+     "id": "qud/here/2"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/here/3/state",
+     "kind": "qud.here.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "here_instance",
+      "id": "qud/here/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/here/3/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/3"
+      },
+      "origin": "BlazonOrientation notable objects on the player's cell",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/here/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/3"
+      },
+      "origin": "BlazonOrientation composed names",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "chest",
+       "display": "chest"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "BlazonOrientation",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/here/3/state",
+     "kind": "qud.here.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "here_instance",
+      "id": "qud/here/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/here/3/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/3"
+      },
+      "origin": "BlazonOrientation notable objects on the player's cell",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/here/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "here_instance",
+       "id": "qud/here/3"
+      },
+      "origin": "BlazonOrientation composed names",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update movement watch"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/here/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "chest",
+       "display": "chest"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

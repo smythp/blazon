@@ -1,0 +1,107 @@
+From 9fa84c0347e600b6662ad5d1b202a4a0b70f2f08 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 18:11:17 -0400
+Subject: [PATCH] GUI: speak Close for dialogue messages
+
+Treat a no-topic NPC dialogue as the message window shown on screen, whose sole image-backed action is Close. Preserve localized exit labels for conversations with topics and cover both shapes in the bridge unit tests.
+---
+ src/GUI/UI/Tests/UIBlazon_ut.cpp | 13 +++++++++++++
+ src/GUI/UI/UIBlazon.cpp          | 10 ++++++++++
+ src/GUI/UI/UIBlazon.h            | 12 ++++++++++++
+ src/GUI/UI/UIDialogue.cpp        |  3 ++-
+ 4 files changed, 37 insertions(+), 1 deletion(-)
+
+diff --git a/src/GUI/UI/Tests/UIBlazon_ut.cpp b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+index 57b7a7a..6d4b948 100644
+--- a/src/GUI/UI/Tests/UIBlazon_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazon_ut.cpp
+@@ -1,4 +1,6 @@
+ #include <string>
++#include <utility>
++#include <vector>
+ 
+ #include "Testing/Unit/UnitTest.h"
+ 
+@@ -15,3 +17,14 @@ UNIT_TEST(UIBlazon, ValidUtf8PassesThrough) {
+ 
+     EXPECT_EQ(BlazonBridge::stripFontCodes(utf8), utf8);
+ }
++
++UNIT_TEST(UIBlazon, DialogueMessageHasOnlyClose) {
++    EXPECT_EQ(BlazonBridge::dialogueOptionLabels({}, "Exit"), std::vector<std::string>({"Close"}));
++}
++
++UNIT_TEST(UIBlazon, DialogueConversationEndsWithExit) {
++    std::vector<std::string> topics = {"More Information", "Hire"};
++
++    EXPECT_EQ(BlazonBridge::dialogueOptionLabels(std::move(topics), "Exit"),
++              std::vector<std::string>({"More Information", "Hire", "Exit"}));
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 1d566bc..9cafa79 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -330,6 +330,16 @@ std::string BlazonBridge::stripFontCodes(std::string_view text) {
+     return gameTextToUtf8(start == std::string::npos ? std::string_view() : std::string_view(result).substr(start));
+ }
+ 
++std::vector<std::string> BlazonBridge::dialogueOptionLabels(std::vector<std::string> topics,
++                                                            std::string_view exitLabel) {
++    if (topics.empty()) {
++        topics.push_back(gameTextToUtf8("Close"));
++    } else {
++        topics.push_back(gameTextToUtf8(exitLabel));
++    }
++    return topics;
++}
++
+ void BlazonBridge::observeStatus(std::string_view text) {
+     if (!_enabled)
+         return;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 56aa6ec..337f91c 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -147,6 +147,18 @@ class BlazonBridge {
+      */
+     static std::string stripFontCodes(std::string_view text);
+ 
++    /**
++     * Labels spoken for an NPC dialogue's topic controls and final action.
++     * A dialogue without topics is a message window whose image-backed action
++     * reads "Close", while a conversation retains its localized exit label.
++     *
++     * @param topics                    Topic labels in screen order.
++     * @param exitLabel                 Localized label for leaving a conversation.
++     * @return                          Labels in spoken order, final action last.
++     */
++    static std::vector<std::string> dialogueOptionLabels(std::vector<std::string> topics,
++                                                         std::string_view exitLabel);
++
+  private:
+     BlazonBridge();
+     ~BlazonBridge();
+diff --git a/src/GUI/UI/UIDialogue.cpp b/src/GUI/UI/UIDialogue.cpp
+index 74e05f8..98a4b17 100644
+--- a/src/GUI/UI/UIDialogue.cpp
++++ b/src/GUI/UI/UIDialogue.cpp
+@@ -2,6 +2,7 @@
+ #include "UIDialogue.h"
+ 
+ #include <memory>
++#include <utility>
+ #include <vector>
+ #include <string>
+ 
+@@ -291,7 +292,7 @@ void GUIWindow_Dialogue::Update() {
+             optionLabels.push_back(pButton->label);
+         }
+         if (pBtn_ExitCancel)
+-            optionLabels.push_back(pBtn_ExitCancel->label);
++            optionLabels = BlazonBridge::dialogueOptionLabels(std::move(optionLabels), pBtn_ExitCancel->label);
+         BlazonBridge::instance().observeDialogue(speakingNpcId, NameAndTitle(pNPC), dialogue_string, optionLabels, highlighted);
+     }
+ 
+-- 
+2.50.1
+

@@ -1,0 +1,103 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup",
+    "collection_kind": "qud.popup.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp), kind reconciled by speck-0903 (brief-20260903-zclu)",
+      "basis": "swarm synthesis finding-20260903-0ls1: XRL.UI.Popup is a facade and in modern mode nearly everything reaches Qud.UI.PopupMessage.ShowPopup; the mod observes its settled state after controller reselection, including copied DynamicPopupMessage windows through PopupMessage.SizeContentToWidth, opening one instance per popup and ending it when the popup closes. The kind string is the mod's constant verbatim. Only the conversation page's own PopupID-prefixed window is suppressed; real nested popups emit while the talk lifetime remains live, and popup precedes talk in resync identity order",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs BeginPopup names the collection kind qud.popup.state; BlazonPatches.cs observes PopupMessage after selection settles and suppresses only PopupID values prefixed Conversation:"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-cw3f evidence: repos/qud/decomp/Qud.UI/PopupMessage.cs:721, ShowPopup; line 777 stores the displayed message; lines 781-782 assign controller.menuData and controller.bottomContextOptions; lines 867-872 build the controls and call controller.Reselect(DefaultSelected)"
+        },
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/PopupMessage.cs calls SizeContentToWidth only at the end of ShowPopup, after controller.Reselect and controller.Update; Popup.NewPopupMessageAsync uses a copied PopupMessage in DynamicPopupMessage"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Title",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the popup title, markup stripped. The contract allows an empty title, an empty text value never resolves in a closed view, and the template language has no conditional, so the Voice does not depend on this field: depending on it would silence every untitled popup, the common case. Declared so the view carries the title when one exists and the map survives a later composer without a schema change",
+          "context": "popup title, may be empty on the wire",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:229-233 emits the title text field only when ShowPopup's title is nonempty"
+            },
+            {
+              "kind": "source-audit",
+              "record": "brief-20260903-9jnp contract: qud.popup: fields body and title (title may be empty)"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Popup",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the popup message as ShowPopup received it, markup stripped by the mod; when the stripped message is empty the mod emits the stripped title here instead (common PickOption calls put the prompt in the title with no message), so this field resolves whenever the popup has anything to say",
+          "context": "popup body",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:226-227 emits the body text field from ShowPopup's message"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-cw3f evidence: repos/qud/decomp/Qud.UI/PopupMessage.cs line 777 stores the displayed message"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "popup",
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp)",
+      "basis": "a popup is modal, so it speaks when it opens and again on the read key; the map id sorts after look and before talk so an explicit read prefers a live tooltip, then the popup, then the conversation. Renders the body alone rather than title then body: the title field's provenance names the empty-title hazard, and the bend is recorded in the handoff. Delivery is plain interrupt: an item's action menu opens with the item's own name as its body (the title fallback), the same text as the pick-list row still speaking, and the Speaker's text-only no-repeat rejected that body, so the row ran on and the popup's queued opening option waited behind a list that had already ended. Each popup is its own lifetime, so the Reader has no restatement to suppress on open; the opening option still queues behind the body until a focus move cuts both",
+      "context": "modern popup, delivery per brief-20260903-9jnp",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260903-9jnp deliverable: popup.json automatic on entry, delivery interrupt_no_repeat"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture:qud-mod:20260911T045926:pid593213:randomb6f1b3c8de6d485e:input:2 transactions 726-727 and 743-744: each item-action popup body was rejected speaker_no_repeat against its still-speaking row and its opening option queued behind that row; issue-20260911-1y3o, finding-20260911-9erq replaces the brief's no-repeat delivery with plain interrupt"
+        }
+      ]
+    }
+  }
+}

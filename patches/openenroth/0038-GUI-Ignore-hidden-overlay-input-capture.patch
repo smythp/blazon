@@ -1,0 +1,54 @@
+From 483de4cd316fe7551f604b6a5ca55006ba2e35fa Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 22:50:32 -0400
+Subject: [PATCH] GUI: Ignore hidden overlay input capture
+
+Only honor ImGui capture requests while the debug overlay is enabled. Continue forwarding native events so input state is ready for the next frame.
+---
+ src/GUI/Overlay/OverlayEventHandler.cpp | 6 +++---
+ src/GUI/Overlay/OverlaySystem.cpp       | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/GUI/Overlay/OverlayEventHandler.cpp b/src/GUI/Overlay/OverlayEventHandler.cpp
+index dbf49b8..77821c9 100644
+--- a/src/GUI/Overlay/OverlayEventHandler.cpp
++++ b/src/GUI/Overlay/OverlayEventHandler.cpp
+@@ -20,7 +20,7 @@ bool OverlayEventHandler::keyEvent(PlatformKey key, PlatformModifiers mods, bool
+     if (key == engine->config->keybindings.Console.value() || key == engine->config->gamepad.Console.value())
+         return false; // Pass close console keys to the game to handle.
+ 
+-    return ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureKeyboard;
++    return engine->isOverlayOpen() && ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureKeyboard;
+ }
+ 
+ bool OverlayEventHandler::mousePressEvent(const PlatformMouseEvent *event) {
+@@ -32,11 +32,11 @@ bool OverlayEventHandler::mouseReleaseEvent(const PlatformMouseEvent *event) {
+ }
+ 
+ bool OverlayEventHandler::mouseEvent(PlatformMouseButton button, const Pointi &pos, bool down) {
+-    return ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureMouse;
++    return engine->isOverlayOpen() && ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureMouse;
+ }
+ 
+ bool OverlayEventHandler::wheelEvent(const PlatformWheelEvent *event) {
+-    return ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureMouse;
++    return engine->isOverlayOpen() && ImGui::GetCurrentContext() && ImGui::GetIO().WantCaptureMouse;
+ }
+ 
+ bool OverlayEventHandler::nativeEvent(const PlatformNativeEvent *event) {
+diff --git a/src/GUI/Overlay/OverlaySystem.cpp b/src/GUI/Overlay/OverlaySystem.cpp
+index 5ee080a..2393a38 100644
+--- a/src/GUI/Overlay/OverlaySystem.cpp
++++ b/src/GUI/Overlay/OverlaySystem.cpp
+@@ -40,7 +40,7 @@ void OverlaySystem::removeOverlay(std::string_view name) {
+ }
+ 
+ void OverlaySystem::drawOverlays() {
+-    // Cycle Imgui even if overlays are disabled and we dont draw anything. This allows it to consume input events at the correct time - #1824.
++    // Cycle ImGui while overlays are disabled so queued input is processed on time when they are enabled - #1824.
+     _renderer.beginOverlays();
+     if (_isEnabled) {
+         platform->setCursorShown(true);
+-- 
+2.50.1
+

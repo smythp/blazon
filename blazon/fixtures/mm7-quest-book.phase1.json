@@ -1,0 +1,192 @@
+[
+  {
+    "type": "transaction",
+    "schema": "blazon.semantic-pieces/draft-1",
+    "source_run": "openenroth-mm7:quest-book-test",
+    "sequence": 1,
+    "transaction_id": "openenroth-mm7:quest-book-test:transaction:1",
+    "operations": [
+      {
+        "op": "upsert",
+        "pieces": [
+          {
+            "id": "mm7/book/quest",
+            "kind": "screen",
+            "lifetime": {"kind": "game_session", "id": "openenroth-mm7:quest-book-test"},
+            "origin": "GUIWindow_Book",
+            "authority": "game",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "value": {"type": "text", "text": "Current Quests"}
+          }
+        ]
+      },
+      {
+        "op": "replace",
+        "collection": {
+          "id": "mm7/book/quest/1/page",
+          "kind": "mm7.book.quest.page.state",
+          "complete": true,
+          "subject": "mm7/book/quest",
+          "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"}
+        },
+        "pieces": [
+          {
+            "id": "mm7/book/quest/1/page/field/page",
+            "kind": "field",
+            "key": "page",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book paging state",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/page", "subject": "mm7/book/quest"},
+            "value": {"type": "integer", "integer": 1, "display": "1"}
+          },
+          {
+            "id": "mm7/book/quest/1/page/field/page_count",
+            "kind": "field",
+            "key": "page_count",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book paging state",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/page", "subject": "mm7/book/quest"},
+            "value": {"type": "integer", "integer": 1, "display": "1"}
+          },
+          {
+            "id": "mm7/book/quest/1/page/field/contents",
+            "kind": "field",
+            "key": "contents",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "ordered identity-bearing book members",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/page", "subject": "mm7/book/quest"},
+            "value": {
+              "type": "text",
+              "text": "Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale. Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale.",
+              "display": "Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale. Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale."
+            }
+          },
+          {
+            "id": "mm7/book/quest/1/page/field/quest_bit/75",
+            "kind": "field",
+            "key": "quest_bit/75",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book table member",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/page", "subject": "mm7/book/quest"},
+            "identity": {"kind": "quest_bit", "code": "75"},
+            "value": {
+              "type": "text",
+              "text": "Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale.",
+              "display": "Clean out Castle Harmondale and return to the Butler in the tavern, On the House, in Harmondale."
+            }
+          },
+          {
+            "id": "mm7/book/quest/1/page/field/quest_bit/157",
+            "kind": "field",
+            "key": "quest_bit/157",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book table member",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/page", "subject": "mm7/book/quest"},
+            "identity": {"kind": "quest_bit", "code": "157"},
+            "value": {
+              "type": "text",
+              "text": "Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale.",
+              "display": "Retrieve Davrik's Signet ring from the Bandit Caves in the northeast of Erathia and return it to Davrik Peladium in Harmondale."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "transaction",
+    "schema": "blazon.semantic-pieces/draft-1",
+    "source_run": "openenroth-mm7:quest-book-test",
+    "sequence": 2,
+    "transaction_id": "openenroth-mm7:quest-book-test:transaction:2",
+    "operations": [
+      {
+        "op": "upsert",
+        "pieces": [
+          {
+            "id": "mm7/book/quest",
+            "kind": "screen",
+            "lifetime": {"kind": "game_session", "id": "openenroth-mm7:quest-book-test"},
+            "origin": "GUIWindow_Book",
+            "authority": "game",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "value": {"type": "text", "text": "Current Quests"}
+          }
+        ]
+      },
+      {
+        "op": "replace",
+        "collection": {
+          "id": "mm7/book/quest/1/entry",
+          "kind": "mm7.book.quest.entry.state",
+          "complete": true,
+          "subject": "mm7/book/quest",
+          "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"}
+        },
+        "pieces": [
+          {
+            "id": "mm7/book/quest/1/entry/field/count",
+            "kind": "field",
+            "key": "count",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book table active-member count",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/entry", "subject": "mm7/book/quest"},
+            "value": {"type": "integer", "integer": 2, "display": "2 quests"}
+          },
+          {
+            "id": "mm7/book/quest/1/entry/field/page",
+            "kind": "field",
+            "key": "page",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book paging state",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/entry", "subject": "mm7/book/quest"},
+            "value": {"type": "integer", "integer": 1, "display": "1"}
+          },
+          {
+            "id": "mm7/book/quest/1/entry/field/page_count",
+            "kind": "field",
+            "key": "page_count",
+            "lifetime": {"kind": "book_instance", "id": "mm7/book/quest/1"},
+            "origin": "book paging state",
+            "authority": "game",
+            "authority_scope": "collection",
+            "currency": "current",
+            "provenance": {"source": "OpenEnroth", "build": "d13a8f7+blazon-journal", "hook": "GUIWindow_QuestBook::Update"},
+            "relationships": {"collection": "mm7/book/quest/1/entry", "subject": "mm7/book/quest"},
+            "value": {"type": "integer", "integer": 1, "display": "1"}
+          }
+        ]
+      }
+    ]
+  }
+]

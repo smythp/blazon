@@ -1,0 +1,2929 @@
+[
+ {
+  "type": "heartbeat",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "uptime_seconds": 12,
+  "frame": 720,
+  "screen": "WorldCreationProgress",
+  "transactions_sent": 0,
+  "raw_draws_sent": 0,
+  "inputs_sent": 0
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Hardening reality",
+       "display": "Hardening reality"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Hardening reality",
+       "display": "Hardening reality"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Planting shrubs",
+       "display": "Planting shrubs"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Initializing systems",
+       "display": "Initializing systems"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Planting shrubs",
+       "display": "Planting shrubs"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 40,
+       "display": "40"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.NextStep"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating rivers",
+       "display": "Generating rivers"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating rivers",
+       "display": "Generating rivers"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 40,
+       "display": "40"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating rivers",
+       "display": "Generating rivers"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating rivers",
+       "display": "Generating rivers"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 40,
+       "display": "40"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 7,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:7",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating canyons",
+       "display": "Generating canyons"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating canyons",
+       "display": "Generating canyons"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 40,
+       "display": "40"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 8,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:8",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.WorldCreationProgress",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/progress/state",
+     "kind": "qud.world-generation.progress.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/announcement_step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating canyons",
+       "display": "Generating canyons"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/announcement_has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "announcement_has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/progress/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/world-generation/1/state",
+     "kind": "qud.world-generation.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "world_generation_instance",
+      "id": "qud/world-generation/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/world-generation/1/field/step",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating worlds",
+       "display": "Generating worlds"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.StepText, or Text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Generating canyons",
+       "display": "Generating canyons"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/has_detail",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "whether StepEntry.StepText is meaningful",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "has_detail",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.CurrentStep + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/step_count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "step_count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.CurrentStep",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/progress_total",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "WorldCreationProgress StepEntry.MaxSteps",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "progress_total",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 40,
+       "display": "40"
+      }
+     },
+     {
+      "id": "qud/world-generation/1/field/quote",
+      "kind": "field",
+      "lifetime": {
+       "kind": "world_generation_instance",
+       "id": "qud/world-generation/1"
+      },
+      "origin": "visible WorldGenerationScreen quote and attribution, or WorldCreationProgress.Page.Lines",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.WorldCreationProgress.StepProgress"
+      },
+      "key": "quote",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/world-generation/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud",
+       "display": "Live and drink, friend.\nThe water ritual binds us.\nA proverb of Qud"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 9,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:9",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "world_generation_instance",
+     "id": "qud/world-generation/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:2"
+ }
+]

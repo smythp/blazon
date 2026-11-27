@@ -1,0 +1,33 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.situation-stage",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.situation.stage",
+    "collection_kind": "cultist.situation.stage",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist source",
+      "basis": "One visible live situation executed a recipe and synchronously committed a different positive-duration Ongoing recipe through StartRecipe.",
+      "context": "Cultist 2026.1.g.2; exact actual-assembly hook; native smoke pending.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/EventObservation.cs and PatchRegistry.cs"}]
+    },
+    "fields": [
+      {"key": "stage_label", "value_type": "text", "source_label": false, "supplied_label": "Stage", "provenance": {"author": "Cultist Simulator", "basis": "Cleaned localized StartLabel (or Label for the dot sentinel) of the selected committed timed Recipe after StartRecipe returns.", "context": "linked situation stage", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndStage"}]}}
+    ]
+  },
+  "voice": {
+    "id": "situation.stage.event",
+    "trigger": "automatic",
+    "command": "situation_stage_started",
+    "dependencies": ["collection.lifetime", "fields.stage_label.value.display"],
+    "bounded_iterations": {},
+    "render": "{fields.stage_label.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "provenance": {"author": "Blazon Cultist source", "basis": "Queued independent occurrence; F12 republishes the same typed fact with a new lifetime.", "context": "event production and bounded review history", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

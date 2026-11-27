@@ -1,0 +1,1019 @@
+[
+ {
+  "type": "heartbeat",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "uptime_seconds": 12,
+  "frame": 720,
+  "screen": "JournalStatusScreen",
+  "transactions_sent": 0,
+  "raw_draws_sent": 0,
+  "inputs_sent": 0
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Framework.FrameworkScroller",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/ui-list/1/state",
+     "kind": "qud.ui-list.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "ui_list_instance",
+      "id": "qud/ui-list/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/ui-list/1/field/role",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "BlazonLists surface role",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "role",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "journal",
+       "display": "journal"
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/heading",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "BlazonLists surface heading",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "heading",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Journal, Locations",
+       "display": "Journal, Locations"
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/selected_index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/selected_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/selected_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     },
+     {
+      "id": "qud/ui-list/1/field/option_0",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/1"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "option_0",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "ui_list_instance",
+     "id": "qud/ui-list/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Framework.FrameworkScroller",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/ui-list/2/state",
+     "kind": "qud.ui-list.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "ui_list_instance",
+      "id": "qud/ui-list/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/ui-list/2/field/role",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "BlazonLists surface role",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "role",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "journal",
+       "display": "journal"
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/heading",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "BlazonLists surface heading",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "heading",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Journal, Gossip and Lore",
+       "display": "Journal, Gossip and Lore"
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/selected_index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/selected_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/selected_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     },
+     {
+      "id": "qud/ui-list/2/field/option_0",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/2"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "option_0",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "ui_list_instance",
+     "id": "qud/ui-list/2"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Framework.FrameworkScroller",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/ui-list/3/state",
+     "kind": "qud.ui-list.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "ui_list_instance",
+      "id": "qud/ui-list/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/ui-list/3/field/role",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "BlazonLists surface role",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "role",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "journal",
+       "display": "journal"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/heading",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "BlazonLists surface heading",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "heading",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Journal, Village Histories",
+       "display": "Journal, Village Histories"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/option_0",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "option_0",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Framework.FrameworkScroller",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/ui-list/3/state",
+     "kind": "qud.ui-list.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "ui_list_instance",
+      "id": "qud/ui-list/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/ui-list/3/field/role",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "BlazonLists surface role",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "role",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "journal",
+       "display": "journal"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/heading",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "BlazonLists surface heading",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "heading",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Journal, Village Histories",
+       "display": "Journal, Village Histories"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/count",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "count",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_index",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_index",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_position",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_position",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/selected_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "selected_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     },
+     {
+      "id": "qud/ui-list/3/field/option_0",
+      "kind": "field",
+      "lifetime": {
+       "kind": "ui_list_instance",
+       "id": "qud/ui-list/3"
+      },
+      "origin": "FrameworkScroller.scrollContext.data via typed adapters",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Framework.FrameworkScroller.UpdateSelection"
+      },
+      "key": "option_0",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/ui-list/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "No entries found.",
+       "display": "No entries found."
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 7,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:7",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "ui_list_instance",
+     "id": "qud/ui-list/3"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,321 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.tip-quest",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.quest",
+    "collection_kind": "qud.quest.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-153e)",
+      "basis": "the highlighted Quests-tab row in place of its description: where the quest came from, which QuestsLine draws after Quest Giver: and QuestsStatusScreen pins on its map, kept apart from the quest's steps grouped by typed status. The quest has no destination of its own; only its steps' text names places",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260917-153e, capture input 48: Quest Giver: <unknown> / subterranean salt marsh... spoken as bare trailing phrases of the row label"
+        },
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/QuestsLine.cs:154-183 setData; Qud.UI/QuestsStatusScreen.cs:68-168; XRL.UI/QuestLog.cs:12-74 GetLinesForQuest; tools/qud/mod/blazon/BlazonSheetText.cs BlazonQuestText.Compose"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "title",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Quest",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "Quest.DisplayName with markup stripped; the row label already speaks it, so the Voice does not repeat it",
+          "context": "quest row",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestsLine.cs:182"
+            }
+          ]
+        }
+      },
+      {
+        "key": "giver",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Quest giver",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "Quest.QuestGiverName as QuestsLine draws it, its <unknown> placeholder included, so a missing giver is heard as the tab shows it",
+          "context": "quest origin",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestsLine.cs:183"
+            }
+          ]
+        }
+      },
+      {
+        "key": "giver_known",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Giver known",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "1 when QuestGiverName is set and not blank once stripped, 0 when the placeholder stands in",
+          "context": "quest origin",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonQuestText.Compose"
+            }
+          ]
+        }
+      },
+      {
+        "key": "location",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Given at",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "Quest.QuestGiverLocationName as QuestsLine draws it, the place the quest was given and the Quests map pins through QuestGiverLocationZoneID; never a destination",
+          "context": "quest origin",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestsLine.cs:183; QuestsStatusScreen.cs:85-96, :126-157"
+            }
+          ]
+        }
+      },
+      {
+        "key": "location_known",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Place known",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "1 when QuestGiverLocationName is set and not blank once stripped",
+          "context": "quest origin",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonQuestText.Compose"
+            }
+          ]
+        }
+      },
+      {
+        "key": "expanded",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Expanded",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "QuestsLineData.expanded; a collapsed row hides its steps",
+          "context": "quest row",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestsLine.cs:176-181"
+            }
+          ]
+        }
+      },
+      {
+        "key": "form",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Shape",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "which groups are present: 0 origin only (collapsed, or no visible step), 1 open objectives, 2 open and completed, 3 completed only, 4 a failed step (every group with its count); precomputed because the template language has no conditional",
+          "context": "quest row",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonQuestText.Form* constants"
+            }
+          ]
+        }
+      },
+      {
+        "key": "objectives",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Objectives",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "the open steps in display order, each name (with the game's Optional: prefix) then its text, joined as sentences, then the game's level-bonus lines; a single space when there are none",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestLog.cs:20-72"
+            }
+          ]
+        }
+      },
+      {
+        "key": "objective_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Open objectives",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "visible steps neither finished nor failed",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestStep Finished and Failed flags"
+            }
+          ]
+        }
+      },
+      {
+        "key": "completed",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Completed",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "the finished steps, each name then its text unless the step collapses once finished, as QuestLog draws them behind their check mark; a single space when there are none",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestLog.cs:32-35, :57"
+            }
+          ]
+        }
+      },
+      {
+        "key": "completed_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Completed objectives",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "visible finished steps that did not fail",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestStep.Finished"
+            }
+          ]
+        }
+      },
+      {
+        "key": "failed",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Failed",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "the failed steps, which QuestLog marks before testing Finished; a single space when there are none",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestLog.cs:28-31"
+            }
+          ]
+        }
+      },
+      {
+        "key": "failed_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Failed objectives",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-153e)",
+          "basis": "visible failed steps",
+          "context": "quest progress",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "QuestStep.Failed"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "quest.origin-and-objectives",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.giver.value.display",
+      "fields.giver.value.text",
+      "fields.location.value.display",
+      "fields.location.value.text",
+      "fields.form.value.integer",
+      "fields.objectives.value.display",
+      "fields.objectives.value.text",
+      "fields.objective_count.value.display",
+      "fields.completed.value.display",
+      "fields.completed.value.text",
+      "fields.completed_count.value.display",
+      "fields.failed.value.display",
+      "fields.failed.value.text",
+      "fields.failed_count.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "Quest giver: {fields.giver.value.display}. Given at: {fields.location.value.display}. Open objectives, {fields.objective_count.value.display}: {fields.objectives.value.display} Completed objectives, {fields.completed_count.value.display}: {fields.completed.value.display} Failed objectives, {fields.failed_count.value.display}: {fields.failed.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.form.value.integer}:{fields.giver.value.text}:{fields.location.value.text}:{fields.objectives.value.text}:{fields.completed.value.text}:{fields.failed.value.text}",
+    "variants": [
+      {
+        "id": "origin-only",
+        "when": {
+          "path": "fields.form.value.integer",
+          "equals": 0
+        },
+        "render": "Quest giver: {fields.giver.value.display}. Given at: {fields.location.value.display}."
+      },
+      {
+        "id": "objectives",
+        "when": {
+          "path": "fields.form.value.integer",
+          "equals": 1
+        },
+        "render": "Quest giver: {fields.giver.value.display}. Given at: {fields.location.value.display}. Objectives: {fields.objectives.value.display}"
+      },
+      {
+        "id": "objectives-and-completed",
+        "when": {
+          "path": "fields.form.value.integer",
+          "equals": 2
+        },
+        "render": "Quest giver: {fields.giver.value.display}. Given at: {fields.location.value.display}. Objectives: {fields.objectives.value.display} Completed: {fields.completed.value.display}"
+      },
+      {
+        "id": "completed-only",
+        "when": {
+          "path": "fields.form.value.integer",
+          "equals": 3
+        },
+        "render": "Quest giver: {fields.giver.value.display}. Given at: {fields.location.value.display}. Completed: {fields.completed.value.display}"
+      }
+    ],
+    "delivery": "queue_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-153e)",
+      "basis": "the row label speaks the quest's title and collapsed state; this queues behind it with the origin labelled as such (the capture's bare trailing place read as where to go) and the steps grouped as objectives, completed and, rarely, failed. It takes the description's place and its read-key rank: the identity sorts just before qud.en.tip, after popup, talk and terminal, before tutorial and the ui-* maps",
+      "context": "Quests tab row origin and progress",
+      "confirmations": [
+        {
+          "kind": "live-capture",
+          "record": "issue-20260917-153e"
+        }
+      ]
+    }
+  }
+}

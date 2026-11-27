@@ -1,0 +1,84 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.underfoot",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.underfoot",
+    "collection_kind": "qud.here.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), Patrick's navigation decision of 2026-09-08",
+      "basis": "the notable objects on the square the player just stepped onto, by the game's own pass-by rule (Physics.SkipInPassingBy); one instance per step, ended by a step onto an empty square. Kind string is the mod's constant verbatim; the map id sorts after the coach mark and the lists so the read key reaches it only when nothing else is live",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08: 'You pass by a chest.' was the only movement feedback; Patrick: say the name of the thing, not you pass by"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Underfoot",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), Patrick's navigation decision of 2026-09-08",
+          "basis": "the objects' display names, markup stripped, comma-separated in cell order (BlazonOrientation.ComposeHereBody, mirrored as compose_here_body)",
+          "context": "underfoot names",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonOrientation.cs AnnounceHere"
+            }
+          ]
+        }
+      },
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Count",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), Patrick's navigation decision of 2026-09-08",
+          "basis": "how many names the body carries; evidence, not narrated",
+          "context": "underfoot count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonOrientation.cs AnnounceHere"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "underfoot.step",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "supplant",
+    "category": "position",
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), Patrick's navigation decision of 2026-09-08; delivery supplant by snag-0909, Patrick's call in the fourth smoke (2026-09-09)",
+      "basis": "each step's names replace the previous step's, queued or mid-speech (supplant is scoped to this category), and wait behind whatever else is queued: an interrupt here would flush the combat lines a step lands beside (Fell round 2), a plain queue stacked four names in a row in the fourth smoke. A step onto an empty square ends the live instance, so a name whose square was left before it was spoken records superseded and stays silent. Plain supplant, not a no_repeat variant, because two chests in a row are two announcements. The relayed 'You pass by' log line is dropped mod-side so the two never double up",
+      "context": "movement",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08 navigation discussion: blocking feedback stays as the game's messages for now"
+        }
+      ]
+    }
+  }
+}

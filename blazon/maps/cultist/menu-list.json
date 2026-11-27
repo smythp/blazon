@@ -1,0 +1,320 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.menu-list",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.menu.list",
+    "collection_kind": "cultist.menu.list",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist menu prototype",
+      "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "count",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_0",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_1",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_1",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_2",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_2",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_3",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_3",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_4",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_4",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_5",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_5",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_6",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_6",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_7",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_7",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_8",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_8",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_9",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "option_9",
+        "provenance": {
+          "author": "Blazon Cultist menu prototype",
+          "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+          "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "menu.list",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.count.value.integer",
+      "fields.option_0.value.display",
+      "fields.option_1.value.display",
+      "fields.option_2.value.display",
+      "fields.option_3.value.display",
+      "fields.option_4.value.display",
+      "fields.option_5.value.display",
+      "fields.option_6.value.display",
+      "fields.option_7.value.display",
+      "fields.option_8.value.display",
+      "fields.option_9.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}. {fields.option_5.value.display}. {fields.option_6.value.display}. {fields.option_7.value.display}. {fields.option_8.value.display}. {fields.option_9.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist menu prototype",
+      "basis": "Visible controller-owned buttons with verified persistent action and exact visible TMP child label; bounded main-menu observation. Automatic occurrence is retired and cannot answer read_collection.",
+      "context": "Cultist 2026.1.g.2; actual-reference and private pipeline checks; native menu speech pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/MenuObservation.cs; tools/cultist/tests/integration.py; MenuScreenController.cs"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "count-1",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 1
+        },
+        "render": "Main menu. {fields.option_0.value.display}."
+      },
+      {
+        "id": "count-2",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 2
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}."
+      },
+      {
+        "id": "count-3",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 3
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}."
+      },
+      {
+        "id": "count-4",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 4
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}."
+      },
+      {
+        "id": "count-5",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 5
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}."
+      },
+      {
+        "id": "count-6",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 6
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}. {fields.option_5.value.display}."
+      },
+      {
+        "id": "count-7",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 7
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}. {fields.option_5.value.display}. {fields.option_6.value.display}."
+      },
+      {
+        "id": "count-8",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 8
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}. {fields.option_5.value.display}. {fields.option_6.value.display}. {fields.option_7.value.display}."
+      },
+      {
+        "id": "count-9",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 9
+        },
+        "render": "Main menu. {fields.option_0.value.display}. {fields.option_1.value.display}. {fields.option_2.value.display}. {fields.option_3.value.display}. {fields.option_4.value.display}. {fields.option_5.value.display}. {fields.option_6.value.display}. {fields.option_7.value.display}. {fields.option_8.value.display}."
+      }
+    ]
+  }
+}

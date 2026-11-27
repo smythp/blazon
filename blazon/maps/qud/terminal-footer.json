@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.terminal-footer",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.terminal-footer",
+    "collection_kind": "qud.terminal.footer.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "the cybernetics terminal footer/status text when present, in the same terminal_instance lifetime as the page body and options",
+      "context": "CyberneticsTerminalScreen footer",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/XRL.UI/CyberneticsScreen.cs BeforeRender writes Credits, License Tier and Points Used into footerText"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Status",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "CyberneticsTerminalScreen.FooterText after the current TerminalScreen.BeforeRender call, markup stripped by the mod",
+          "context": "terminal footer/status",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.Show sets footerTextSkin from FooterText after BeforeRender"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "terminal.footer",
+    "trigger": "automatic",
+    "command": "terminal_footer",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "queue_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "footer/status should be heard after the page opens without making body reads depend on a footer that generic terminal screens may not have",
+      "context": "terminal status announcement",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs emits qud.terminal.footer.state only when FooterText strips nonempty"
+        }
+      ]
+    }
+  }
+}

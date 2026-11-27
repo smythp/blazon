@@ -1,0 +1,349 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.ui-list",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.ui-list",
+    "collection_kind": "qud.ui-list.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "one semantic list collection for every surface the mod's typed reconciler admits: ordinary FrameworkScrollers (the main menu's two, PickGameObject's item scroller and, while it holds focus, its hotkey bar, SaveManagement's save list, an Options combo's value list, the common EmbarkBuilder list modules, the character sheet's tabs, and AbilityManagerScreen's left-side ability list), the flattened mutations/cybernetics CategoryMenusScroller trees, and the character builder's attributes scroller. Exactly one list is live at a time - the store keeps a single live collection per kind - so activating another logical list, a content rebuild, or a category collapse ends the old lifetime and begins a new one; focus movement inside the same list travels on qud.ui-focus.state. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonLists.cs reconciler: admitted scrollers, content fingerprint, end-then-begin on rebuild"
+        },
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/XRL.UI.Framework/FrameworkScroller.cs Update() settles activation and selection changes into UpdateSelection, the mod's observation point"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "role",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Role",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "a stable machine token naming the surface family: main-menu, pick-item, pick-actions, embark-module, embark-mutations, embark-cybernetics, embark-attributes, embark-buttons, embark-actions, embark-steps, inventory, equipment, options, option-categories, option-values, keybinds, keybind-categories, trade-trader, trade-player, saves, attributes-primary, attributes-secondary, attributes-resistances, mutations, effects, skills, tinkering, quests, reputation, journal, message-log, or abilities. Travels for capture and later composers; the Voice renders the heading instead",
+          "context": "list role",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs assigns the role per admitted surface"
+            }
+          ]
+        }
+      },
+      {
+        "key": "heading",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Heading",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the human heading the opening announcement speaks: a typed surface name, an Embark window descriptor's title/name, an OptionsComboBoxRow title, or PickGameObjectScreen.showScreen's caller-supplied Title. SaveManagement carries no title member, so its role uses the stable Saved games heading; AbilityManagerScreen uses its stable Abilities window heading. Journal appends the category selected in its FilterBar.enabledCategories, which is updated before the list rebuild. Always nonempty for an emitted list",
+          "context": "list heading",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.CharacterBuilds/EmbarkBuilderModuleWindowDescriptor.cs carries title and name; tools/qud/mod/blazon/BlazonLists.cs falls back from title to name to the surface constant"
+            },
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.UI.Framework/FilterBar.cs CategoryLeft/Right changes enabledCategories before filtersUpdated; BlazonLists.JournalHeading reads that selected category"
+            }
+          ]
+        }
+      },
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Entries",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "how many semantic entries the list carries, including contextual category headings in a flattened mutations/cybernetics tree; always present and at least 1 because the mod does not emit an empty list (the protocol forbids empty replace pieces)",
+          "context": "list entry count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs BeginUiList gates emission on a nonempty label list"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected index",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the actual selected position at emission, 0-based in the same index space as option_N - ordinarily scrollContext.selectedPosition; for a flattened CategoryMenusScroller, the active category child's position translated past preceding category headings and rows. It is authoritative and never assumed to be entry 0",
+          "context": "list initial selection index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.UI.Framework/FrameworkScroller.cs selectedPosition mirrors scrollContext.selectedPosition on settled updates"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_position",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected position",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "selected_index plus one: the 1-based position the render speaks, precomputed by the mod because the template language has holes only and cannot add",
+          "context": "list initial selection position",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs OptionFields emits selected_position = selected_index + 1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Selected entry",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "the label of the actually selected entry, markup stripped; always present when the collection exists, so the Voice can depend on it",
+          "context": "list initial selection label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs OptionFields emits selected_label from options[selected_index]"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 1",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 1's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 0 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 1",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_1",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 2",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 2's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 1 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 2",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_2",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 3",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 3's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 2 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 3",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_3",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 4",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 4's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 3 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 4",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_4",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 5",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 5's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 4 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 5",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_5",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 6",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 6's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 5 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 6",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_6",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 7",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 7's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 6 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 7",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_7",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 8",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 8's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 7 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 8",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_8",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 9",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 9's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 8 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 9",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_9",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry 10",
+        "provenance": {
+          "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+          "basis": "entry 10's label, resolved by a typed adapter (including MainMenuOptionData.Text, ChoiceWithColorIcon.Title, StartingLocationData.Name, CategoryMenuData/PrefixMenuOption tree rows, AttributeDataElement value/cost, and PickGameObjectLine category/DisplayName logic) and markup-stripped by the mod; present only when the list has more than 9 entries. Ten are declared so the closed view carries a whole ordinary screen for capture and later composers; a longer list's remaining entries still travel on the wire",
+          "context": "list entry 10",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLists.cs typed label resolution; rendered UITextSkin text is never label authority"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "ui-list.open",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.count.value.display",
+      "fields.count.value.integer",
+      "fields.heading.value.display",
+      "fields.selected_index.value.integer",
+      "fields.selected_label.value.display",
+      "fields.selected_label.value.text",
+      "fields.selected_position.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.heading.value.display}. {fields.selected_label.value.display}, {fields.selected_position.value.display} of {fields.count.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.count.value.integer}:{fields.selected_index.value.integer}:{fields.selected_label.value.text}",
+    "variants": [
+      {
+        "id": "singleton",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.heading.value.display}. {fields.selected_label.value.display}"
+      }
+    ],
+    "delivery": "interrupt",
+    "category": "menu",
+    "provenance": {
+      "author": "nub-0904 (brief-20260905-vrc3), from the Sol mapping synthesis finding-20260905-m1mo",
+      "basis": "opening a semantic list announces its heading and the true initial selection in one utterance; the remaining entries reach speech through focus movement on qud.ui-focus.state, because the template language renders through a fixed dependency manifest (count and the selected_* fields are what every instance carries). A rebuild is a new lifetime and announces again - a PickGameObject sort or category collapse genuinely re-presents the list. A one-entry list speaks heading and label without positional noise through the typed singleton variant. Wording: the entry first, its position after ('get, 3 of 6'), Patrick's call in the fourth smoke (2026-09-09): 'right now you hear it's the first thing before what it is'. Delivery is plain interrupt: every list the mod begins is a new lifetime, and the semantic key carries that lifetime, so the Reader has no restatement to suppress, while an identical list begun again - re-entering the pickup item list from its hotkey bar, returning from an item's actions - must still cut what is speaking. The Speaker's text-only no-repeat rejected exactly that re-entry while the first announcement still played",
+      "context": "list open / rebuild announcement",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 3: emit title/role, ordered actionable labels, true initial selection, and change-only focus with stable identities"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture:qud-mod:20260911T045926:pid593213:randomb6f1b3c8de6d485e:input:2 transactions 748-752: list 346, identical to list 345, was rejected speaker_no_repeat at 750 while 748 still spoke; issue-20260911-1y3o, finding-20260911-9erq adopts plain interrupt for the Qud browsing maps"
+        }
+      ]
+    }
+  }
+}

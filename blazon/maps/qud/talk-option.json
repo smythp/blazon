@@ -1,0 +1,353 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.talk-option",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.talk-option",
+    "collection_kind": "qud.talk.option.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+      "basis": "one options collection per conversation page, not one instance per choice, for the same displacement reason as the popup options. The choices are Popup.ShowConversation's final Options after ConversationUI.Render calls Choice.GetDisplayText(true); the window's bottom buttons (Look, Trade, End) are not conversation choices and are not in this collection, which is why the talk focus reports index -1 on them. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs BeginTalkPage emits one qud.talk.option.state collection when the page has choices; BlazonPatches.cs strips each string in Popup.ShowConversation's Options argument"
+        },
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/XRL.UI/ConversationUI.cs:517-521 - Render converts CurrentChoices with GetDisplayText(true), then passes that list to Popup.ShowConversation"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Choices",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "how many choices the page carries; always present and at least 1, because the mod does not emit an options collection with zero choices (the protocol forbids empty replace pieces). The one field a fixed Voice dependency manifest can always anchor on",
+          "context": "conversation choice count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:706-708 OptionFields emits count first, as an integer field"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:403 gates emission on options.Count > 0"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 1",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 1's label, markup stripped by the mod; present only when the page has more than 0 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 1",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_1",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 2",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 2's label, markup stripped by the mod; present only when the page has more than 1 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 2",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_2",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 3",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 3's label, markup stripped by the mod; present only when the page has more than 2 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 3",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_3",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 4",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 4's label, markup stripped by the mod; present only when the page has more than 3 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 4",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_4",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 5",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 5's label, markup stripped by the mod; present only when the page has more than 4 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 5",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_5",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 6",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 6's label, markup stripped by the mod; present only when the page has more than 5 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 6",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_6",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 7",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 7's label, markup stripped by the mod; present only when the page has more than 6 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 7",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_7",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 8",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 8's label, markup stripped by the mod; present only when the page has more than 7 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 8",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_8",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 9",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 9's label, markup stripped by the mod; present only when the page has more than 8 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 9",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_9",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Choice 10",
+        "provenance": {
+          "author": "speck-0903 (brief-20260903-zclu), converting percival-0903's per-choice maps per finding-20260903-yvvk",
+          "basis": "choice 10's label, markup stripped by the mod; present only when the page has more than 9 choices. Ten are declared so the closed view carries a whole ordinary page for capture and later composers; a longer page's remaining choices still travel on the wire and are retained as raw evidence, just not closed into this view",
+          "context": "conversation choice 10",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:711-713 OptionFields emits option_0..option_N text fields in order"
+            },
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs strips each final Popup.ShowConversation Options string in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "first_is_ellipsis",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "First is ellipsis",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "the first stripped choice is exactly ASCII ... or Unicode ellipsis; emitted as 1 or 0, without changing the original label",
+          "context": "conversation choice punctuation",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge BeginTalkPage/UpdateTalkFocus and BlazonMarkup.IsEllipsisLabel; issue-20260917-c5hd"
+            }
+          ]
+        }
+      },
+      {
+        "key": "sole_is_ellipsis",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Sole is ellipsis",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "the only choice is exactly ASCII ... or Unicode ellipsis; emitted as 1 or 0, without changing the original label",
+          "context": "conversation choice punctuation",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge BeginTalkPage/UpdateTalkFocus and BlazonMarkup.IsEllipsisLabel; issue-20260917-c5hd"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "talk.option",
+    "trigger": "automatic",
+    "command": "talk_option",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.count.value.display",
+      "fields.count.value.integer",
+      "fields.option_0.value.display",
+      "fields.option_0.value.text",
+      "fields.first_is_ellipsis.value.integer",
+      "fields.sole_is_ellipsis.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.option_0.value.display}, 1 of {fields.count.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.count.value.integer}:{fields.option_0.value.text}",
+    "variants": [
+      {
+        "id": "sole-ellipsis",
+        "when": {
+          "path": "fields.sole_is_ellipsis.value.integer",
+          "equals": 1
+        },
+        "render": "Ellipsis"
+      },
+      {
+        "id": "first-ellipsis",
+        "when": {
+          "path": "fields.first_is_ellipsis.value.integer",
+          "equals": 1
+        },
+        "render": "Ellipsis, 1 of {fields.count.value.display}"
+      },
+      {
+        "id": "singleton",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.option_0.value.display}"
+      }
+    ],
+    "delivery": "queue_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "speck-0903 (brief-20260903-zclu); singleton variant by nub-0904 (brief-20260905-vrc3) per finding-20260905-m1mo",
+      "basis": "the decision asks for all options rendered through bounded_iterations on the read command. The map language does not allow it: the template grammar (grammar/template.ebnf) has holes only, no iteration or conditional; voice.bounded_iterations is parsed by the loader (blazon/map_loader.py:255-266) and consumed by nothing at render time; and every declared dependency must resolve for the Voice to answer at all (blazon/reader.py CapabilityView), so a render naming option_N would silence every page with fewer choices. The closest construct the language allows is a fixed dependency set every emitted instance carries - count and option_0 - so one queued utterance per page announces the count and the first choice, and the remaining choices reach speech through focus movement, which speaks each newly highlighted choice. Read-all-options stays undeliverable and is recorded in QUD.md; the explicit read key answers with the page body, not this map. A one-choice page speaks the label alone through the typed singleton variant (voice.variants, guarded on count == 1) instead of 'Choice 1 of 1' positional noise. Wording: the entry first, its position after ('get, 3 of 6'), Patrick's call in the fourth smoke (2026-09-09): 'right now you hear it's the first thing before what it is'. An ellipsis-only label is spoken as Ellipsis using the typed punctuation flags: capture input 37 at 2026-09-17T01:38:19Z and issue-20260917-c5hd show literal dots completing silently in espeak-ng. Prose containing ellipses keeps its original wording.",
+      "context": "conversation choices on entry, queued behind the page",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-yvvk decision item 1: choices are option_0..option_N fields plus a count in one options collection per page"
+        },
+        {
+          "kind": "source-audit",
+          "record": "brief-20260905-vrc3 item 4: singleton choices speak the label without 1-of-1 positional noise through a typed runtime/map mechanism"
+        }
+      ]
+    }
+  }
+}

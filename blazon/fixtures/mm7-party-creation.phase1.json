@@ -1,0 +1,81 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "openenroth-mm7:party-creation-test",
+  "sequence": 1,
+  "transaction_id": "openenroth-mm7:party-creation-test:transaction:1",
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "mm7/party-creation/slot/1",
+          "kind": "character",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:party-creation-test"},
+          "origin": "Party::pCharacters",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"},
+          "value": {"type": "text", "text": "Zoltan"}
+        },
+        {
+          "id": "mm7/party-creation",
+          "kind": "screen",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:party-creation-test"},
+          "origin": "GUIWindow_PartyCreation",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"},
+          "value": {"type": "text", "text": "Create Party"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/party-creation/1/character",
+        "kind": "mm7.party_creation.character.state",
+        "complete": true,
+        "subject": "mm7/party-creation/slot/1",
+        "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}
+      },
+      "pieces": [
+        {"id": "mm7/party-creation/1/field/race", "kind": "field", "key": "race", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetRaceName", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "value": {"type": "text", "text": "Goblin", "display": "Goblin"}},
+        {"id": "mm7/party-creation/1/field/class", "kind": "field", "key": "class", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Localization::className", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "value": {"type": "text", "text": "Knight", "display": "Knight"}},
+        {"id": "mm7/party-creation/1/field/might", "kind": "field", "key": "might", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualMight", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Might", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 30, "display": "30"}},
+        {"id": "mm7/party-creation/1/field/intellect", "kind": "field", "key": "intellect", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualIntelligence", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Intellect", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 5, "display": "5"}},
+        {"id": "mm7/party-creation/1/field/personality", "kind": "field", "key": "personality", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualPersonality", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Personality", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 5, "display": "5"}},
+        {"id": "mm7/party-creation/1/field/endurance", "kind": "field", "key": "endurance", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualEndurance", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Endurance", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 15, "display": "15"}},
+        {"id": "mm7/party-creation/1/field/accuracy", "kind": "field", "key": "accuracy", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualAccuracy", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Accuracy", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 15, "display": "15"}},
+        {"id": "mm7/party-creation/1/field/speed", "kind": "field", "key": "speed", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualSpeed", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Speed", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 14, "display": "14"}},
+        {"id": "mm7/party-creation/1/field/luck", "kind": "field", "key": "luck", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetActualLuck", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "label": {"text": "Luck", "origin": "runtime_resource"}, "value": {"type": "integer", "integer": 7, "display": "7"}},
+        {"id": "mm7/party-creation/1/field/skills", "kind": "field", "key": "skills", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetSkillIdxByOrder", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "value": {"type": "text", "text": "Sword, Leather, Bow, Armsmaster", "display": "Sword, Leather, Bow, Armsmaster"}},
+        {"id": "mm7/party-creation/1/field/bonus", "kind": "field", "key": "bonus", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "CharacterCreation_GetUnspentAttributePointCount", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/character", "subject": "mm7/party-creation/slot/1"}, "value": {"type": "integer", "integer": 0, "display": "0"}}
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {"id": "mm7/party-creation/1/entry", "kind": "mm7.party_creation.entry.state", "complete": true, "subject": "mm7/party-creation", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}},
+      "pieces": [
+        {"id": "mm7/party-creation/1/field/entry_slot", "kind": "field", "key": "entry_slot", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "GUIWindow::pCurrentPosActiveItem", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/entry", "subject": "mm7/party-creation"}, "value": {"type": "integer", "integer": 1, "display": "1"}},
+        {"id": "mm7/party-creation/1/field/entry_name", "kind": "field", "key": "entry_name", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::name", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/entry", "subject": "mm7/party-creation"}, "value": {"type": "text", "text": "Zoltan", "display": "Zoltan"}},
+        {"id": "mm7/party-creation/1/field/entry_race", "kind": "field", "key": "entry_race", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Character::GetRaceName", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/entry", "subject": "mm7/party-creation"}, "value": {"type": "text", "text": "Goblin", "display": "Goblin"}},
+        {"id": "mm7/party-creation/1/field/entry_class", "kind": "field", "key": "entry_class", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "Localization::className", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/entry", "subject": "mm7/party-creation"}, "value": {"type": "text", "text": "Knight", "display": "Knight"}}
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {"id": "mm7/party-creation/focus/2/state", "kind": "mm7.party_creation.focus.state", "complete": true, "subject": "mm7/party-creation", "lifetime": {"kind": "party_creation_focus_instance", "id": "mm7/party-creation/focus/2"}},
+      "pieces": [
+        {"id": "mm7/party-creation/focus/2/field/focus", "kind": "field", "key": "focus", "lifetime": {"kind": "party_creation_focus_instance", "id": "mm7/party-creation/focus/2"}, "origin": "GUIWindow::vButtons", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/focus/2/state", "subject": "mm7/party-creation"}, "value": {"type": "text", "text": "Might 30", "display": "Might 30"}}
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {"id": "mm7/party-creation/1/change", "kind": "mm7.party_creation.change.state", "complete": true, "subject": "mm7/party-creation", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}},
+      "pieces": [
+        {"id": "mm7/party-creation/1/field/change", "kind": "field", "key": "change", "lifetime": {"kind": "party_creation_instance", "id": "mm7/party-creation/1"}, "origin": "party creation state difference", "authority": "game", "authority_scope": "collection", "currency": "current", "provenance": {"source": "OpenEnroth", "build": "party-creation-test", "hook": "GUIWindow_PartyCreation::Update"}, "relationships": {"collection": "mm7/party-creation/1/change", "subject": "mm7/party-creation"}, "value": {"type": "text", "text": "Might 31, bonus points 2", "display": "Might 31, bonus points 2"}}
+      ]
+    }
+  ]
+}

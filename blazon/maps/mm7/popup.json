@@ -1,0 +1,66 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.popup",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.popup",
+    "collection_kind": "mm7.popup.state",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 2, iterate-and-smoke)",
+      "basis": "every string the right-click popup draws while the button is held, captured inside the UI_OnMouseRightClick bracket in GUI_UpdateWindows, titles first then body in draw order, font codes stripped game-side",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII",
+      "confirmations": [
+        {"kind": "impetus", "record": "notion-20260827-p23d: Patrick, 2026-08-27, read the right-click menus"},
+        {"kind": "source-audit", "record": "UI_OnMouseRightClick (src/GUI/UI/UIPopup.cpp:1745) re-composes the popup every frame from GUI_UpdateWindows (src/GUI/GUIWindow.cpp:575); popups draw only through GUIWindow::DrawText and DrawTitleText"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "text",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Popup",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "the popup's drawn strings joined as sentences, title before body",
+          "context": "popup text; bare strings at this chokepoint, per-kind identity arrives with the composer-level hooks",
+          "confirmations": [{"kind": "source-audit", "record": "src/GUI/GUIWindow.cpp DrawText and DrawTitleText"}]
+        }
+      },
+      {
+        "key": "kind",
+        "value_type": "enum",
+        "source_label": false,
+        "supplied_label": "Kind",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "unknown while the only hook is the draw bracket; item, attribute, skill, spell, monster, npc, character, buffs, map, button once the composers are instrumented",
+          "context": "reserved so the map survives the identity-bearing hooks without a schema change",
+          "confirmations": [{"kind": "source-audit", "record": "composition sites listed in finding research on UIPopup.cpp"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.text.value.display",
+      "fields.text.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.text.value.display}",
+    "semantic_key": "{fields.text.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "popup",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "holding the right button is itself the ask, so the popup speaks when it opens and again on F4",
+      "context": "right-click popups, the second MM7 scope",
+      "confirmations": [{"kind": "impetus", "record": "notion-20260827-p23d"}]
+    }
+  }
+}

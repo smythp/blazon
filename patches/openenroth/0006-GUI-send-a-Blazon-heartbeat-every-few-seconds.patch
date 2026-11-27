@@ -1,0 +1,86 @@
+From 28c94064df4fa14ffd750dbd34c6ec2b27583352 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 17:53:53 -0400
+Subject: [PATCH] GUI: send a Blazon heartbeat every few seconds
+
+Liveness for the runtime's journal: uptime, frame, screen type and the
+counts of transactions, raw draws and inputs sent so far. Diagnostics
+only. BLAZON_HEARTBEAT_SECONDS=0 disables it.
+---
+ src/GUI/UI/UIBlazon.cpp | 26 +++++++++++++++++++++++++-
+ src/GUI/UI/UIBlazon.h   |  6 ++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 8dd3264..15a3b4e 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -133,8 +133,31 @@ BlazonBridge::BlazonBridge() {
+     char stamp[32];
+     std::strftime(stamp, sizeof(stamp), "%Y%m%dT%H%M%S", &utc);
+     _sourceRun = std::string("openenroth-mm7:") + stamp + ":pid" + std::to_string(getpid());
++    _startedAt = now;
++    // BLAZON_HEARTBEAT_SECONDS=0 silences the liveness pings once the loop is stable.
++    if (const char *heartbeat = std::getenv("BLAZON_HEARTBEAT_SECONDS"))
++        _heartbeatSeconds = std::atoi(heartbeat);
+     _enabled = true;
+-    MM_LOG(LOG_INFO, "Blazon: bridge enabled, socket {}, source run {}", _socketPath, _sourceRun);
++    MM_LOG(LOG_INFO, "Blazon: bridge enabled, socket {}, source run {}, heartbeat {}s", _socketPath, _sourceRun,
++           _heartbeatSeconds);
++}
++
++void BlazonBridge::sendHeartbeat() {
++    std::time_t now = std::time(nullptr);
++    if (_heartbeatSeconds <= 0 || now - _lastHeartbeat < _heartbeatSeconds)
++        return;
++    _lastHeartbeat = now;
++    Json heartbeat = Json{
++        {"type", "heartbeat"},
++        {"source_run", _sourceRun},
++        {"uptime_seconds", static_cast<long long>(now - _startedAt)},
++        {"frame", _frame},
++        {"screen", static_cast<int>(current_screen_type)},
++        {"transactions_sent", _transactionSequence},
++        {"raw_draws_sent", _rawSequence},
++        {"inputs_sent", _inputSequence},
++    };
++    sendDatagram(heartbeat.dump());
+ }
+ 
+ BlazonBridge::~BlazonBridge() {
+@@ -232,6 +255,7 @@ void BlazonBridge::observePopupHold(bool holding) {
+     if (!_enabled)
+         return;
+     ++_frame;
++    sendHeartbeat();
+     if (holding && !_popupHolding) {
+         _popupHolding = true;
+         _popupInstance = ++_instanceSequence;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 3ceb5cd..7d0e023 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cstdint>
++#include <ctime>
+ #include <string>
+ #include <string_view>
+ #include <unordered_map>
+@@ -124,7 +125,12 @@ class BlazonBridge {
+     int _eventStamp = 0;
+     uint64_t _eventInstance = 0;
+ 
++    void sendHeartbeat();
++
+     uint64_t _frame = 0;
+     uint64_t _rawSequence = 0;
++    std::time_t _startedAt = 0;
++    std::time_t _lastHeartbeat = 0;
++    int _heartbeatSeconds = 5;
+     std::unordered_map<std::string, uint64_t> _rawSeen;
+ };
+-- 
+2.50.1
+

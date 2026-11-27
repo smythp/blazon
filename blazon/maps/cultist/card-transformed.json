@@ -1,0 +1,34 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.card-transformed",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.card.transformed",
+    "collection_kind": "cultist.card.transformed",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {"author": "Blazon Cultist source", "basis": "A visible live ElementStack crossed its positive Timeshadow boundary during one positive finite ExecuteHeartbeat call and committed its exact non-self DecayTo as a visible result on the same token and sphere.", "context": "Cultist 2026.1.g.2; exact actual-assembly hook; native smoke pending.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/EventObservation.cs"}]},
+    "fields": [
+      {"key": "cause", "value_type": "enum", "source_label": false, "supplied_label": "Cause", "provenance": {"author": "Blazon Cultist source", "basis": "Fixed timer_decay code from the causally scoped heartbeat.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginHeartbeat/EndHeartbeat"}]}},
+      {"key": "previous_id", "value_type": "enum", "source_label": false, "supplied_label": "Previous card", "provenance": {"author": "Blazon Cultist source", "basis": "Exact pre-heartbeat Element ID retained as an immutable fact.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginHeartbeat"}]}},
+      {"key": "previous_label", "value_type": "text", "source_label": false, "supplied_label": "Previous card label", "provenance": {"author": "Cultist Simulator", "basis": "Cleaned localized visible pre-heartbeat Element.Label.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginHeartbeat"}]}},
+      {"key": "result_id", "value_type": "enum", "source_label": false, "supplied_label": "Result card", "provenance": {"author": "Blazon Cultist source", "basis": "Exact committed DecayTo Element ID after the heartbeat.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndHeartbeat"}]}},
+      {"key": "result_label", "value_type": "text", "source_label": false, "supplied_label": "Result card label", "provenance": {"author": "Cultist Simulator", "basis": "Cleaned localized resulting Element.Label read only after result visibility and identity checks.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndHeartbeat"}]}},
+      {"key": "count", "value_type": "integer", "source_label": false, "supplied_label": "Count", "provenance": {"author": "Blazon Cultist source", "basis": "Unchanged positive stack quantity across the timer transformation.", "context": "natural timer transformation", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndHeartbeat"}]}}
+    ]
+  },
+  "voice": {
+    "id": "card.transformed.event",
+    "trigger": "automatic",
+    "command": "card_transformed",
+    "dependencies": ["collection.lifetime", "fields.cause.value.code", "fields.previous_id.value.code", "fields.previous_label.value.display", "fields.result_id.value.code", "fields.result_label.value.display", "fields.count.value.integer"],
+    "bounded_iterations": {},
+    "render": "{fields.count.value.integer} {fields.previous_label.value.display} became {fields.result_label.value.display}.",
+    "semantic_key": "{collection.lifetime}:{fields.previous_id.value.code}:{fields.result_id.value.code}:{fields.count.value.integer}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "variants": [{"id": "single", "when": {"path": "fields.count.value.integer", "equals": 1}, "render": "{fields.previous_label.value.display} became {fields.result_label.value.display}."}],
+    "provenance": {"author": "Blazon Cultist source", "basis": "Queued event occurrence; singular and counted English lives in this map, and fresh lifetimes preserve repeated legitimate transformations.", "context": "event production and bounded review history", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

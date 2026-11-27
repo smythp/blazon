@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>7.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreFallbackFolders></RestoreFallbackFolders>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)../unix-datagram/NuGet.Config</RestoreConfigFile>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride Condition="'$(TargetFramework)' == 'net48'">/usr/lib/mono/4.8-api</FrameworkPathOverride>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Authoring.cs;Lifetime.cs;SourceSession.cs;BlazonSender.cs" />
+    <Compile Include="../codec/src/*.cs" />
+    <Compile Include="../unix-datagram/Contract.cs" />
+  </ItemGroup>
+</Project>

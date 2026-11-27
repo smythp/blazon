@@ -1,0 +1,70 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.shop-option",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.house-focus",
+    "collection_kind": "mm7.house_focus.state",
+    "subject_kind": "house",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 6, iterate-and-smoke)",
+      "basis": "the highlighted business option, GUIWindow::pCurrentPosActiveItem, read from the option button's label after houseDialogManager has set it; emitted only when it changes after the screen opened",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII, screen type SCREEN_HOUSE",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "Patrick 2026-08-28: the up and down or hovering over the option doesn't say what it is"
+        },
+        {
+          "kind": "source-audit",
+          "record": "src/GUI/UI/UIHouses.cpp draws each option with selectColor when pCurrentPosActiveItem matches, and assigns button->label = optionsText[i]"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "option",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "label of the highlighted option button",
+          "context": "business option under the pointer or the arrow keys",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "GUIWindow_House::Update"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "house.option",
+    "trigger": "automatic",
+    "command": "house_option",
+    "dependencies": [
+      "fields.option.value.display",
+      "fields.option.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.option.value.display}",
+    "semantic_key": "{fields.option.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "moving over an option speaks just that option, the same way conversation options already do",
+      "context": "business options",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "Patrick 2026-08-28"
+        }
+      ]
+    }
+  }
+}

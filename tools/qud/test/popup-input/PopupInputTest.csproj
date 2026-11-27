@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Executes the real popup-input bridge path against a private Unix
+       socket, and the real BlazonPopupControls against the smallest
+       stand-ins for the game types it names (GameStubs.cs). The stubs decide
+       nothing: whether BlazonPopupInput.cs still matches the real API is the
+       net48 compile check's job (dotnet build tools/qud/Blazon.Qud.csproj).
+         ( cd tools/qud/test/popup-input && dotnet run ) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonPopupInputTest</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="PopupInputTest.cs" />
+    <Compile Include="GameStubs.cs" />
+    <Compile Include="../../mod/blazon/BlazonBridge.cs" />
+    <Compile Include="../../mod/blazon/Authoring.cs" />
+    <Compile Include="../../mod/blazon/Lifetime.cs" />
+    <Compile Include="../../mod/blazon/SourceSession.cs" />
+    <Compile Include="../../mod/blazon/BlazonDiagnostics.cs" />
+
+    <Compile Include="../../mod/blazon/BlazonSender.cs" />
+    <Compile Include="../../mod/blazon/BlazonJsonCodec.cs" />
+    <Compile Include="../../mod/blazon/CodecException.cs" />
+    <Compile Include="../../mod/blazon/EncodedJson.cs" />
+    <Compile Include="../../mod/blazon/JsonCodec.cs" />
+    <Compile Include="../../mod/blazon/JsonMember.cs" />
+    <Compile Include="../../mod/blazon/JsonValue.cs" />
+    <Compile Include="../../mod/blazon/UnixDatagrams.cs" />
+    <Compile Include="../../mod/blazon/BlazonLookText.cs" />
+    <Compile Include="../../mod/blazon/BlazonCooking.cs" />
+    <Compile Include="../../mod/blazon/BlazonSheetText.cs" />
+    <Compile Include="../../mod/blazon/BlazonMarkup.cs" />
+    <Compile Include="../../mod/blazon/BlazonJson.cs" />
+    <Compile Include="../../mod/blazon/BlazonPopupInput.cs" />
+  </ItemGroup>
+</Project>

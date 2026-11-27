@@ -1,0 +1,130 @@
+From 63cf55a0e229aa22298691e6941398327f6a9bb8 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 18:43:31 -0400
+Subject: [PATCH] GUI: speak ring-overlay equipment
+
+---
+ .../UI/Tests/UIBlazonCharacterRecord_ut.cpp   | 16 +++++++++
+ src/GUI/UI/UIBlazon.cpp                       |  2 +-
+ src/GUI/UI/UICharacter.cpp                    | 36 +++++++++++++++++++
+ src/GUI/UI/UICharacter.h                      |  6 ++++
+ 4 files changed, 59 insertions(+), 1 deletion(-)
+
+diff --git a/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp b/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
+index e97b671..20a4366 100644
+--- a/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazonCharacterRecord_ut.cpp
+@@ -3,6 +3,7 @@
+ #include "Testing/Unit/UnitTest.h"
+ 
+ #include "GUI/UI/UIBlazonCharacterRecord.h"
++#include "GUI/UI/UICharacter.h"
+ 
+ UNIT_TEST(UIBlazonCharacterRecord, UnmodifiedValueOmitsDuplicateBase) {
+     EXPECT_EQ(BlazonCharacterRecord::currentAndBase("Might", 30, 30), "Might 30");
+@@ -19,3 +20,18 @@ UNIT_TEST(UIBlazonCharacterRecord, ResourceValueAlwaysIncludesMaximum) {
+ UNIT_TEST(UIBlazonCharacterRecord, SkillIncludesLevelAndMastery) {
+     EXPECT_EQ(BlazonCharacterRecord::skill("Sword", 4, "Expert"), "Sword 4 Expert");
+ }
++
++UNIT_TEST(UIBlazonCharacterRecord, RingOverlayMapsEveryVisibleEquipmentSlot) {
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({493, 91}), ITEM_SLOT_AMULET);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({586, 88}), ITEM_SLOT_GAUNTLETS);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x1EA, 0x0CA}), ITEM_SLOT_RING1);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x21A, 0x0CA}), ITEM_SLOT_RING2);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x248, 0x0CA}), ITEM_SLOT_RING3);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x1EA, 0x0FA}), ITEM_SLOT_RING4);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x21A, 0x0FA}), ITEM_SLOT_RING5);
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({0x248, 0x0FA}), ITEM_SLOT_RING6);
++}
++
++UNIT_TEST(UIBlazonCharacterRecord, RingOverlayRejectsBackground) {
++    EXPECT_EQ(CharacterUI_RingOverlaySlotAt({540, 170}), ITEM_SLOT_INVALID);
++}
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index dc344d2..94847e2 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -1322,7 +1322,7 @@ BlazonBridge::CharacterRecordFocus BlazonBridge::characterRecordPointerFocus(
+         }
+     }
+ 
+-    int itemIndex = equipmentHitMap.query(pointer, -1);
++    int itemIndex = CharacterUI_BlazonEquipmentAt(pointer, character);
+     InventoryEntry entry = character.inventory.entry(itemIndex);
+     if (entry) {
+         return {fmt::format("equipped:{}", itemIndex),
+diff --git a/src/GUI/UI/UICharacter.cpp b/src/GUI/UI/UICharacter.cpp
+index 8d0aa01..f07a067 100644
+--- a/src/GUI/UI/UICharacter.cpp
++++ b/src/GUI/UI/UICharacter.cpp
+@@ -63,6 +63,42 @@ HitMap<int> equipmentHitMap;
+ 
+ int bRingsShownInCharScreen;  // 5118E0
+ 
++ItemSlot CharacterUI_RingOverlaySlotAt(Pointi position) {
++    static constexpr std::array<Pointi, 6> ringPositions = {{
++        {0x1EA, 0x0CA}, {0x21A, 0x0CA}, {0x248, 0x0CA},
++        {0x1EA, 0x0FA}, {0x21A, 0x0FA}, {0x248, 0x0FA},
++    }};
++    static constexpr int cellSize = 32;
++
++    if (position.x >= 493 && position.x <= 493 + cellSize &&
++        position.y >= 91 && position.y <= 91 + 2 * cellSize) {
++        return ITEM_SLOT_AMULET;
++    }
++    if (position.x >= 586 && position.x <= 586 + cellSize &&
++        position.y >= 88 && position.y <= 88 + 2 * cellSize) {
++        return ITEM_SLOT_GAUNTLETS;
++    }
++    for (size_t index = 0; index < ringPositions.size(); ++index) {
++        Pointi ring = ringPositions[index];
++        if (position.x >= ring.x && position.x <= ring.x + cellSize &&
++            position.y >= ring.y && position.y <= ring.y + cellSize) {
++            return ringSlot(static_cast<int>(index));
++        }
++    }
++    return ITEM_SLOT_INVALID;
++}
++
++int CharacterUI_BlazonEquipmentAt(Pointi position, Character &character) {
++    if (!bRingsShownInCharScreen)
++        return equipmentHitMap.query(position, -1);
++
++    ItemSlot slot = CharacterUI_RingOverlaySlotAt(position);
++    if (slot == ITEM_SLOT_INVALID)
++        return -1;
++    InventoryEntry entry = character.inventory.entry(slot);
++    return entry ? entry.index() : -1;
++}
++
+ Color ui_mainmenu_copyright_color;
+ 
+ Color ui_character_tooltip_header_default_color;
+diff --git a/src/GUI/UI/UICharacter.h b/src/GUI/UI/UICharacter.h
+index a1dc8aa..136c15c 100644
+--- a/src/GUI/UI/UICharacter.h
++++ b/src/GUI/UI/UICharacter.h
+@@ -5,6 +5,7 @@
+ 
+ #include "Engine/HitMap.h"
+ #include "Engine/Data/AwardEnums.h"
++#include "Engine/Objects/ItemEnums.h"
+ 
+ #include "GUI/GUIWindow.h"
+ 
+@@ -65,6 +66,11 @@ class GUIWindow_CharacterRecord : public GUIWindow {
+ 
+ bool ringscreenactive();
+ 
++class Character;
++
++ItemSlot CharacterUI_RingOverlaySlotAt(Pointi position);
++int CharacterUI_BlazonEquipmentAt(Pointi position, Character &character);
++
+ class GraphicsImage;
+ extern GraphicsImage *ui_character_skills_background;
+ extern GraphicsImage *ui_character_awards_background;
+-- 
+2.50.1
+

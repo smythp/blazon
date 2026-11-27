@@ -1,0 +1,26 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.event-history-empty",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.event.history_empty",
+    "collection_kind": "cultist.event.history_empty",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {"author": "Blazon Cultist source", "basis": "F12 requested review while the bounded event history was empty.", "context": "event review control", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.ReplayLatestEvent and ReplayOlderEvent"}]},
+    "fields": [{"key": "empty", "value_type": "integer", "source_label": false, "supplied_label": "Empty", "provenance": {"author": "Blazon Cultist source", "basis": "Always one for this typed notice.", "context": "event review control", "confirmations": [{"kind": "source-audit", "record": "EventNotice.HistoryEmpty"}]}}]
+  },
+  "voice": {
+    "id": "event.history.empty",
+    "trigger": "automatic",
+    "command": "review_event_empty",
+    "dependencies": ["collection.lifetime", "fields.empty.value.integer"],
+    "bounded_iterations": {},
+    "render": "No messages yet.",
+    "semantic_key": "{collection.lifetime}:{fields.empty.value.integer}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "provenance": {"author": "Blazon Cultist source", "basis": "Typed queued feedback, distinct from read_collection and not added to history.", "context": "event review control", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

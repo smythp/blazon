@@ -1,0 +1,4177 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/state",
+     "kind": "qud.popup.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "2",
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": -1,
+       "display": "-1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "2",
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/controls/state",
+     "kind": "qud.popup.input.controls.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/controls/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "12",
+       "display": "12"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": -1,
+       "display": "-1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "12",
+       "display": "12"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 7,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:7",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 8,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:8",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 9,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:9",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/state",
+     "kind": "qud.popup.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Add how many copper nuggets to trade.",
+       "display": "Add how many copper nuggets to trade."
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/1/input/controls/state",
+     "kind": "qud.popup.input.controls.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/1/input/controls/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Return",
+       "display": "Return"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/1/input/controls/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/1"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/1/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Escape",
+       "display": "Escape"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 10,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:10",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "popup_instance",
+     "id": "qud/popup/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 11,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:11",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/state",
+     "kind": "qud.popup.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Enter name:",
+       "display": "Enter name:"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 12,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:12",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Enter name:",
+       "display": "Enter name:"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Yyukat",
+       "display": "Yyukat"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": -1,
+       "display": "-1"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ctrl+Enter",
+       "display": "Ctrl+Enter"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Q",
+       "display": "Q"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 13,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:13",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Yyukat",
+       "display": "Yyukat"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 14,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:14",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/controls/state",
+     "kind": "qud.popup.input.controls.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/controls/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ctrl+Enter",
+       "display": "Ctrl+Enter"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Q",
+       "display": "Q"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 15,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:15",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Enter name:",
+       "display": "Enter name:"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Sol",
+       "display": "Sol"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": -1,
+       "display": "-1"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ctrl+Enter",
+       "display": "Ctrl+Enter"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Q",
+       "display": "Q"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 16,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:16",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Sol",
+       "display": "Sol"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 17,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:17",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/state",
+     "kind": "qud.popup.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Enter name:",
+       "display": "Enter name:"
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/state",
+     "kind": "qud.popup.input.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/state/field/prompt",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup message",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "prompt",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Enter name:",
+       "display": "Enter name:"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Sol",
+       "display": "Sol"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/controls_if_empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons + inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "controls_if_empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": -1,
+       "display": "-1"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ctrl+Enter",
+       "display": "Ctrl+Enter"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Q",
+       "display": "Q"
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/change/state",
+     "kind": "qud.popup.input.change.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/change/state/field/value",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "value",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Sol",
+       "display": "Sol"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/numeric",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup askingNumber/inputBox.contentType",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "numeric",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/change/state/field/empty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.inputBox.text.Length",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "BlazonTicker.Update PopupMessage.inputBox poll"
+      },
+      "key": "empty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/change/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   },
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.PopupMessage",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/popup/2/input/controls/state",
+     "kind": "qud.popup.input.controls.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "popup_instance",
+      "id": "qud/popup/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/popup/2/input/controls/state/field/controls",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "controls",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 3,
+       "display": "3"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/submit_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Submit",
+       "display": "Submit"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/submit_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "submit_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Ctrl+Enter",
+       "display": "Ctrl+Enter"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/cancel_label",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "PopupMessage.ShowPopup buttons QudMenuItem.text",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_label",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Cancel",
+       "display": "Cancel"
+      }
+     },
+     {
+      "id": "qud/popup/2/input/controls/state/field/cancel_key",
+      "kind": "field",
+      "lifetime": {
+       "kind": "popup_instance",
+       "id": "qud/popup/2"
+      },
+      "origin": "ControlManager.getCommandInputDescription(QudMenuItem.hotkey)",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.PopupMessage.ShowPopup"
+      },
+      "key": "cancel_key",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/popup/2/input/controls/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Q",
+       "display": "Q"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:2"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 18,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:18",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "popup_instance",
+     "id": "qud/popup/2"
+    }
+   }
+  ]
+ }
+]

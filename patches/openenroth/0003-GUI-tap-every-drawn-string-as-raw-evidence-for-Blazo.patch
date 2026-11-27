@@ -1,0 +1,162 @@
+From 5f4feef19ae6da4c302ac1df75dc20e04c73192c Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 17:37:46 -0400
+Subject: [PATCH] GUI: tap every drawn string as raw evidence for Blazon
+
+Outside the popup bracket, every string that reaches GUIWindow::DrawText
+or DrawTitleText is sent as a raw_draw event with the screen type and
+frame rectangle. Raw draws are authoring evidence only. A text repeated
+within thirty frames is not resent, the runtime's refractory filter does
+the real novelty selection.
+---
+ src/GUI/GUIWindow.cpp   |  4 ++--
+ src/GUI/UI/UIBlazon.cpp | 39 +++++++++++++++++++++++++++++++++++++--
+ src/GUI/UI/UIBlazon.h   | 16 ++++++++++++++--
+ 3 files changed, 53 insertions(+), 6 deletions(-)
+
+diff --git a/src/GUI/GUIWindow.cpp b/src/GUI/GUIWindow.cpp
+index d067b83..16b77e8 100644
+--- a/src/GUI/GUIWindow.cpp
++++ b/src/GUI/GUIWindow.cpp
+@@ -324,7 +324,7 @@ void GUIWindow::DrawTitleText(GUIFont *pFont, int horizontalMargin, int vertical
+     if (engine->callObserver) {
+         engine->callObserver->notify(CALL_GUIWINDOW_DRAWTEXT, std::string(text));
+     }
+-    BlazonBridge::instance().captureText(text, true);
++    BlazonBridge::instance().captureText(text, true, frameRect.x, frameRect.y, frameRect.w, frameRect.h);
+     int width = frameRect.w - horizontalMargin;
+     std::string resString = pFont->WrapText(text, frameRect.w, horizontalMargin);
+     std::istringstream stream(resString);
+@@ -364,7 +364,7 @@ void GUIWindow::DrawText(GUIFont *font, Pointi position, Color color, std::strin
+     if (engine->callObserver) {
+         engine->callObserver->notify(CALL_GUIWINDOW_DRAWTEXT, std::string(text));
+     }
+-    BlazonBridge::instance().captureText(text, false);
++    BlazonBridge::instance().captureText(text, false, frameRect.x, frameRect.y, frameRect.w, frameRect.h);
+     font->DrawText(frameRect, position, color, text, maxY, shadowColor);
+ }
+ 
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 276b8c1..56c8590 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -14,6 +14,8 @@
+ 
+ #include <nlohmann/json.hpp>
+ 
++#include "GUI/GUIWindow.h"
++
+ #include "Library/Logger/Logger.h"
+ 
+ namespace {
+@@ -195,6 +197,7 @@ void BlazonBridge::endPointer() {
+ void BlazonBridge::observePopupHold(bool holding) {
+     if (!_enabled)
+         return;
++    ++_frame;
+     if (holding && !_popupHolding) {
+         _popupHolding = true;
+         _popupInstance = ++_instanceSequence;
+@@ -217,15 +220,47 @@ void BlazonBridge::beginPopupFrame() {
+     _popupBody.clear();
+ }
+ 
+-void BlazonBridge::captureText(std::string_view text, bool title) {
+-    if (!_inPopupFrame)
++void BlazonBridge::captureText(std::string_view text, bool title, int x, int y, int w, int h) {
++    if (!_enabled)
+         return;
++    if (!_inPopupFrame) {
++        emitRawDraw(text, x, y, w, h);
++        return;
++    }
+     std::string plain = stripFontCodes(text);
+     if (plain.empty())
+         return;
+     (title ? _popupTitles : _popupBody).push_back(std::move(plain));
+ }
+ 
++void BlazonBridge::emitRawDraw(std::string_view text, int x, int y, int w, int h) {
++    if (text.empty())
++        return;
++    // Screens repaint the same strings every frame, so a text seen within the last half second is not resent.
++    std::string key(text);
++    auto seen = _rawSeen.find(key);
++    if (seen != _rawSeen.end() && _frame - seen->second < 30) {
++        seen->second = _frame;
++        return;
++    }
++    if (_rawSeen.size() > 4096)
++        _rawSeen.clear();
++    _rawSeen[key] = _frame;
++
++    uint64_t sequence = _rawSequence + 1;
++    Json event = Json{
++        {"type", "raw_draw"},
++        {"source_run", _sourceRun},
++        {"mode", static_cast<int>(current_screen_type)},
++        {"window", -1},
++        {"bounds", Json::array({x, y, x + w, y + h})},
++        {"text", key},
++        {"draw_sequence", sequence},
++    };
++    if (sendDatagram(event.dump(-1, ' ', false, Json::error_handler_t::replace)))
++        _rawSequence = sequence;
++}
++
+ void BlazonBridge::endPopupFrame() {
+     if (!_inPopupFrame)
+         return;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 2a2a31c..2a7038e 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -3,6 +3,7 @@
+ #include <cstdint>
+ #include <string>
+ #include <string_view>
++#include <unordered_map>
+ #include <vector>
+ 
+ /**
+@@ -46,12 +47,18 @@ class BlazonBridge {
+     void endPopupFrame();
+ 
+     /**
+-     * Text drawn by the engine. Captured only inside a popup frame.
++     * Text drawn by the engine. Inside a popup frame it becomes popup text,
++     * everywhere else it is raw draw evidence for offline authoring, never
++     * semantic authority.
+      *
+      * @param text                      Raw text with font control codes.
+      * @param title                     Whether this came from DrawTitleText.
++     * @param x                         Frame rectangle left, in render pixels.
++     * @param y                         Frame rectangle top.
++     * @param w                         Frame rectangle width.
++     * @param h                         Frame rectangle height.
+      */
+-    void captureText(std::string_view text, bool title);
++    void captureText(std::string_view text, bool title, int x, int y, int w, int h);
+ 
+     /**
+      * Explicit Blazon command from a key press.
+@@ -80,6 +87,7 @@ class BlazonBridge {
+     void endPointer();
+     void emitPopup(const std::string &text);
+     void endPopup();
++    void emitRawDraw(std::string_view text, int x, int y, int w, int h);
+ 
+     std::string _socketPath;
+     std::string _sourceRun;
+@@ -100,4 +108,8 @@ class BlazonBridge {
+     std::string _popupText;
+     std::vector<std::string> _popupTitles;
+     std::vector<std::string> _popupBody;
++
++    uint64_t _frame = 0;
++    uint64_t _rawSequence = 0;
++    std::unordered_map<std::string, uint64_t> _rawSeen;
+ };
+-- 
+2.50.1
+

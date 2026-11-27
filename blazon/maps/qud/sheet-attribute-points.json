@@ -1,0 +1,133 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.ui-balance-attributes",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.attribute-points",
+    "collection_kind": "qud.attribute-points.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-by3y)",
+      "basis": "the Attributes and Powers tab's saved balances, the attribute points and mutation points CharacterStatusScreen.UpdateViewFromData draws from GO.Stat(\"AP\") and GO.Stat(\"MP\") on show and after raising an attribute, ranking a mutation or Buy Mutation. Its own lifetime per presentation of the tab beside the tab's four lists",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/CharacterStatusScreen.cs:207-263 UpdateViewFromData, :343-429 the spending handlers, :510-532 the mutations panel and Buy Mutation offer; Qud.API/MutationsAPI.cs:95-126 BuyRandomMutation; tools/qud/mod/blazon/BlazonSheet.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "attribute_points",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Attribute points",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-by3y)",
+          "basis": "GO.Stat(\"AP\") read in the UpdateViewFromData postfix",
+          "context": "Attributes and Powers header",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CharacterStatusScreen.cs:253"
+            }
+          ]
+        }
+      },
+      {
+        "key": "mutation_points",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Mutation points",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-by3y)",
+          "basis": "GO.Stat(\"MP\") read in the UpdateViewFromData postfix; Buy Mutation spends four and ranking a mutation spends one",
+          "context": "Attributes and Powers header",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CharacterStatusScreen.cs:254-261; XRL.UI/StatusScreen.cs:575-632; Qud.API/MutationsAPI.cs:95"
+            }
+          ]
+        }
+      },
+      {
+        "key": "mutation_term",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Mutation term",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-by3y)",
+          "basis": "CharacterStatusScreen.mutationTermCapital, the title-cased GetMutationTermEvent word the header labels the points with",
+          "context": "Attributes and Powers header",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CharacterStatusScreen.cs:210-212, :260"
+            }
+          ]
+        }
+      },
+      {
+        "key": "mutation_points_shown",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Mutations offered",
+        "provenance": {
+          "author": "qud-sheet-access worker (issue-20260917-by3y)",
+          "basis": "1 while mutationsPanelCanvas is enabled; ShowScreen disables it, and offers no Buy Mutation, for True Kin without mutations",
+          "context": "Attributes and Powers mutations panel",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CharacterStatusScreen.cs:510-532"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "attribute-points.balance",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.attribute_points.value.display",
+      "fields.attribute_points.value.integer",
+      "fields.mutation_points.value.display",
+      "fields.mutation_points.value.integer",
+      "fields.mutation_term.value.display",
+      "fields.mutation_term.value.text",
+      "fields.mutation_points_shown.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Attribute points: {fields.attribute_points.value.display}. {fields.mutation_term.value.display} points: {fields.mutation_points.value.display}.",
+    "semantic_key": "{collection.lifetime}:{fields.attribute_points.value.integer}:{fields.mutation_points.value.integer}:{fields.mutation_term.value.text}:{fields.mutation_points_shown.value.integer}",
+    "variants": [
+      {
+        "id": "no-mutations",
+        "when": {
+          "path": "fields.mutation_points_shown.value.integer",
+          "equals": 0
+        },
+        "render": "Attribute points: {fields.attribute_points.value.display}."
+      }
+    ],
+    "delivery": "supplant",
+    "category": "points",
+    "provenance": {
+      "author": "qud-sheet-access worker (issue-20260917-by3y)",
+      "basis": "the same policy as the skill point balance: once when the tab is shown, behind its list announcement; once per change, including Buy Mutation; again when the tab returns from a purchase's popup; never on a cursor move; F10 restates it after the vitals. A tab that offers no mutations speaks its attribute points alone. The read key reaches it only when no row detail is live",
+      "context": "Attributes and Powers balances on entry, after spending, and on request",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "issue-20260917-by3y sibling check of CharacterStatusScreen"
+        }
+      ]
+    }
+  }
+}

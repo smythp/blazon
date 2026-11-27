@@ -1,0 +1,52 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.message",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.message",
+    "collection_kind": "mm7.message.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 5, iterate-and-smoke)",
+      "basis": "GUIWindow_BranchlessDialogue shows one message from an actor or a script with no portrait and no options and closes on any key; the bridge emits its body once composed, subject is the game because the window draws no speaker",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII, screen type SCREEN_BRANCHLESS_NPC_DIALOG",
+      "confirmations": [
+        {"kind": "impetus", "record": "Patrick 2026-08-27: talking to a person who doesn't register, short dialogue, not a full portrait person"},
+        {"kind": "evidence", "record": "raw draws session 20260827T220414: 'Good luck in the contest!' on screen 19 after hovering 'Peasant'; screenshot mm7-short-dialogue.png"},
+        {"kind": "source-audit", "record": "src/GUI/UI/UIBranchlessDialogue.cpp Update draws branchless_dialogue_str from current_npc_text"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Message",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "branchless_dialogue_str, font codes stripped",
+          "context": "one-line actor or script message",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_BranchlessDialogue::Update"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "message.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": ["fields.body.value.display", "fields.body.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{fields.body.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "the message is modal and brief, speak it when it opens and on F4",
+      "context": "branchless dialogue",
+      "confirmations": [{"kind": "impetus", "record": "Patrick 2026-08-27"}]
+    }
+  }
+}

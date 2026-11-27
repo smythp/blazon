@@ -1,0 +1,71 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.character-record",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.character-record.tab",
+    "collection_kind": "mm7.character_record.tab.state",
+    "subject_kind": "character",
+    "focus_required": false,
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "GUIWindow_CharacterRecord::Update has the active Character, current tab enum, inventory records, skill and mastery tables, award table, and the values used by the Stats tab",
+      "context": "English Might and Magic VII, SCREEN_CHARACTERS",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-p3eh"},
+        {"kind": "evidence", "record": "capture_openenroth-mm7_20260828T201338_pid1_random185e7ef64a9467d5_input_2"},
+        {"kind": "source-audit", "record": "src/GUI/UI/UICharacter.cpp and BlazonBridge::characterRecordState"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "tab",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Tab",
+        "provenance": {
+          "author": "marlowe-0828-1",
+          "basis": "current_character_screen_window named through Localization",
+          "context": "current character-record tab",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_CharacterRecord::Update tab switch"}]
+        }
+      },
+      {
+        "key": "contents",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Contents",
+        "provenance": {
+          "author": "marlowe-0828-1",
+          "basis": "reading-order composition from Character getters, skills and mastery, inventory entries and equipment slots, or achieved AwardId records according to the current tab",
+          "context": "whole current tab",
+          "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::characterRecordState"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "character-record.read-tab",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.name",
+      "subject.id",
+      "fields.tab.value.display",
+      "fields.tab.value.text",
+      "fields.contents.value.display",
+      "fields.contents.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}. {fields.tab.value.display}. {fields.contents.value.display}",
+    "semantic_key": "{subject.id}:{subject.name}:{fields.tab.value.text}:{fields.contents.value.text}",
+    "delivery": "interrupt",
+    "category": "character",
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "F4 reads the current tab in screen order without automatically narrating the whole window",
+      "context": "character record on-demand read",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-p3eh"}]
+    }
+  }
+}

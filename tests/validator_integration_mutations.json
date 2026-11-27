@@ -1,0 +1,235 @@
+[
+  {
+    "id": "admission__duplicate",
+    "semantic_change": "Move operation header before duplicate admission",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_admission_short_circuits_body_but_not_envelope",
+    "assertion": "DUPLICATE_BEFORE_BODY",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "admission__regression",
+    "semantic_change": "Move operation header before sequence regression admission",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_admission_short_circuits_body_but_not_envelope",
+    "assertion": "REGRESSION_BEFORE_BODY",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "admission__gap",
+    "semantic_change": "Move operation header before sequence gap admission",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_admission_short_circuits_body_but_not_envelope",
+    "assertion": "GAP_BEFORE_BODY",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "retirement__type",
+    "semantic_change": "Retire old evidence on unrecognized type",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_unrecognized_and_old_run_failures_do_not_retire_newer",
+    "assertion": "STATE_PRESERVED:type",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "retirement__schema",
+    "semantic_change": "Retire old evidence on unrecognized schema",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_unrecognized_and_old_run_failures_do_not_retire_newer",
+    "assertion": "STATE_PRESERVED:schema",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "retirement__run_empty",
+    "semantic_change": "Retire old evidence on empty source_run",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_unrecognized_and_old_run_failures_do_not_retire_newer",
+    "assertion": "STATE_PRESERVED:source_run:str",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "retirement__run_null",
+    "semantic_change": "Retire old evidence on null source_run",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_unrecognized_and_old_run_failures_do_not_retire_newer",
+    "assertion": "STATE_PRESERVED:source_run:NoneType",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "retirement__run_bool",
+    "semantic_change": "Retire old evidence on boolean source_run",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_unrecognized_and_old_run_failures_do_not_retire_newer",
+    "assertion": "STATE_PRESERVED:source_run:bool",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "atomic",
+    "semantic_change": "Commit a first operation before a later invalid body",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_atomic_failure_preserves_sequence_records_and_currency",
+    "assertion": "STATE_PRESERVED",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "legacy_repr__schema",
+    "semantic_change": "Convert huge-schema formatting ValueError to EvidenceError",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_legacy_huge_schema_op_formatting_registration_traces",
+    "assertion": "LEGACY_FORMAT_EXCEPTION:schema",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "legacy_repr__op",
+    "semantic_change": "Convert huge-op formatting ValueError to EvidenceError",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_legacy_huge_schema_op_formatting_registration_traces",
+    "assertion": "LEGACY_FORMAT_EXCEPTION:op",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "later_base",
+    "semantic_change": "Check later member base before first member snapshot",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_snapshot_first_member_wins_over_later_base_error",
+    "assertion": "SNAPSHOT_BEFORE_LATER_BASE",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "relationship",
+    "semantic_change": "Check current member relationship before its snapshot",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_same_member_snapshot_wins_over_relationship_and_duplicate",
+    "assertion": "SAME_MEMBER_SNAPSHOT_FIRST",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "duplicate",
+    "semantic_change": "Check same-id second member duplicate before its snapshot",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_same_member_snapshot_wins_over_relationship_and_duplicate",
+    "assertion": "SAME_MEMBER_SNAPSHOT_FIRST",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "preflight",
+    "semantic_change": "Snapshot first member before all-dict list preflight",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_base_and_all_dict_preflight_precede_every_snapshot",
+    "assertion": "snapshot too early",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "collection_early",
+    "semantic_change": "Snapshot collection before member base",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_collection_snapshot_after_members_before_later_operation",
+    "assertion": "BASE_BEFORE_COLLECTION_SNAPSHOT",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "collection_late",
+    "semantic_change": "Validate later operation before collection snapshot",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_collection_snapshot_after_members_before_later_operation",
+    "assertion": "COLLECTION_AFTER_MEMBER_BEFORE_LATER_HEADER",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "cleanup_late",
+    "semantic_change": "Move omitted cleanup after collection snapshot",
+    "test": "tests.test_validator_compatibility.LegacyCompatibility.test_omitted_cleanup_visible_at_collection_snapshot_before_commit",
+    "assertion": "CLEANUP_BEFORE_COLLECTION_SNAPSHOT_BEFORE_COMMIT",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "prefix_future",
+    "semantic_change": "Preload replacement prefix with future ids",
+    "test": "tests.validator_adoption.AdapterAdoption.test_replace_order_and_frozen_record_prefixes",
+    "assertion": "ADAPTER_PREFIX_ONLY_PREVIOUS_SUCCESSFUL",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "prefix_cross_operation",
+    "semantic_change": "Reuse previous-member set across operations",
+    "test": "tests.validator_adoption.AdapterAdoption.test_replace_order_and_frozen_record_prefixes",
+    "assertion": "ADAPTER_PREFIX_ONLY_PREVIOUS_SUCCESSFUL",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "stage_absent",
+    "semantic_change": "Keep legacy validation without invoking standalone functions",
+    "test": "tests.validator_adoption.AdapterAdoption.test_replace_order_and_frozen_record_prefixes",
+    "assertion": "ADAPTER_ABSENT:",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "runtime_catch",
+    "semantic_change": "Convert snapshot RecursionError to a source_transaction rejection",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_snapshot_exception_has_input_error_only_shape_error_has_both_events",
+    "assertion": "RECURSION_INPUT_ERROR_ONLY",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "resync__integer",
+    "semantic_change": "Treat integer one as true resync",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_only_literal_true_resync_suppresses_triggers",
+    "assertion": "LITERAL_TRUE_RESYNC:int",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "resync__string",
+    "semantic_change": "Treat nonempty string as true resync",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_only_literal_true_resync_suppresses_triggers",
+    "assertion": "LITERAL_TRUE_RESYNC:str",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "notify",
+    "semantic_change": "Notify Reader condition after EvidenceError",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_reader_notifications_dedupe_and_waiting_run_quirk",
+    "assertion": "NO_NOTIFICATION_ON_EXCEPTION",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "ingress__nan",
+    "semantic_change": "Reject decoded NaN",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_ingress_duplicate_key_nonfinite_decode_and_byte_boundaries",
+    "assertion": "NONFINITE_PRESERVED",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "ingress__duplicate_key",
+    "semantic_change": "Keep first rather than last duplicate key",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_ingress_duplicate_key_nonfinite_decode_and_byte_boundaries",
+    "assertion": "DUPLICATE_KEY_LAST_WINS",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "raw_relationship_before_freeze",
+    "semantic_change": "Call replacement-member checker on raw relationships list before ordinary freeze converts it to a tuple",
+    "test": "tests.validator_adoption.AdapterAdoption.test_raw_relationship_list_is_checked_after_freezing_to_tuple",
+    "assertion": "ADAPTER_FROZEN_RELATIONSHIP_KIND",
+    "edits": null,
+    "executed": false
+  },
+  {
+    "id": "adoption_origin",
+    "semantic_change": "Resolve blazon_source_validator from a copy outside the selected checkout while importing a production entrypoint",
+    "test": "tests.test_validator_runtime_compatibility.RuntimeCompatibility.test_entrypoint_imports_activate_the_checkout_validator",
+    "assertion": "ADOPTION_VALIDATOR_ORIGIN",
+    "edits": null,
+    "executed": false,
+    "phase": "Adopted state; replaces the pre-adoption activation control"
+  }
+]

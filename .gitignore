@@ -1,0 +1,15 @@
+repos/
+.skein/
+worktrees/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+build/
+*.egg-info/
+/.hygiene-patterns
+PRIVATE-*.md
+# Private folders kept only in the maintainer's checkout.
+/research/
+/library/

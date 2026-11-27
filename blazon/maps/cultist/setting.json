@@ -1,0 +1,112 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.setting",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.setting",
+    "collection_kind": "cultist.setting",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist settings slice",
+      "basis": "Fresh top uGUI hit resolves through bounded ancestry to one visible SliderSettingControl. The observer reads only its declared SliderHint, Slider and SliderValueLabel bindings after ownership and visibility checks.",
+      "context": "Cultist 2026.1.g.2; actual-reference metadata and private host-boundary checks; native hover routing pending root integration.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/SettingObservation.cs; SliderSettingControl.cs; tools/cultist/tests/SettingsDriver.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "label",
+        "provenance": {
+          "author": "Blazon Cultist settings slice",
+          "basis": "Declared visible SliderSettingControl bindings.",
+          "context": "Cultist 2026.1.g.2 actual-reference check.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SettingObservation.cs; SliderSettingControl.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "value",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "value",
+        "provenance": {
+          "author": "Blazon Cultist settings slice",
+          "basis": "Declared visible SliderSettingControl bindings.",
+          "context": "Cultist 2026.1.g.2 actual-reference check.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SettingObservation.cs; SliderSettingControl.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "available",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "available",
+        "provenance": {
+          "author": "Blazon Cultist settings slice",
+          "basis": "Bound Slider active/interactable state.",
+          "context": "Cultist 2026.1.g.2 actual-reference check.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "SettingObservation.cs; SettingsDriver.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "setting.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.label.value.display",
+      "fields.value.value.display",
+      "fields.available.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}. {fields.value.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist settings slice",
+      "basis": "Source-driven hover and F4 use one command map, with cancellation generation fencing.",
+      "context": "Cultist 2026.1.g.2; native hover routing pending root integration.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "test_cultist_settings_map.py"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "unavailable",
+        "when": {
+          "path": "fields.available.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.label.value.display}. {fields.value.value.display}. Unavailable."
+      }
+    ]
+  }
+}

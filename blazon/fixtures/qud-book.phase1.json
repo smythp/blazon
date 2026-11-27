@@ -1,0 +1,669 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.BookScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/book/1/state",
+     "kind": "qud.book.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "book_instance",
+      "id": "qud/book/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/book/1/field/title",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/1"
+      },
+      "origin": "MarkovBook.Title / BookInfo.Title",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "title",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Active Effects - Yiruuraq",
+       "display": "Active Effects - Yiruuraq"
+      }
+     },
+     {
+      "id": "qud/book/1/field/page",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/1"
+      },
+      "origin": "BookScreen.CurrentPage + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "page",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/book/1/field/pages",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/1"
+      },
+      "origin": "Pages.Count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "pages",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/book/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/1"
+      },
+      "origin": "BookPage.Lines, markup stripped",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/1/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Sated\nYou are well fed.\n\nWet\nYour skin is damp.",
+       "display": "Sated\nYou are well fed.\n\nWet\nYour skin is damp."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "book_instance",
+     "id": "qud/book/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.BookScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/book/2/state",
+     "kind": "qud.book.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "book_instance",
+      "id": "qud/book/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/book/2/field/title",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/2"
+      },
+      "origin": "MarkovBook.Title / BookInfo.Title",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "title",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Active Effects - Yiruuraq",
+       "display": "Active Effects - Yiruuraq"
+      }
+     },
+     {
+      "id": "qud/book/2/field/page",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/2"
+      },
+      "origin": "BookScreen.CurrentPage + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "page",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/book/2/field/pages",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/2"
+      },
+      "origin": "Pages.Count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "pages",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 2,
+       "display": "2"
+      }
+     },
+     {
+      "id": "qud/book/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/2"
+      },
+      "origin": "BookPage.Lines, markup stripped",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/2/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Torch-lit\nYou carry a light.",
+       "display": "Torch-lit\nYou carry a light."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "book_instance",
+     "id": "qud/book/2"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.BookScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/book/3/state",
+     "kind": "qud.book.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "book_instance",
+      "id": "qud/book/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/book/3/field/title",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "MarkovBook.Title / BookInfo.Title",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "title",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Message Log",
+       "display": "Message Log"
+      }
+     },
+     {
+      "id": "qud/book/3/field/page",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "BookScreen.CurrentPage + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "page",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/book/3/field/pages",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "Pages.Count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "pages",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/book/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "BookPage.Lines, markup stripped",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "You take the torch.\nThe snapjaw scavenger bites you!",
+       "display": "You take the torch.\nThe snapjaw scavenger bites you!"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 6,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:6",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/game",
+      "kind": "game",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "Qud.UI.BookScreen",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "value": {
+       "type": "text",
+       "text": "Caves of Qud"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/book/3/state",
+     "kind": "qud.book.state",
+     "complete": true,
+     "subject": "qud/game",
+     "lifetime": {
+      "kind": "book_instance",
+      "id": "qud/book/3"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/book/3/field/title",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "MarkovBook.Title / BookInfo.Title",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "title",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "Message Log",
+       "display": "Message Log"
+      }
+     },
+     {
+      "id": "qud/book/3/field/page",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "BookScreen.CurrentPage + 1",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "page",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/book/3/field/pages",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "Pages.Count",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "pages",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 1,
+       "display": "1"
+      }
+     },
+     {
+      "id": "qud/book/3/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "book_instance",
+       "id": "qud/book/3"
+      },
+      "origin": "BookPage.Lines, markup stripped",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "Qud.UI.BookScreen.UpdateViewFromData"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/book/3/state",
+       "subject": "qud/game"
+      },
+      "value": {
+       "type": "text",
+       "text": "You take the torch.\nThe snapjaw scavenger bites you!",
+       "display": "You take the torch.\nThe snapjaw scavenger bites you!"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ }
+]

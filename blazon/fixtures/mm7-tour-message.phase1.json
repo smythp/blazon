@@ -1,0 +1,66 @@
+{
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "openenroth-mm7:tour-message-test",
+  "sequence": 1,
+  "transaction_id": "openenroth-mm7:tour-message-test:transaction:1",
+  "operations": [
+    {
+      "op": "upsert",
+      "pieces": [
+        {
+          "id": "mm7/npc/19",
+          "kind": "npc",
+          "lifetime": {"kind": "game_session", "id": "openenroth-mm7:tour-message-test"},
+          "origin": "speakingNpcId",
+          "authority": "game",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "tour-message-test", "hook": "GUIWindow_Dialogue::Update"},
+          "value": {"type": "text", "text": "Margaret the Docent"}
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "collection": {
+        "id": "mm7/dialogue/1/state",
+        "kind": "mm7.dialogue.state",
+        "complete": true,
+        "subject": "mm7/npc/19",
+        "lifetime": {"kind": "dialogue_instance", "id": "mm7/dialogue/1"}
+      },
+      "pieces": [
+        {
+          "id": "mm7/dialogue/1/field/body",
+          "kind": "field",
+          "key": "body",
+          "lifetime": {"kind": "dialogue_instance", "id": "mm7/dialogue/1"},
+          "origin": "GUIWindow_Dialogue::Update dialogue_string",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "tour-message-test", "hook": "GUIWindow_Dialogue::Update"},
+          "relationships": {"collection": "mm7/dialogue/1/state", "subject": "mm7/npc/19"},
+          "value": {
+            "type": "text",
+            "text": "Welcome to Emerald Island.  I will be your guide during your stay here.  From time to time I will appear to tell you about something you're about to see to help you understand your New World.  If you tire of my messages (I won't be offended if you do), just click on my portrait to talk to me then click on 'Tour Off' to silence me.",
+            "display": "Welcome to Emerald Island.  I will be your guide during your stay here.  From time to time I will appear to tell you about something you're about to see to help you understand your New World.  If you tire of my messages (I won't be offended if you do), just click on my portrait to talk to me then click on 'Tour Off' to silence me."
+          }
+        },
+        {
+          "id": "mm7/dialogue/1/field/options",
+          "kind": "field",
+          "key": "options",
+          "lifetime": {"kind": "dialogue_instance", "id": "mm7/dialogue/1"},
+          "origin": "GUIButton::label per dialogue option",
+          "authority": "game",
+          "authority_scope": "collection",
+          "currency": "current",
+          "provenance": {"source": "OpenEnroth", "build": "tour-message-test", "hook": "GUIWindow_Dialogue::Update"},
+          "relationships": {"collection": "mm7/dialogue/1/state", "subject": "mm7/npc/19"},
+          "value": {"type": "text", "text": "Close", "display": "Close"}
+        }
+      ]
+    }
+  ]
+}

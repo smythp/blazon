@@ -1,0 +1,24 @@
+From 54c23a324a21330706495dfbb1dd148937b80340 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 14:03:35 -0400
+Subject: [PATCH] GUI: include the party creation test dependency
+
+---
+ src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+index 9c88696..dbc4069 100644
+--- a/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
++++ b/src/GUI/UI/Tests/UIBlazonPartyCreation_ut.cpp
+@@ -1,5 +1,7 @@
+ #include "Testing/Unit/UnitTest.h"
+ 
++#include <string>
++
+ #include "GUI/UI/UIBlazonPartyCreation.h"
+ 
+ UNIT_TEST(UIBlazonPartyCreation, StatSlot) {
+-- 
+2.50.1
+

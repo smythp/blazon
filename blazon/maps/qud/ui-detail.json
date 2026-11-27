@@ -1,0 +1,71 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.tip",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.ui-detail",
+    "collection_kind": "qud.ui-detail.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), from the live smoke of 2026-09-08",
+      "basis": "the description of the admitted list's highlighted entry, as the game's own description panel renders it (HorizontalScroller.descriptionText shows scrollContext.data[selectedPosition].Description). One instance per highlighted entry that carries a description; an entry without one ends the instance, so nothing stale answers the read key. Kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08: the genotype and calling screens spoke labels only; Patrick asked for the descriptions"
+        },
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonLists.cs DescriptionFor reads FrameworkDataElement.Description through the typed adapters"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Description",
+        "provenance": {
+          "author": "sleuth-0908 (brief-20260908-zy25), from the live smoke of 2026-09-08",
+          "basis": "the focused entry's Description, markup stripped, the CP437 bullet glyph dropped and lines joined as sentences",
+          "context": "list entry description",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "XRL/SubtypeEntry.cs builds each line as \"{{c|ù}} \" plus text; GenotypeEntry.GetFlatChargenInfo joins lines with newlines"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "ui-detail.open",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.body.value.text}",
+    "delivery": "queue_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "sleuth-0908 (brief-20260908-zy25), from the live smoke of 2026-09-08",
+      "basis": "the description queues behind the label that just spoke (the list opening or the focus change, both interrupts), so a listener hears where they are, then what it means; a further move interrupts it, as it should. The read key answers with it ahead of the coach mark, the focus label and the list (identity order: 'tip' sorts after talk and before tutorial and ui-*), because a description is queued behind a three-second label and the second live smoke lost it to the next key press three times out of four; a listener browsing choices asks for the description, and the coach mark still speaks once on its own",
+      "context": "list entry descriptions",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-08 notes: no description of human or kin; no race descriptions"
+        }
+      ]
+    }
+  }
+}

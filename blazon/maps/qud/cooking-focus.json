@@ -1,0 +1,233 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.cooking-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.cooking-focus",
+    "collection_kind": "qud.cooking.focus.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "cooking-access worker (issue-20260916-aoum)",
+      "basis": "the picker window's highlight, change-only against the settled selection of each window; an ingredient says whether the game holds it selected and how many are available",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/XRL.World.Parts/Campfire.cs:898-977 CookFromIngredients keeps the selection in a List<bool>, the limit in an int (2, +1 with CookingAndGathering_Spicer) and rebuilds Popup.PickOption at the toggled index; tools/qud/mod/blazon/BlazonCookingPatches.cs hands those locals to BlazonCooking.cs"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture:qud-mod:20260916T132042:pid4124093:random4ca4caaad64c448d:input:7 (2026-09-16T13:37:56Z): the screenshot shows bear jerky x14, beetle jerky x15 and eyeless crab's head x1 checked and 'Cook with the 3 selected ingredients.'; the popup collections said only 'bear jerky x14' and the journal repeated the prompt and the focused row after every toggle"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "role",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Role",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "0 unselected ingredient, 1 selected ingredient, 2 Cook within the limit, 3 Cook over the limit, 4 a bottom button (Cancel); decided from the staged typed selection, never from the rendered checkbox",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCooking.cs EntryLocked"
+            }
+          ]
+        }
+      },
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Entry",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "an ingredient row's display name from the game's rows (markup stripped), or the window's own label for Cook and the buttons, carried as evidence; Cook speaks from the typed count and limit",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCooking.cs EntryLocked"
+            }
+          ]
+        }
+      },
+      {
+        "key": "quantity",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Quantity",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "the row's count as the game summed it (item count, or drams for a liquid); 0 for Cook and buttons",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.World.Parts/Campfire.cs:898-977 CookFromIngredients keeps the selection in a List<bool>, the limit in an int (2, +1 with CookingAndGathering_Spicer) and rebuilds Popup.PickOption at the toggled index; tools/qud/mod/blazon/BlazonCookingPatches.cs hands those locals to BlazonCooking.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Index",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "the controller's selection: 0 Cook, 1..N the rows, then the buttons",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonTicker.cs ReadFocus; BlazonPatches.cs Observe"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "how many rows the game's selection list holds true, counted from that list",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCooking.cs BlazonBridge cooking emission"
+            }
+          ]
+        }
+      },
+      {
+        "key": "limit",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Limit",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "the loop's own ingredient limit local: 2, plus one with CookingAndGathering_Spicer",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "repos/qud/decomp/XRL.World.Parts/Campfire.cs:898-977 CookFromIngredients keeps the selection in a List<bool>, the limit in an int (2, +1 with CookingAndGathering_Spicer) and rebuilds Popup.PickOption at the toggled index; tools/qud/mod/blazon/BlazonCookingPatches.cs hands those locals to BlazonCooking.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "excess",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Over by",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "selected_count minus limit when over it, else 0; the template language cannot subtract",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCooking.cs BlazonBridge cooking emission"
+            }
+          ]
+        }
+      },
+      {
+        "key": "presentation",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Presentation",
+        "provenance": {
+          "author": "cooking-access worker (issue-20260916-aoum)",
+          "basis": "numbers the picker's windows; each window starts from its own settled selection, so a move back to an entry already announced in an earlier window (Cook, after a refused Cook re-presents the picker on the last toggled row) is a new occurrence rather than a repeat",
+          "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonCooking.cs Claim and Poll"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "cooking.focus",
+    "trigger": "automatic",
+    "command": "cooking_focus",
+    "dependencies": [
+      "fields.role.value.integer",
+      "fields.label.value.display",
+      "fields.label.value.text",
+      "fields.quantity.value.display",
+      "fields.index.value.integer",
+      "fields.selected_count.value.display",
+      "fields.limit.value.display",
+      "fields.presentation.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "variants": [
+      {
+        "id": "ingredient",
+        "when": {
+          "path": "fields.role.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.label.value.display}, not selected, {fields.quantity.value.display} available"
+      },
+      {
+        "id": "selected-ingredient",
+        "when": {
+          "path": "fields.role.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.label.value.display}, selected, {fields.quantity.value.display} available"
+      },
+      {
+        "id": "cook",
+        "when": {
+          "path": "fields.role.value.integer",
+          "equals": 2
+        },
+        "render": "Cook with {fields.selected_count.value.display} of {fields.limit.value.display} selected"
+      },
+      {
+        "id": "cook-over-limit",
+        "when": {
+          "path": "fields.role.value.integer",
+          "equals": 3
+        },
+        "render": "Cook, {fields.selected_count.value.display} selected, over the limit of {fields.limit.value.display}"
+      }
+    ],
+    "semantic_key": "{fields.presentation.value.integer}:{fields.index.value.integer}:{fields.role.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt",
+    "category": "popup",
+    "provenance": {
+      "author": "cooking-access worker (issue-20260916-aoum)",
+      "basis": "each move cuts what is speaking, as the popup focus does. The key pairs the window's presentation number with the index, role and label: a move back to a row whose state changed speaks, and so does a move back to Cook after a refused Cook re-presented the picker on another row",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1, campfire ingredient picker",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonCooking.cs Poll"
+        },
+        {
+          "kind": "live-capture",
+          "record": "capture:qud-mod:20260916T132042:pid4124093:random4ca4caaad64c448d:input:7 (2026-09-16T13:37:56Z): the screenshot shows bear jerky x14, beetle jerky x15 and eyeless crab's head x1 checked and 'Cook with the 3 selected ingredients.'; the popup collections said only 'bear jerky x14' and the journal repeated the prompt and the focused row after every toggle"
+        }
+      ]
+    }
+  }
+}

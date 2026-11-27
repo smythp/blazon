@@ -1,0 +1,51 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.party-creation-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.party-creation.focus",
+    "collection_kind": "mm7.party_creation.focus.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "the composer resolves GUIWindow::vButtons under the pointer, supplements the race, portrait, class, slot, and bonus rectangles, and observes pCurrentPosActiveItem for keyboard stat focus",
+      "context": "SCREEN_PARTY_CREATION hover and keyboard movement",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-jgdn hover and focus examples"},
+        {"kind": "source-audit", "record": "GUIWindow_PartyCreation creates buttons for names, arrows, skills, stats, classes, available skills, Clear, OK, minus, and plus"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "focus",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused element",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "one terse label and current value composed from the button identity and game state",
+          "context": "element under the pointer or keyboard stat focus",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_PartyCreation::Update and constructor"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "party-creation.speak-focus",
+    "trigger": "automatic",
+    "command": "party_creation_focus",
+    "dependencies": ["fields.focus.value.display", "fields.focus.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.focus.value.display}",
+    "semantic_key": "{fields.focus.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "hover",
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "moving to an element reads only that element and an unchanged focus is silent",
+      "context": "party creation hover and keyboard focus",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-jgdn"}]
+    }
+  }
+}

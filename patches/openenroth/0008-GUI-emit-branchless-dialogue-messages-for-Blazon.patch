@@ -1,0 +1,135 @@
+From 81a131e0710ac378b36414f1cce28b363d4c0e28 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 18:08:36 -0400
+Subject: [PATCH] GUI: emit branchless dialogue messages for Blazon
+
+The one-line messages actors and scripts show without a portrait or
+options use GUIWindow_BranchlessDialogue. Its instance begins in the
+constructor, the body is emitted once it is composed, and the instance
+ends in the destructor. The subject is the game, no NPC is drawn.
+---
+ src/GUI/UI/UIBlazon.cpp             | 39 +++++++++++++++++++++++++++++
+ src/GUI/UI/UIBlazon.h               |  9 +++++++
+ src/GUI/UI/UIBranchlessDialogue.cpp |  5 ++++
+ 3 files changed, 53 insertions(+)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index ca8d7aa..5bfba62 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -27,6 +27,7 @@ constexpr const char *kBuild = "8673e3e7+blazon-pointer";
+ constexpr const char *kPointerCollectionKind = "mm7.under_pointer.state";
+ constexpr const char *kPopupCollectionKind = "mm7.popup.state";
+ constexpr const char *kEventCollectionKind = "mm7.status_event.state";
++constexpr const char *kMessageCollectionKind = "mm7.message.state";
+ constexpr const char *kDialogueCollectionKind = "mm7.dialogue.state";
+ constexpr const char *kDialogueFocusCollectionKind = "mm7.dialogue_focus.state";
+ constexpr const char *kSubjectId = "mm7/pointer";
+@@ -281,6 +282,44 @@ void BlazonBridge::endEvent() {
+     _eventInstance = 0;
+ }
+ 
++void BlazonBridge::beginMessage() {
++    if (!_enabled)
++        return;
++    if (_messageInstance != 0)
++        endMessage();
++    _messageInstance = ++_instanceSequence;
++    _messageEmitted = false;
++    _messageText.clear();
++}
++
++void BlazonBridge::observeMessage(std::string_view body) {
++    if (!_enabled || _messageInstance == 0)
++        return;
++    std::string plain = stripFontCodes(body);
++    if (plain.empty() || plain == _messageText)
++        return;
++    std::string instance = "mm7/message/" + std::to_string(_messageInstance);
++    std::string collection = instance + "/state";
++    Json fields = Json::array();
++    fields.push_back(makeTextField(instance, collection, "message_instance", kGameSubjectId, "body",
++                                   "branchless_dialogue_str", "GUIWindow_BranchlessDialogue::Update", plain));
++    if (sendTransaction(makeCollection(_sourceRun, instance, collection, "message_instance", kMessageCollectionKind,
++                                       kGameSubjectId, "game", "Engine", "game", "GUIWindow_BranchlessDialogue::Update",
++                                       std::move(fields)))) {
++        _messageEmitted = true;
++        _messageText = plain;
++    }
++}
++
++void BlazonBridge::endMessage() {
++    if (!_enabled || _messageInstance == 0)
++        return;
++    if (_messageEmitted)
++        sendTransaction(makeEnd("message_instance", "mm7/message/" + std::to_string(_messageInstance)));
++    _messageInstance = 0;
++    _messageEmitted = false;
++}
++
+ void BlazonBridge::beginDialogue(int npcId) {
+     if (!_enabled)
+         return;
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 01826b4..d48b808 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -81,6 +81,11 @@ class BlazonBridge {
+      * @param options                   Option labels in screen order, exit button last.
+      * @param highlighted               Index into options of the highlighted one, or -1.
+      */
++    /** Branchless message window: one body, no options, closes on any key. */
++    void beginMessage();
++    void observeMessage(std::string_view body);
++    void endMessage();
++
+     void beginDialogue(int npcId);
+     void observeDialogue(int npcId, std::string_view name, std::string_view body,
+                          const std::vector<std::string> &options, int highlighted);
+@@ -140,6 +145,10 @@ class BlazonBridge {
+     int _eventStamp = 0;
+     uint64_t _eventInstance = 0;
+ 
++    uint64_t _messageInstance = 0;
++    bool _messageEmitted = false;
++    std::string _messageText;
++
+     uint64_t _dialogueInstance = 0;
+     bool _dialogueEmitted = false;
+     std::string _dialogueKey;
+diff --git a/src/GUI/UI/UIBranchlessDialogue.cpp b/src/GUI/UI/UIBranchlessDialogue.cpp
+index c775150..b0bbde9 100644
+--- a/src/GUI/UI/UIBranchlessDialogue.cpp
++++ b/src/GUI/UI/UIBranchlessDialogue.cpp
+@@ -2,6 +2,8 @@
+ 
+ #include "UIBranchlessDialogue.h"
+ 
++#include "GUI/UI/UIBlazon.h"
++
+ #include "Engine/Engine.h"
+ #include "Engine/AssetsManager.h"
+ #include "Engine/Evt/Processor.h"
+@@ -24,9 +26,11 @@ GUIWindow_BranchlessDialogue::GUIWindow_BranchlessDialogue(EvtOpcode event) : GU
+     current_screen_type = SCREEN_BRANCHLESS_NPC_DIALOG;
+ 
+     CreateCharacterButtons();
++    BlazonBridge::instance().beginMessage();
+ }
+ 
+ GUIWindow_BranchlessDialogue::~GUIWindow_BranchlessDialogue() {
++    BlazonBridge::instance().endMessage();
+     current_screen_type = prev_screen_type;
+     keyboardInputHandler->EndTextInput(this);
+ }
+@@ -35,6 +39,7 @@ void GUIWindow_BranchlessDialogue::Update() {
+     if (current_npc_text.length() > 0 && branchless_dialogue_str.empty())
+         branchless_dialogue_str = current_npc_text;
+ 
++    BlazonBridge::instance().observeMessage(branchless_dialogue_str);
+     pGUIWindow_BranchlessDialogue->DrawDialoguePanel(branchless_dialogue_str);
+     render->DrawQuad2D(game_ui_statusbar, {0, 352});
+ 
+-- 
+2.50.1
+

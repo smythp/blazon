@@ -1,0 +1,51 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.character-record-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.character-record.focus",
+    "collection_kind": "mm7.character_record.focus.state",
+    "subject_kind": "screen",
+    "focus_required": false,
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "the composer resolves tab and skill buttons, stat-row rectangles, visible award rows, and equipmentHitMap under the pointer, plus keyboard button focus when the window exposes it",
+      "context": "SCREEN_CHARACTERS hover and keyboard focus",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-p3eh hover and focus examples"},
+        {"kind": "source-audit", "record": "BlazonBridge::characterRecordPointerFocus and characterRecordKeyboardFocus"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "focus",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused element",
+        "provenance": {
+          "author": "marlowe-0828-1",
+          "basis": "one terse identity and current value composed from authoritative game state and tables",
+          "context": "element under the pointer or keyboard focus",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_CharacterRecord::Update"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "character-record.speak-focus",
+    "trigger": "automatic",
+    "command": "character_record_focus",
+    "dependencies": ["fields.focus.value.display", "fields.focus.value.text"],
+    "bounded_iterations": {},
+    "render": "{fields.focus.value.display}",
+    "semantic_key": "{fields.focus.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "hover",
+    "provenance": {
+      "author": "marlowe-0828-1",
+      "basis": "moving to an element reads only that element and an unchanged focus remains silent",
+      "context": "character-record hover and keyboard focus",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-p3eh"}]
+    }
+  }
+}

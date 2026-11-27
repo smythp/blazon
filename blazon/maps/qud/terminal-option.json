@@ -1,0 +1,302 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.terminal-option",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.terminal-option",
+    "collection_kind": "qud.terminal.option.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "one options collection per terminal page, using CyberneticsTerminalScreen.GetMenuItems rows whose OptionID is nonnegative. The visual body row is not in this index space; selected_index is displayScroller selectedPosition minus one",
+      "context": "CyberneticsTerminalScreen options",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/CyberneticsTerminalScreen.cs GetMenuItems and Show; tools/qud/mod/blazon/BlazonTerminals.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Options",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "how many actionable terminal options are present; the options collection is emitted only when this is at least one",
+          "context": "terminal option count",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge.OptionFields emits count first"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected index",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "the selected option's 0-based index, translated from displayScroller selection by subtracting the rendered text row",
+          "context": "terminal selected option index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.Show sets displayScroller.scrollContext.selectedPosition = 1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_position",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Selected position",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "selected_index plus one: the 1-based position spoken by the map",
+          "context": "terminal selected option position",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge.OptionFields emits selected_position = selected_index + 1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "selected_label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Selected option",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "the label of the actually selected terminal option, markup stripped",
+          "context": "terminal selected option label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "BlazonBridge.OptionFields emits selected_label from options[selected_index]"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_0",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 1",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 1, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_1",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 2",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 2, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_2",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 3",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 3, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_3",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 4",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 4, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_4",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 5",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 5, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_5",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 6",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 6, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_6",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 7",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 7, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_7",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 8",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 8, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_8",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 9",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 9, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "option_9",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Option 10",
+        "provenance": {
+          "author": "whisker-0910",
+          "basis": "terminal option 10, from TerminalScreen.Options via GetMenuItems",
+          "context": "terminal option",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "CyberneticsTerminalScreen.GetMenuItems yields option rows in order"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "terminal.option",
+    "trigger": "automatic",
+    "command": "terminal_option",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.count.value.display",
+      "fields.count.value.integer",
+      "fields.selected_index.value.integer",
+      "fields.selected_label.value.display",
+      "fields.selected_label.value.text",
+      "fields.selected_position.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.selected_label.value.display}, {fields.selected_position.value.display} of {fields.count.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.count.value.integer}:{fields.selected_index.value.integer}:{fields.selected_label.value.text}",
+    "variants": [
+      {
+        "id": "singleton",
+        "when": {
+          "path": "fields.count.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.selected_label.value.display}"
+      }
+    ],
+    "delivery": "queue_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "whisker-0910 (brief-20260910-zd73)",
+      "basis": "opening a terminal page announces its actual selected option after the body; the remaining options reach speech through terminal-focus because the template language cannot iterate",
+      "context": "terminal option opening announcement",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "CyberneticsTerminalScreen.Show selects visual row 1, and BlazonTerminals translates that to option index 0"
+        }
+      ]
+    }
+  }
+}

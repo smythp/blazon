@@ -1,0 +1,202 @@
+From e0448f21b17c85af0c83bf3da3a2acffbd74dbb6 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 11:18:51 -0400
+Subject: [PATCH] GUI: complete Blazon recovery state
+
+Cache dialogue focus for resync and clear scope caches when new lifetimes begin. Preserve status event provenance and keep run token creation alive when the random device fails.
+---
+ src/GUI/UI/UIBlazon.cpp    | 40 ++++++++++++++++++++++++++++----------
+ src/GUI/UI/UIBlazon.h      |  6 ++++--
+ src/GUI/UI/UIStatusBar.cpp |  6 +++---
+ 3 files changed, 37 insertions(+), 15 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 0dfc42c..09c55e0 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -6,9 +6,11 @@
+ #include <unistd.h>
+ 
+ #include <cerrno>
++#include <chrono>
+ #include <cstdlib>
+ #include <cstring>
+ #include <ctime>
++#include <exception>
+ #include <random>
+ #include <string>
+ #include <utility>
+@@ -143,6 +145,17 @@ void appendOperations(Json &out, const std::string &operationsJson) {
+         out.push_back(std::move(operation));
+ }
+ 
++uint64_t makeRunToken() {
++    try {
++        std::random_device randomDevice;
++        std::uniform_int_distribution<uint64_t> tokenDistribution;
++        return tokenDistribution(randomDevice);
++    } catch (const std::exception &) {
++        uint64_t clock = static_cast<uint64_t>(std::chrono::high_resolution_clock::now().time_since_epoch().count());
++        return clock ^ (static_cast<uint64_t>(getpid()) << 32);
++    }
++}
++
+ void appendSentence(std::string &out, const std::string &part) {
+     if (part.empty())
+         return;
+@@ -175,9 +188,7 @@ BlazonBridge::BlazonBridge() {
+     gmtime_r(&now, &utc);
+     char stamp[32];
+     std::strftime(stamp, sizeof(stamp), "%Y%m%dT%H%M%S", &utc);
+-    std::random_device randomDevice;
+-    std::uniform_int_distribution<uint64_t> tokenDistribution;
+-    std::string token = fmt::format("{:016x}", tokenDistribution(randomDevice));
++    std::string token = fmt::format("{:016x}", makeRunToken());
+     _sourceRun = std::string("openenroth-mm7:") + stamp + ":pid" + std::to_string(getpid()) + ":random" + token;
+     _startedAt = now;
+     // BLAZON_HEARTBEAT_SECONDS=0 silences the liveness pings once the loop is stable.
+@@ -273,21 +284,21 @@ void BlazonBridge::endPointer() {
+     _currentOperations.clear();
+ }
+ 
+-void BlazonBridge::observeEvent(std::string_view text, int stamp) {
++void BlazonBridge::observeEvent(std::string_view text, int stamp, const char *hook) {
+     if (!_enabled)
+         return;
+     if (_eventInstance != 0)
+         endEvent();
+     if (stamp != 0 && !text.empty())
+-        beginEvent(std::string(text));
++        beginEvent(std::string(text), hook);
+ }
+ 
+-void BlazonBridge::beginEvent(const std::string &text) {
++void BlazonBridge::beginEvent(const std::string &text, const char *hook) {
+     uint64_t number = ++_instanceSequence;
+     std::string instance = "mm7/status-event/" + std::to_string(number);
+     std::string operations = makeTextCollection(_sourceRun, instance, "event_instance", kEventCollectionKind,
+                                                 kGameSubjectId, "game", "Engine",
+-                                                "StatusBar::_eventStatusString", "StatusBar::setEvent", text, "event");
++                                                "StatusBar::_eventStatusString", hook, text, "event");
+     if (sendTransaction(operations)) {
+         _eventInstance = number;
+         _eventOperations = std::move(operations);
+@@ -309,6 +320,7 @@ void BlazonBridge::beginMessage() {
+     _messageInstance = ++_instanceSequence;
+     _messageEmitted = false;
+     _messageText.clear();
++    _messageOperations.clear();
+ }
+ 
+ void BlazonBridge::observeMessage(std::string_view body) {
+@@ -484,6 +496,8 @@ void BlazonBridge::beginDialogue(int npcId) {
+     _dialogueKey.clear();
+     _dialogueFocusSeen = false;
+     _dialogueFocusText.clear();
++    _dialogueOperations.clear();
++    _dialogueFocusOperations.clear();
+ }
+ 
+ void BlazonBridge::observeDialogue(int npcId, std::string_view name, std::string_view body,
+@@ -540,10 +554,13 @@ void BlazonBridge::observeDialogue(int npcId, std::string_view name, std::string
+     Json fields = Json::array();
+     fields.push_back(makeTextField(instance, collection, "dialogue_instance", subjectId, "option",
+                                    "GUIWindow::pCurrentPosActiveItem", "GUIWindow_Dialogue::Update", focus));
+-    if (sendTransaction(makeCollection(_sourceRun, instance, collection, "dialogue_instance", kDialogueFocusCollectionKind,
+-                                       subjectId, "npc", "speakingNpcId", subjectName, "GUIWindow_Dialogue::Update",
+-                                       std::move(fields))))
++    std::string operations = makeCollection(_sourceRun, instance, collection, "dialogue_instance",
++                                            kDialogueFocusCollectionKind, subjectId, "npc", "speakingNpcId",
++                                            subjectName, "GUIWindow_Dialogue::Update", std::move(fields));
++    if (sendTransaction(operations)) {
+         _dialogueFocusText = focus;
++        _dialogueFocusOperations = std::move(operations);
++    }
+ }
+ 
+ void BlazonBridge::endDialogue() {
+@@ -553,6 +570,7 @@ void BlazonBridge::endDialogue() {
+     _dialogueInstance = 0;
+     _dialogueEmitted = false;
+     _dialogueOperations.clear();
++    _dialogueFocusOperations.clear();
+ }
+ 
+ void BlazonBridge::observePopupHold(bool holding) {
+@@ -565,6 +583,7 @@ void BlazonBridge::observePopupHold(bool holding) {
+         _popupInstance = ++_instanceSequence;
+         _popupEmitted = false;
+         _popupText.clear();
++        _popupOperations.clear();
+     } else if (!holding && _popupHolding) {
+         endPopup();
+         _popupHolding = false;
+@@ -714,6 +733,7 @@ bool BlazonBridge::sendResync() {
+     appendOperations(operations, _eventOperations);
+     appendOperations(operations, _messageOperations);
+     appendOperations(operations, _dialogueOperations);
++    appendOperations(operations, _dialogueFocusOperations);
+     appendOperations(operations, _houseOperations);
+     appendOperations(operations, _houseFocusOperations);
+     if (operations.empty())
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index 3197389..4ce8836 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -42,8 +42,9 @@ class BlazonBridge {
+      *
+      * @param text                      Event text, empty when no event is showing.
+      * @param stamp                     The event's expiry tick, zero when none is showing.
++     * @param hook                      Status bar setter that produced the event.
+      */
+-    void observeEvent(std::string_view text, int stamp);
++    void observeEvent(std::string_view text, int stamp, const char *hook);
+ 
+     /**
+      * Per-frame observation of the right-button hold. A rising edge begins a
+@@ -136,7 +137,7 @@ class BlazonBridge {
+     void emitPopup(const std::string &text);
+     void endPopup();
+     void emitRawDraw(std::string_view text, int x, int y, int w, int h);
+-    void beginEvent(const std::string &text);
++    void beginEvent(const std::string &text, const char *hook);
+     void endEvent();
+ 
+     std::string _socketPath;
+@@ -189,6 +190,7 @@ class BlazonBridge {
+     bool _dialogueFocusSeen = false;
+     std::string _dialogueFocusText;
+     std::string _dialogueOperations;
++    std::string _dialogueFocusOperations;
+ 
+     void sendHeartbeat();
+ 
+diff --git a/src/GUI/UI/UIStatusBar.cpp b/src/GUI/UI/UIStatusBar.cpp
+index fea6701..8810266 100644
+--- a/src/GUI/UI/UIStatusBar.cpp
++++ b/src/GUI/UI/UIStatusBar.cpp
+@@ -66,18 +66,18 @@ void StatusBar::clearAll() {
+ void StatusBar::setEvent(std::string_view str) {
+     _eventStatusString = str;
+     _eventStatusExpireTime = platform->tickCount() + EVENT_DURATION;
+-    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime);
++    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime, "StatusBar::setEvent");
+ }
+ 
+ void StatusBar::setEventShort(std::string_view str) {
+     _eventStatusString = str;
+     _eventStatusExpireTime = platform->tickCount() + EVENT_DURATION_SHORT;
+-    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime);
++    BlazonBridge::instance().observeEvent(_eventStatusString, _eventStatusExpireTime, "StatusBar::setEventShort");
+ }
+ 
+ void StatusBar::clearEvent() {
+     _eventStatusExpireTime = 0;
+-    BlazonBridge::instance().observeEvent({}, 0);
++    BlazonBridge::instance().observeEvent({}, 0, "StatusBar::clearEvent");
+ }
+ 
+ void StatusBar::nothingHere() {
+-- 
+2.50.1
+

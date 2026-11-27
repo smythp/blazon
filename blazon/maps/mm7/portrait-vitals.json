@@ -1,0 +1,55 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.portrait-vitals",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.portrait-vitals",
+    "collection_kind": "mm7.portrait_vitals.state",
+    "subject_kind": "character",
+    "focus_required": false,
+    "provenance": {
+      "author": "poirot-0828",
+      "basis": "the HUD observer resolves a portrait button to a Party::pCharacters slot and emits that character's localized vitals once per hover entry",
+      "context": "OpenEnroth blazon-portraits, English Might and Magic VII",
+      "confirmations": [
+        {"kind": "impetus", "record": "brief-20260828-p7ho"},
+        {"kind": "source-audit", "record": "Engine::DrawGUI and GUIWindow::CreateCharacterButtons"}
+      ]
+    },
+    "fields": [
+      {"key": "line_start", "value_type": "text", "source_label": false, "supplied_label": "Line start", "provenance": {"author": "poirot-0828", "basis": "Character::name, preceded by the localized major condition only when asleep, unconscious, dead, or eradicated", "context": "portrait vitals ordering", "confirmations": [{"kind": "impetus", "record": "brief-20260828-p7ho condition priority"}]}},
+      {"key": "health", "value_type": "integer", "source_label": false, "supplied_label": "Current hit points", "provenance": {"author": "poirot-0828", "basis": "Character::GetHealth", "context": "portrait character", "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::emitPortraitVitals"}]}},
+      {"key": "health_max", "value_type": "integer", "source_label": false, "supplied_label": "Maximum hit points", "provenance": {"author": "poirot-0828", "basis": "Character::GetMaxHealth", "context": "portrait character", "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::emitPortraitVitals"}]}},
+      {"key": "mana", "value_type": "integer", "source_label": false, "supplied_label": "Current spell points", "provenance": {"author": "poirot-0828", "basis": "Character::GetMana", "context": "portrait character", "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::emitPortraitVitals"}]}},
+      {"key": "mana_max", "value_type": "integer", "source_label": false, "supplied_label": "Maximum spell points", "provenance": {"author": "poirot-0828", "basis": "Character::GetMaxMana", "context": "portrait character", "confirmations": [{"kind": "source-audit", "record": "BlazonBridge::emitPortraitVitals"}]}},
+      {"key": "condition", "value_type": "enum", "source_label": false, "supplied_label": "Condition", "provenance": {"author": "poirot-0828", "basis": "Character::GetMajorConditionIdx named by Localization::characterConditionName", "context": "portrait character", "confirmations": [{"kind": "source-audit", "record": "the same priority and localization used by the portrait status hint"}]}},
+      {"key": "line_end", "value_type": "text", "source_label": false, "supplied_label": "Line end", "provenance": {"author": "poirot-0828", "basis": "Character::GetMaxMana followed by the localized non-normal major condition unless it belongs first", "context": "portrait vitals ordering", "confirmations": [{"kind": "impetus", "record": "brief-20260828-p7ho condition priority"}]}}
+    ]
+  },
+  "voice": {
+    "id": "portrait-vitals.hover-and-read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.id", "subject.name",
+      "fields.line_start.value.display", "fields.line_start.value.text",
+      "fields.health.value.display", "fields.health.value.integer",
+      "fields.health_max.value.display", "fields.health_max.value.integer",
+      "fields.mana.value.display", "fields.mana.value.integer",
+      "fields.mana_max.value.display", "fields.mana_max.value.integer",
+      "fields.condition.value.display", "fields.condition.value.code",
+      "fields.line_end.value.display", "fields.line_end.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.line_start.value.display} {fields.health.value.display} {fields.health_max.value.display}, {fields.mana.value.display} {fields.line_end.value.display}",
+    "semantic_key": "{subject.id}:{fields.health.value.integer}:{fields.health_max.value.integer}:{fields.mana.value.integer}:{fields.mana_max.value.integer}:{fields.condition.value.code}",
+    "delivery": "interrupt_no_repeat",
+    "category": "character",
+    "provenance": {
+      "author": "poirot-0828",
+      "basis": "hover entry and F4 share the same terse reading, while the lifetime prevents HP changes from retriggering it",
+      "context": "party portrait hover",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-p7ho"}]
+    }
+  }
+}

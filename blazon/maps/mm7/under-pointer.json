@@ -1,0 +1,66 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.under-pointer",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.under-pointer",
+    "collection_kind": "mm7.under_pointer.state",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "lampshade-0827 (smoke 1, iterate-and-smoke)",
+      "basis": "the permanent status-bar text OpenEnroth composes for whatever is under the pointer, observed once per frame in StatusBar::draw; a change of text is a new hover instance",
+      "context": "OpenEnroth 8673e3e7 + blazon-pointer, English Might and Magic VII",
+      "confirmations": [
+        {"kind": "impetus", "record": "notion-20260827-p23d: Patrick, 2026-08-27, MM7 is mouse driven, start with read under pointer and the right-click popups"},
+        {"kind": "source-audit", "record": "GameUI_WritePointedObjectStatusString (src/GUI/UI/UIGame.cpp:829) is the single per-frame hover resolver; every hover string reaches StatusBar::setPermanent (src/GUI/UI/UIStatusBar.cpp:45)"}
+      ]
+    },
+    "fields": [
+      {
+        "key": "text",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Under pointer",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "StatusBar::_statusString, the exact string the game draws in the status bar for the hovered thing",
+          "context": "hover text; bare string at this chokepoint, identity arrives with the resolver-level hooks",
+          "confirmations": [{"kind": "source-audit", "record": "src/GUI/UI/UIStatusBar.cpp StatusBar::draw"}]
+        }
+      },
+      {
+        "key": "kind",
+        "value_type": "enum",
+        "source_label": false,
+        "supplied_label": "Kind",
+        "provenance": {
+          "author": "lampshade-0827",
+          "basis": "what produced the text: status while the only hook is the status bar; sprite, actor, decoration, face, button, inventory, chest, hint once the resolver is instrumented",
+          "context": "reserved so the map survives the identity-bearing hooks without a schema change",
+          "confirmations": [{"kind": "source-audit", "record": "branches of GameUI_WritePointedObjectStatusString"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "under-pointer.hover",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.text.value.display",
+      "fields.text.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.text.value.display}",
+    "semantic_key": "{fields.text.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "hover",
+    "provenance": {
+      "author": "lampshade-0827",
+      "basis": "speak the hovered text as the pointer moves; each new hover interrupts the last, an unchanged hover is silent",
+      "context": "speak on hover, the first MM7 scope",
+      "confirmations": [{"kind": "impetus", "record": "notion-20260827-p23d"}]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the ingredient-picker transpiler against the game itself: the real
+       Campfire.CookFromIngredients from repos/qud/managed/Assembly-CSharp.dll,
+       patched by the game's own Harmony (0Harmony 2.2.2, net48) under mono,
+       then executed. Only the world around the picker is stood in for by
+       test prefixes (the player, the stomach, the ingredient list, display
+       names, PickOption's window); the loop, its locals, the inserted hooks,
+       BlazonCooking and BlazonBridge are production code, and what the
+       bridge sends is read back from a private socket. Needs mono, like the
+       game's own runtime:
+         ( cd tools/qud/test/campfire && dotnet run ) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonCampfireTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <ManagedDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../../repos/qud/managed'))</ManagedDir>
+    <FrameworkPathOverride>$(ManagedDir)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <RunCommand>mono</RunCommand>
+    <RunArguments>"$(MSBuildProjectDirectory)/bin/$(Configuration)/$(TargetFramework)/$(AssemblyName).exe" "$(ManagedDir)"</RunArguments>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CampfireTest.cs" />
+    <Compile Include="../../mod/blazon/BlazonCookingPatches.cs" />
+    <Compile Include="../../mod/blazon/BlazonCooking.cs" />
+    <Compile Include="../../mod/blazon/BlazonBridge.cs" />
+    <Compile Include="../../mod/blazon/Authoring.cs" />
+    <Compile Include="../../mod/blazon/Lifetime.cs" />
+    <Compile Include="../../mod/blazon/SourceSession.cs" />
+    <Compile Include="../../mod/blazon/BlazonDiagnostics.cs" />
+
+    <Compile Include="../../mod/blazon/BlazonSender.cs" />
+    <Compile Include="../../mod/blazon/BlazonJsonCodec.cs" />
+    <Compile Include="../../mod/blazon/CodecException.cs" />
+    <Compile Include="../../mod/blazon/EncodedJson.cs" />
+    <Compile Include="../../mod/blazon/JsonCodec.cs" />
+    <Compile Include="../../mod/blazon/JsonMember.cs" />
+    <Compile Include="../../mod/blazon/JsonValue.cs" />
+    <Compile Include="../../mod/blazon/UnixDatagrams.cs" />
+    <Compile Include="../../mod/blazon/BlazonLookText.cs" />
+    <Compile Include="../../mod/blazon/BlazonSheetText.cs" />
+    <Compile Include="../../mod/blazon/BlazonMarkup.cs" />
+    <Compile Include="../../mod/blazon/BlazonJson.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(ManagedDir)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(ManagedDir)/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(ManagedDir)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(ManagedDir)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(ManagedDir)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(ManagedDir)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

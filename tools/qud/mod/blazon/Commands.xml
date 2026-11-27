@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Blazon key commands. Defaults audited against data/Base/Commands.xml:
+     F1 is Help and target lock, F2 is Store Items, F5 is Save, F9 is Load;
+     F3, F4, F6, F7, F8, F10, F11 and F12 are unbound there (F12 is the
+     Steam overlay's screenshot key only while Steam runs; the launcher
+     starts the game without it). F3 stop, F4 read and F6 mark
+     match the MM7 bridge; capture moves from MM7's F1 to F8 because F1 is
+     taken; F7 is the orientation scan and Shift+F7 steps it inward (the
+     game binds Shift only on arrows and numpad); F10 reads the vitals the top bar
+     shows and F11 the current screen's hint legend, or the ability
+     hotbar on the map; F12 reviews the message log (BlazonLog: Up older,
+     Down newer, Left latest, Right again, Escape or F12 out).
+
+     Layer="UI" because every navigation category enables the UI layer
+     (Adventure, Menu, Popup, Chargen, Looker, Targeting, Conversation,
+     Trade, Keybind - data/Base/Commands.xml navcategory blocks), so the
+     keys work across all Qud UI contexts. No Auto attribute: an
+     Auto="Down" UI command would enter Qud's automatic UI command queue
+     (CommandBindingManager AutoDownUIInputActions) and dispatch twice; the
+     persistent ticker polls ControlManager.isCommandDown once per frame
+     instead. Rebinding through Options still works - these are ordinary
+     command bindings. -->
+<commands>
+  <command ID="Blazon_Stop" DisplayText="Blazon: stop speech" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F3"/>
+  </command>
+  <command ID="Blazon_Read" DisplayText="Blazon: read under pointer" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F4"/>
+  </command>
+  <command ID="Blazon_Mark" DisplayText="Blazon: mark this moment" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F6"/>
+  </command>
+  <command ID="Blazon_Orient" DisplayText="Blazon: orientation scan" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F7"/>
+  </command>
+  <command ID="Blazon_OrientIn" DisplayText="Blazon: orientation scan inward" Category="Blazon" Layer="UI">
+    <keyboardBind Modifier="shift" Key="F7"/>
+  </command>
+  <command ID="Blazon_Capture" DisplayText="Blazon: capture state" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F8"/>
+  </command>
+  <command ID="Blazon_Vitals" DisplayText="Blazon: read vitals" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F10"/>
+  </command>
+  <command ID="Blazon_Hints" DisplayText="Blazon: read hints" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F11"/>
+  </command>
+  <command ID="Blazon_Log" DisplayText="Blazon: review the message log" Category="Blazon" Layer="UI">
+    <keyboardBind Key="F12"/>
+  </command>
+</commands>

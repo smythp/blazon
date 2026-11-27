@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the character sheet's quest composition and point-balance timing
+       through the real bridge over a private Unix socket. BlazonSheetText.cs
+       is the game-free half of the sheet support; the game-typed half
+       (BlazonSheet.cs, BlazonLists.QuestFor) only copies typed values into it
+       and is checked by the net48 build. Only Unity's logging is stubbed.
+         ( cd tools/qud/test/sheet && dotnet run ) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonSheetTest</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="SheetTest.cs" />
+    <Compile Include="../../mod/blazon/BlazonBridge.cs" />
+    <Compile Include="../../mod/blazon/Authoring.cs" />
+    <Compile Include="../../mod/blazon/Lifetime.cs" />
+    <Compile Include="../../mod/blazon/SourceSession.cs" />
+    <Compile Include="../../mod/blazon/BlazonDiagnostics.cs" />
+
+    <Compile Include="../../mod/blazon/BlazonSender.cs" />
+    <Compile Include="../../mod/blazon/BlazonJsonCodec.cs" />
+    <Compile Include="../../mod/blazon/CodecException.cs" />
+    <Compile Include="../../mod/blazon/EncodedJson.cs" />
+    <Compile Include="../../mod/blazon/JsonCodec.cs" />
+    <Compile Include="../../mod/blazon/JsonMember.cs" />
+    <Compile Include="../../mod/blazon/JsonValue.cs" />
+    <Compile Include="../../mod/blazon/UnixDatagrams.cs" />
+    <Compile Include="../../mod/blazon/BlazonLookText.cs" />
+    <Compile Include="../../mod/blazon/BlazonCooking.cs" />
+    <Compile Include="../../mod/blazon/BlazonMarkup.cs" />
+    <Compile Include="../../mod/blazon/BlazonJson.cs" />
+    <Compile Include="../../mod/blazon/BlazonSheetText.cs" />
+  </ItemGroup>
+</Project>

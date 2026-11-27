@@ -1,0 +1,37 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.situation-completion",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.situation.completion",
+    "collection_kind": "cultist.situation.completion",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist source",
+      "basis": "One guarded live situation either committed its final Complete transition or successfully executed the same non-ending recipe while that exact call removed it.",
+      "context": "Cultist 2026.1.g.2; exact actual-assembly hook; native smoke pending.",
+      "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/EventObservation.cs and PatchRegistry.cs"}]
+    },
+    "fields": [
+      {"key": "action_label", "value_type": "text", "source_label": false, "supplied_label": "Action", "provenance": {"author": "Blazon Cultist source", "basis": "Cleaned localized Situation.Verb.Label before the exact final transition or self-removing execution.", "context": "guarded completion", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginCompletion/BeginExecution"}]}},
+      {"key": "result_label", "value_type": "text", "source_label": false, "supplied_label": "Result", "provenance": {"author": "Blazon Cultist source", "basis": "Optional cleaned localized final Recipe.Label; one-space sentinel when absent.", "context": "guarded completion", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginCompletion/BeginExecution"}]}},
+      {"key": "has_result_label", "value_type": "integer", "source_label": false, "supplied_label": "Has result label", "provenance": {"author": "Blazon Cultist source", "basis": "One only for a safe non-dot recipe label distinct from the verb label.", "context": "guarded completion", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}},
+      {"key": "result_ready", "value_type": "integer", "source_label": false, "supplied_label": "Result ready", "provenance": {"author": "Blazon Cultist source", "basis": "One only after the exact final transition or self-removing recipe execution commits with the same recipe.", "context": "guarded completion", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndCompletion/EndExecution"}]}}
+    ]
+  },
+  "voice": {
+    "id": "situation.completion.event",
+    "trigger": "automatic",
+    "command": "situation_completed",
+    "dependencies": ["collection.lifetime", "fields.action_label.value.display", "fields.result_label.value.display", "fields.has_result_label.value.integer", "fields.result_ready.value.integer"],
+    "bounded_iterations": {},
+    "render": "{fields.action_label.value.display} finished.",
+    "semantic_key": "{collection.lifetime}:{fields.result_ready.value.integer}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "variants": [{"id": "with-result", "when": {"path": "fields.has_result_label.value.integer", "equals": 1}, "render": "{fields.action_label.value.display} finished: {fields.result_label.value.display}."}],
+    "provenance": {"author": "Blazon Cultist source", "basis": "Queued independent occurrence; F12 republishes the same typed fact with a new lifetime.", "context": "event production and bounded review history", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

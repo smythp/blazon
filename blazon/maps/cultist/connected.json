@@ -1,0 +1,67 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.connected",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.connected",
+    "collection_kind": "cultist.connected",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist source",
+      "basis": "One connection occurrence after all registered hooks register. Source ends the lifetime immediately, including on refusal, so it never participates in card replay. Transport acceptance alone is not proof of speech.",
+      "context": "Cultist 2026.1.g.2; production source/receiver/map/Speaker offline test; native confirmation pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/CultistPlugin.cs Awake; CultistAdapter.Connected; tools/cultist/tests/integration.py"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "ready",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Connected",
+        "provenance": {
+          "author": "Blazon Cultist source",
+          "basis": "One connection occurrence after all registered hooks register. Source ends the lifetime immediately, including on refusal, so it never participates in card replay. Transport acceptance alone is not proof of speech.",
+          "context": "Cultist 2026.1.g.2; production source/receiver/map/Speaker offline test; native confirmation pending.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/CultistPlugin.cs Awake; CultistAdapter.Connected; tools/cultist/tests/integration.py"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "connected.announce",
+    "trigger": "automatic",
+    "command": "source_connected",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.ready.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "Blazon connected. Point at a card or menu control to hear it. F3 stops; F4 repeats.",
+    "semantic_key": "{collection.lifetime}:{fields.ready.value.integer}",
+    "delivery": "interrupt",
+    "category": "source",
+    "retain_occurrence": true,
+    "provenance": {
+      "author": "Blazon Cultist source",
+      "basis": "One connection occurrence after all registered hooks register. Source ends the lifetime immediately, including on refusal, so it never participates in card replay. Transport acceptance alone is not proof of speech.",
+      "context": "Cultist 2026.1.g.2; production source/receiver/map/Speaker offline test; native confirmation pending.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/CultistPlugin.cs Awake; CultistAdapter.Connected; tools/cultist/tests/integration.py"
+        }
+      ]
+    }
+  }
+}

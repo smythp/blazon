@@ -1,0 +1,75 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.message",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.message",
+    "collection_kind": "qud.message.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp), kind reconciled by speck-0903 (brief-20260903-zclu)",
+      "basis": "swarm synthesis finding-20260903-0ls1: the player's MessageQueue.Add is the one method every delivery path shares in both UI modes. The mod postfixes it and gathers stripped lines across ticker frames until Qud returns control at XRLCore.CallBeginPlayerTurnCallbacks or the guarded Stage Keyboard.IdleWait; BlazonLog.WatchGame completes a pending action once if XRLGame.Running ends first. BlazonMessages then emits one complete instance per player action, the next action replacing the earlier one (implicit end). The kind string is the mod's constant verbatim, .state suffix included, per the decision finding-20260903-yvvk",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs:187 EmitMessage names the collection kind qud.message.state; BlazonPatches.cs:29-47 hands each MessageQueue.Add line to BlazonMessages; BlazonMessages.cs patches the player-action boundaries and BlazonLog.WatchGame supplies the terminal boundary"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-19sf evidence: repos/qud/decomp/XRL.Messages/MessageQueue.cs:106-135, MessageQueue.AddPlayerMessage capitalizes, applies the optional color wrapper, and calls Player.Messages.Add; MessageQueue.Add at 138-149 calls Markup.Transform, appends to Messages, and calls XRLCore.CallNewMessageLogEntryCallbacks"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Message",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the player action's message strings as MessageQueue.Add received them across ticker frames, brace and ampersand color markup stripped by the mod, joined with a space in log order when control returns to the player (BlazonMessages.JoinBatch, mirrored as join_message_batch)",
+          "context": "one player-action log batch",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:183 emits the body text field"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-19sf evidence: MessageQueue.Add at repos/qud/decomp/XRL.Messages/MessageQueue.cs:138-149 calls Markup.Transform, appends to Messages, and calls XRLCore.CallNewMessageLogEntryCallbacks"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "message.stream",
+    "trigger": "automatic",
+    "retain_occurrence": true,
+    "command": "message_stream",
+    "dependencies": [
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display}",
+    "semantic_key": "{fields.body.value.text}",
+    "delivery": "supplant",
+    "category": "log",
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp); delivery supplant by snag-0909, Patrick's call in the fourth smoke (2026-09-09)",
+      "basis": "messages are a stream. The mod emits one instance per player action: every line gathered across ticker frames until the player-turn callback or Stage input wait returns control, joined by BlazonMessages. Thus the player's result, effect ticks and monster replies are one utterance and nothing inside the action is lost; delivery supplant lets the next player action's batch replace the previous one, queued or mid-speech, without touching a coach mark, a popup or a step name (the fourth smoke queued five 'The way is blocked by some rubble' in four seconds; Patrick: 'they stack up too much', the player controls the pace, and the log ring answers what a cut batch said). retain_occurrence is explicit because later log collections displace earlier ones before a burst can evaluate, but each replacement is another stream occurrence that must still speak; delivery alone does not retain popup or talk options after their window closes. The command verb is not read_collection on purpose: the last message never ends, so answering the read key would shadow the popup, conversation, and look maps forever",
+      "context": "game log stream, delivery per brief-20260903-9jnp",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260903-9jnp deliverable: automatic on entry, render the body, semantic key the body text; delivery was queue (messages are a stream; interrupting each with the next would eat combat) until the mod batched a turn into one instance"
+        }
+      ]
+    }
+  }
+}

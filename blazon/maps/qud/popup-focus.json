@@ -1,0 +1,100 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup-focus",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-focus",
+    "collection_kind": "qud.popup.focus.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp), kind reconciled by speck-0903 (brief-20260903-zclu)",
+      "basis": "swarm synthesis finding-20260903-0ls1: focus lives in controller.selectedOption; the mod polls it from its ticker and re-emits this collection when it changes. The kind string is the mod's constant verbatim. Emitted only on change after the popup opens: the first poll records a silent baseline, so the initial highlight never interrupts the body (decision finding-20260903-yvvk item 3)",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs:289 UpdatePopupFocus names the collection kind qud.popup.focus.state; the silent first-poll baseline is BlazonBridge.cs:272-279; the poll is BlazonTicker.cs:69"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-cw3f evidence: repos/qud/decomp/Qud.UI/QudBaseMenuController.cs:50 and 65 define menuData and bottomContextOptions. Lines 81-127 define selectedOption"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Focused option",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the highlighted choice's text, markup stripped by the mod",
+          "context": "popup focus label",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:723 emits the label text field (FocusFields)"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-cw3f evidence: repos/qud/decomp/Qud.UI/QudBaseMenuController.cs lines 81-127 define selectedOption"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Index",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the highlighted choice's position. The Voice depends on it for the semantic key alone: two identically labelled choices at different positions are different moves, so the key pairs index with label, matching the change key the mod itself compares (BlazonBridge.cs UpdatePopupFocus)",
+          "context": "popup focus index",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:725 emits the index integer field; for a plain popup the index continues past the menu items into the bottom buttons, aligned with the options collection's option_N"
+            },
+            {
+              "kind": "source-audit",
+              "record": "brief-20260903-9jnp contract: qud.popup.focus with fields label and index for the highlighted choice, re-upserted on every change of controller.selectedOption"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup.focus",
+    "trigger": "automatic",
+    "command": "popup_focus",
+    "dependencies": [
+      "fields.index.value.integer",
+      "fields.label.value.display",
+      "fields.label.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}",
+    "semantic_key": "{fields.index.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt",
+    "category": "popup",
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp)",
+      "basis": "moving the highlight speaks just the newly focused choice, the way house-ware-focus and shop-option do for MM7, and cuts the body, the queued opening choice and any earlier focus. An unchanged highlight stays silent twice over: the mod emits only a changed index:label, and the semantic key pairs the same index with the label, so the Reader's ledger suppresses a restatement within the popup lifetime. Delivery is therefore plain interrupt: the Speaker's text-only no-repeat rejected a move between two identically labelled choices while the first still spoke",
+      "context": "popup focus changes",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260903-9jnp deliverable: speak the focused option on change, the way house-ware-focus.json and shop-option.json do for MM7"
+        },
+        {
+          "kind": "source-audit",
+          "record": "blazon/reader.py DedupeLedger suppresses an automatic key equal to its scope's last pending or spoken key; blazon/speaker.py DeliveryController.deliver compares *_no_repeat text alone, ahead of the interrupt (finding-20260911-lk83, issue-20260911-1y3o)"
+        }
+      ]
+    }
+  }
+}

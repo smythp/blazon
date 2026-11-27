@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Standalone check of the mod's markup stripper: BlazonMarkup.cs is
+       dependency-free, so the exact file the game compiles also builds here
+       under net8.0 and runs without the game. `dotnet run` prints pass/fail. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BlazonStripperTest</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="StripperTest.cs" />
+    <Compile Include="../mod/blazon/BlazonMarkup.cs" />
+  </ItemGroup>
+</Project>

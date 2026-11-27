@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET 8 differential host, source-inclusion mode: the canonical library
+       sources are linked (not copied) from ../../src; LangVersion is pinned to
+       7.0 so this harness cannot compile what the net48 library cannot. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>7.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Blazon.Source.Codec.Conformance</AssemblyName>
+    <RootNamespace>Blazon.Source.Codec.Conformance</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Conformance.cs" />
+    <Compile Include="../../src/CodecException.cs" Link="src/CodecException.cs" />
+    <Compile Include="../../src/EncodedJson.cs" Link="src/EncodedJson.cs" />
+    <Compile Include="../../src/JsonCodec.cs" Link="src/JsonCodec.cs" />
+    <Compile Include="../../src/JsonMember.cs" Link="src/JsonMember.cs" />
+    <Compile Include="../../src/JsonValue.cs" Link="src/JsonValue.cs" />
+  </ItemGroup>
+</Project>

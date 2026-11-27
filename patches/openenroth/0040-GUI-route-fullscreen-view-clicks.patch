@@ -1,0 +1,32 @@
+From af33ac16ea070a32f566bc7de12094a3761b2df2 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 23:21:58 -0400
+Subject: [PATCH] GUI: route fullscreen view clicks
+
+---
+ src/Io/Mouse.cpp | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/src/Io/Mouse.cpp b/src/Io/Mouse.cpp
+index 8653260..300103f 100644
+--- a/src/Io/Mouse.cpp
++++ b/src/Io/Mouse.cpp
+@@ -228,6 +228,15 @@ void Io::Mouse::UI_OnMouseLeftClick() {
+     int x = mousePos.x;
+     int y = mousePos.y;
+ 
++    if (engine->config->graphics.FullscreenView.value() &&
++        GetCurrentMenuID() == MENU_NONE && current_screen_type == SCREEN_GAME &&
++        !keyboardInputHandler->IsStealingToggled() && !pGUIWindow_CastTargetedSpell &&
++        pViewport.contains(mousePos)) {
++        engine->_messageQueue->clear();
++        engine->_messageQueue->addMessageCurrentFrame(UIMSG_MouseLeftClickInGame, 0, 0);
++        return;
++    }
++
+     if (GetCurrentMenuID() != MENU_NONE || current_screen_type != SCREEN_GAME ||
+         !keyboardInputHandler->IsStealingToggled() || !pViewport.contains(Pointi(x, y))) {
+         std::list<GUIWindow*> targetedSpellUI = {pGUIWindow_CastTargetedSpell.get()};
+-- 
+2.50.1
+

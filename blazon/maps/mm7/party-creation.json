@@ -1,0 +1,215 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "mm7.en.party-creation",
+  "version": "0.1.0",
+  "structure": {
+    "id": "mm7.party-creation.character",
+    "collection_kind": "mm7.party_creation.character.state",
+    "subject_kind": "character",
+    "focus_required": false,
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "GUIWindow_PartyCreation::Update has the active slot, four Character records, remaining bonus points, and the localization table used to draw race, class, skill, and attribute names",
+      "context": "OpenEnroth d614bcd plus the party creation composer, English Might and Magic VII, SCREEN_PARTY_CREATION",
+      "confirmations": [
+        {
+          "kind": "impetus",
+          "record": "Patrick 2026-08-28: he plays the default party and wants to make real characters"
+        },
+        {
+          "kind": "evidence",
+          "record": "manual-20260828-party-creation screenshot shows four slots, seven attributes, four chosen skills, class choices, available skills, and the bonus counter"
+        },
+        {
+          "kind": "source-audit",
+          "record": "src/GUI/UI/UIPartyCreation.cpp draws the active character from Party::pCharacters and Localization after selecting the slot through pCurrentPosActiveItem"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "race",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Race",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetRaceName uses the localized race string selected by the portrait",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "Character::GetRaceName"}]
+        }
+      },
+      {
+        "key": "class",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Class",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Localization::className for Character::classType",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "GUIWindow_PartyCreation::Update class grid"}]
+        }
+      },
+      {
+        "key": "might",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualMight with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Might row"}]
+        }
+      },
+      {
+        "key": "intellect",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualIntelligence with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Intellect row"}]
+        }
+      },
+      {
+        "key": "personality",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualPersonality with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Personality row"}]
+        }
+      },
+      {
+        "key": "endurance",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualEndurance with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Endurance row"}]
+        }
+      },
+      {
+        "key": "accuracy",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualAccuracy with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Accuracy row"}]
+        }
+      },
+      {
+        "key": "speed",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualSpeed with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Speed row"}]
+        }
+      },
+      {
+        "key": "luck",
+        "value_type": "integer",
+        "source_label": true,
+        "supplied_label": null,
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "Character::GetActualLuck with Localization::attributeName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp Luck row"}]
+        }
+      },
+      {
+        "key": "skills",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Skills",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "the four Character::GetSkillIdxByOrder values named by Localization::skillName",
+          "context": "active party creation slot",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp chosen skill block"}]
+        }
+      },
+      {
+        "key": "bonus",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Bonus points",
+        "provenance": {
+          "author": "gremlin-0828",
+          "basis": "CharacterCreation_GetUnspentAttributePointCount",
+          "context": "party creation allocation",
+          "confirmations": [{"kind": "source-audit", "record": "UIPartyCreation.cpp bonus counter"}]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "party-creation.read-character",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "subject.name",
+      "subject.id",
+      "fields.race.value.display",
+      "fields.race.value.text",
+      "fields.class.value.display",
+      "fields.class.value.text",
+      "fields.might.label",
+      "fields.might.value.display",
+      "fields.might.value.integer",
+      "fields.intellect.label",
+      "fields.intellect.value.display",
+      "fields.intellect.value.integer",
+      "fields.personality.label",
+      "fields.personality.value.display",
+      "fields.personality.value.integer",
+      "fields.endurance.label",
+      "fields.endurance.value.display",
+      "fields.endurance.value.integer",
+      "fields.accuracy.label",
+      "fields.accuracy.value.display",
+      "fields.accuracy.value.integer",
+      "fields.speed.label",
+      "fields.speed.value.display",
+      "fields.speed.value.integer",
+      "fields.luck.label",
+      "fields.luck.value.display",
+      "fields.luck.value.integer",
+      "fields.skills.label",
+      "fields.skills.value.display",
+      "fields.skills.value.text",
+      "fields.bonus.label",
+      "fields.bonus.value.display",
+      "fields.bonus.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{subject.name}. {fields.race.value.display} {fields.class.value.display}. {fields.might.label} {fields.might.value.display}, {fields.intellect.label} {fields.intellect.value.display}, {fields.personality.label} {fields.personality.value.display}, {fields.endurance.label} {fields.endurance.value.display}, {fields.accuracy.label} {fields.accuracy.value.display}, {fields.speed.label} {fields.speed.value.display}, {fields.luck.label} {fields.luck.value.display}. {fields.skills.label}: {fields.skills.value.display}. {fields.bonus.label} {fields.bonus.value.display}.",
+    "semantic_key": "{subject.id}:{subject.name}:{fields.race.value.text}:{fields.class.value.text}:{fields.might.value.integer}:{fields.intellect.value.integer}:{fields.personality.value.integer}:{fields.endurance.value.integer}:{fields.accuracy.value.integer}:{fields.speed.value.integer}:{fields.luck.value.integer}:{fields.skills.value.text}:{fields.bonus.value.integer}",
+    "delivery": "interrupt",
+    "category": "character",
+    "provenance": {
+      "author": "gremlin-0828",
+      "basis": "F4 reads the whole active character without making every automatic change narrate the whole screen",
+      "context": "party creation on-demand read",
+      "confirmations": [{"kind": "impetus", "record": "brief-20260828-jgdn: F4 reads name, race, class, seven stats, four skills, and bonus points"}]
+    }
+  }
+}

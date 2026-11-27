@@ -1,0 +1,104 @@
+From 8fe746eb52b4e52173fd0f0ba0264e5d4848d4f8 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Thu, 27 Aug 2026 21:03:03 -0400
+Subject: [PATCH] GUI: take the business heading from the house table, not draw
+ order
+
+The blacksmith draws its building name before the proprietor, so reading
+the first drawn title as the heading would have demoted Tor the
+Blacksmith to an option. The name comes from houseTable now, and the
+remaining titles are matched against it, which also covers a nameless
+house and a map transition that draws neither.
+---
+ src/GUI/UI/UIBlazon.cpp | 25 ++++++++++++++++++++-----
+ src/GUI/UI/UIBlazon.h   |  4 +++-
+ src/GUI/UI/UIHouses.cpp |  2 +-
+ 3 files changed, 24 insertions(+), 7 deletions(-)
+
+diff --git a/src/GUI/UI/UIBlazon.cpp b/src/GUI/UI/UIBlazon.cpp
+index 4a4ffe4..44c78b6 100644
+--- a/src/GUI/UI/UIBlazon.cpp
++++ b/src/GUI/UI/UIBlazon.cpp
+@@ -321,9 +321,10 @@ void BlazonBridge::endMessage() {
+     _messageEmitted = false;
+ }
+ 
+-void BlazonBridge::beginHouseFrame(int houseId) {
++void BlazonBridge::beginHouseFrame(int houseId, std::string_view houseName) {
+     if (!_enabled)
+         return;
++    _houseName = stripFontCodes(houseName);
+     if (_houseInstance == 0 || houseId != _houseId) {
+         if (_houseInstance != 0)
+             endHouse();
+@@ -343,13 +344,27 @@ void BlazonBridge::endHouseFrame() {
+     _inHouseFrame = false;
+     if (_houseTitles.empty())
+         return;
+-    // drawNpcHouseNameAndTitle runs first, so the first title is the heading and the rest are options.
+-    std::string heading = _houseTitles.front();
++    // houseDialogManager draws the building name first when the house table has one, then the
++    // proprietor, then the options. Matching the name rather than the position keeps a nameless
++    // house (and a map transition, which draws neither) from reading its proprietor as an option.
++    std::vector<std::string> titles;
++    for (const std::string &title : _houseTitles) {
++        if (title != _houseName)
++            titles.push_back(title);
++    }
++    std::string heading = _houseName;
++    size_t firstOption = 0;
++    if (!titles.empty()) {
++        appendSentence(heading, titles.front());
++        firstOption = 1;
++    }
++    if (heading.empty())
++        return;
+     std::string options;
+-    for (size_t i = 1; i < _houseTitles.size(); ++i) {
++    for (size_t i = firstOption; i < titles.size(); ++i) {
+         if (!options.empty())
+             options += ", ";
+-        options += _houseTitles[i];
++        options += titles[i];
+     }
+     std::string body;
+     for (const std::string &part : _houseBody)
+diff --git a/src/GUI/UI/UIBlazon.h b/src/GUI/UI/UIBlazon.h
+index f2ec965..6ce128f 100644
+--- a/src/GUI/UI/UIBlazon.h
++++ b/src/GUI/UI/UIBlazon.h
+@@ -92,8 +92,9 @@ class BlazonBridge {
+      * and the option labels in draw order.
+      *
+      * @param houseId                   House identity, the subject.
++     * @param houseName                 Building name from the game's house table, may be empty.
+      */
+-    void beginHouseFrame(int houseId);
++    void beginHouseFrame(int houseId, std::string_view houseName);
+     void endHouseFrame();
+     void endHouse();
+ 
+@@ -158,6 +159,7 @@ class BlazonBridge {
+ 
+     uint64_t _houseInstance = 0;
+     int _houseId = -1;
++    std::string _houseName;
+     bool _inHouseFrame = false;
+     bool _houseEmitted = false;
+     std::string _houseKey;
+diff --git a/src/GUI/UI/UIHouses.cpp b/src/GUI/UI/UIHouses.cpp
+index cf3d008..3000f32 100644
+--- a/src/GUI/UI/UIHouses.cpp
++++ b/src/GUI/UI/UIHouses.cpp
+@@ -1065,7 +1065,7 @@ void GUIWindow_House::Update() {
+     if (!window_SpeakInHouse) {
+         return;
+     }
+-    BlazonBridge::instance().beginHouseFrame(static_cast<int>(houseId()));
++    BlazonBridge::instance().beginHouseFrame(static_cast<int>(houseId()), houseTable[houseId()].name);
+     houseDialogManager();
+     BlazonBridge::instance().endHouseFrame();
+     if (!isShop(houseId())) {
+-- 
+2.50.1
+

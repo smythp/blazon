@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# mm7: launch Might and Magic VII through Blazon.
+#   mm7           start the game (and the speaker and runtime if they are down)
+#   mm7 stop      stop the game only
+#   mm7 stop all  stop the game, the runtime and the speaker
+#   mm7 status    show what is running
+#   mm7 logs      follow the engine log
+# Configure the instrumented binary and MM7 paths in the environment or mm7.env.
+set -euo pipefail
+BLAZON=${BLAZON_REPO:-$(cd "$(dirname "$(realpath -- "${BASH_SOURCE[0]}")")/../.." && pwd)}
+SPEAKER_SOCK=/tmp/blazon-speaker.sock
+RUNTIME_SOCK=/tmp/blazon/mm7.sock
+LOGDIR=${XDG_STATE_HOME:-$HOME/.local/state}/blazon
+mkdir -p "$LOGDIR" /tmp/blazon
+
+listening() { ss -xl 2>/dev/null | grep -q -F " $1 "; }
+pid_of() { ps -eo pid,args | awk -v m="$1" '$3=="-m" && $4==m {print $1}' | head -1; }
+
+status() {
+  local sp rt
+  sp=$(pid_of blazon.speaker || true); rt=$(pid_of blazon.runtime || true)
+  echo "speaker: ${sp:-down}"; echo "runtime: ${rt:-down}"
+  docker ps --format 'game: {{.Names}} {{.Status}}' | grep blazon-mm7 || echo "game: down"
+}
+
+ensure_speaker() {
+  if [ -n "$(pid_of blazon.speaker || true)" ] && listening "$SPEAKER_SOCK"; then return; fi
+  rm -f "$SPEAKER_SOCK"
+  ( cd "$BLAZON" && setsid -f nohup python3 -m blazon.speaker "$SPEAKER_SOCK" --backend espeak > "$LOGDIR/speaker.log" 2>&1 < /dev/null )
+  echo "speaker started"
+}
+
+ensure_runtime() {
+  if [ -n "$(pid_of blazon.runtime || true)" ] && listening "$RUNTIME_SOCK"; then return; fi
+  rm -f "$RUNTIME_SOCK"
+  local sha; sha=$(git -C "$BLAZON" rev-parse --short HEAD)
+  ( cd "$BLAZON" && setsid -f nohup python3 -m blazon.runtime "$RUNTIME_SOCK" "$SPEAKER_SOCK" \
+      --target openenroth-mm7 --game mm7 --build-id "blazon/0.0.1+$sha" > "$LOGDIR/runtime.log" 2>&1 < /dev/null )
+  echo "runtime started on $sha"
+}
+
+case "${1:-start}" in
+  start)
+    settings=$(python3 "$BLAZON/tools/openenroth/mm7_config.py" --instrumented)
+    eval "$settings"
+    ensure_speaker; sleep 1; ensure_runtime; sleep 1
+    echo "binary: $(basename "$OPENENROTH_BIN")"
+    cd "$BLAZON" && tools/openenroth/run.sh --configured ;;
+  stop)
+    cd "$BLAZON" && tools/openenroth/run.sh stop
+    if [ "${2:-}" = all ]; then
+      for m in blazon.runtime blazon.speaker; do p=$(pid_of $m || true); [ -n "$p" ] && kill "$p" && echo "stopped $m ($p)"; done
+      rm -f "$RUNTIME_SOCK" "$SPEAKER_SOCK"
+    fi ;;
+  status) status ;;
+  logs) cd "$BLAZON" && tools/openenroth/run.sh logs ;;
+  *) echo "usage: mm7 [start|stop [all]|status|logs]" >&2; exit 2 ;;
+esac

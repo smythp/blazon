@@ -1,0 +1,94 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.button",
+  "version": "0.2.0",
+  "structure": {
+    "id": "cultist.button",
+    "collection_kind": "cultist.button",
+    "subject_kind": "pointer",
+    "focus_required": false,
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Fresh first uGUI hit; bounded owner and visibility checks; displayed TMP text or the owner\u2019s localized hint.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/ButtonObservation.cs; TextWindowObservation.cs; HintObservation.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "label",
+        "provenance": {
+          "author": "Blazon Cultist interface prototype",
+          "basis": "Fresh first uGUI hit; bounded owner and visibility checks; displayed TMP text or the owner\u2019s localized hint.",
+          "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/ButtonObservation.cs; TextWindowObservation.cs; HintObservation.cs"
+            }
+          ]
+        }
+      },
+      {
+        "key": "available",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "available",
+        "provenance": {
+          "author": "Blazon Cultist interface prototype",
+          "basis": "Fresh first uGUI hit; bounded owner and visibility checks; displayed TMP text or the owner\u2019s localized hint.",
+          "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/cultist/src/ButtonObservation.cs; TextWindowObservation.cs; HintObservation.cs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "button.read",
+    "trigger": "command",
+    "command": "read_collection",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.label.value.display",
+      "fields.available.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}.",
+    "semantic_key": "{collection.lifetime}",
+    "delivery": "supplant",
+    "category": "cultist.interaction",
+    "provenance": {
+      "author": "Blazon Cultist interface prototype",
+      "basis": "Fresh first uGUI hit; bounded owner and visibility checks; displayed TMP text or the owner\u2019s localized hint.",
+      "context": "Cultist 2026.1.g.2. Production observer and native checks recorded in tools/cultist/README.md.",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/cultist/src/ButtonObservation.cs; TextWindowObservation.cs; HintObservation.cs"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "disabled",
+        "when": {
+          "path": "fields.available.value.integer",
+          "equals": 0
+        },
+        "render": "{fields.label.value.display}. Unavailable."
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.log",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.log",
+    "collection_kind": "qud.log.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "snag-0909, Patrick's ask in the fourth smoke (2026-09-09): read back the scroll of messages, latest last, up backward in time, left latest again, right the same thing again",
+      "basis": "one landing of the log review: the mod keeps the last fifty message batches (BlazonLog, recorded as BlazonMessages flushes them); F12 on the Stage enters review and speaks the latest, Up steps older, Down newer, Left returns to the latest, Right repeats, Escape or F12 leaves and ends the instance. While review is active the mod swallows every key event and keyboard-driven command push before the game thread's queue (prefixes on Keyboard.PushKey and both PushMouseEvent overloads: keys, pushed commands and the mouse), so the arrows never move the player; a rest or auto-explore already running keeps going under review. The ring belongs to one game and starts empty on a load or a new game",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonLog.cs; BlazonPatches.cs prefixes on ConsoleLib.Console.Keyboard.PushKey (Keyboard.cs:777-792) and PushMouseEvent (:820 and :825); GameManager.cs:1904 raw events, :2608 the system menu command push"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "position",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Position",
+        "provenance": {
+          "author": "snag-0909",
+          "basis": "1 is the latest batch, larger is older",
+          "context": "log review",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLog.cs Speak"
+            }
+          ]
+        }
+      },
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Count",
+        "provenance": {
+          "author": "snag-0909",
+          "basis": "how many batches the ring holds; 0 with the 'No messages yet.' body",
+          "context": "log review",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonLog.cs Speak"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Turn",
+        "provenance": {
+          "author": "snag-0909",
+          "basis": "the recorded batch, exactly as the message stream spoke it (BlazonMessages.JoinBatch)",
+          "context": "log review",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonMessages.cs Flush records before emitting"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "log.review",
+    "trigger": "automatic",
+    "command": "log",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.body.value.display",
+      "fields.body.value.text",
+      "fields.position.value.integer",
+      "fields.position.value.display",
+      "fields.count.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.body.value.display} {fields.position.value.display} of {fields.count.value.display}.",
+    "variants": [
+      {
+        "id": "latest",
+        "when": {
+          "path": "fields.position.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.body.value.display}"
+      }
+    ],
+    "semantic_key": "{collection.lifetime}:{fields.position.value.integer}:{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "review",
+    "provenance": {
+      "author": "snag-0909, Patrick's call in the fourth smoke (2026-09-09)",
+      "basis": "each landing cuts the previous one (plain interrupt, so Right can repeat the same text); the latest batch speaks bare, an older one carries its position. Its own category, so a turn's log batch never supplants it. The voice's command is not the read key's",
+      "context": "log review",
+      "confirmations": [
+        {
+          "kind": "live-smoke",
+          "record": "2026-09-09 fourth smoke: 'log all messages and hit a button to scroll up, read current, read the latest'"
+        }
+      ]
+    }
+  }
+}

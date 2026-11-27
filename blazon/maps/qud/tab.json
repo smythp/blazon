@@ -1,0 +1,104 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.tab",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.tab",
+    "collection_kind": "qud.tab.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "snag-0909-1 (brief-20260909-3a5b)",
+      "basis": "the active character-sheet tab from StatusScreensScreen.Screens[CurrentScreen], named by its IStatusScreen.GetTabString and positioned among the sheet's non-null tabs. A dedicated collection coexists with the active tab's one live semantic list",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "repos/qud/decomp/Qud.UI/StatusScreensScreen.cs: Screens, CurrentScreen, SetButtons, NextPage and PrevPage; tools/qud/mod/blazon/BlazonTabs.cs"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "label",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Tab",
+        "provenance": {
+          "author": "snag-0909-1",
+          "basis": "the selected tab's typed IStatusScreen.GetTabString value, markup stripped",
+          "context": "character-sheet tab",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "StatusScreensScreen.SetButtons builds every tab from IStatusScreen.GetTabString"
+            }
+          ]
+        }
+      },
+      {
+        "key": "index",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Position",
+        "provenance": {
+          "author": "snag-0909-1",
+          "basis": "the selected tab's 1-based position among non-null Screens; precomputed because the template language cannot add one",
+          "context": "character-sheet tab",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonTabs.cs Sweep"
+            }
+          ]
+        }
+      },
+      {
+        "key": "count",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Tabs",
+        "provenance": {
+          "author": "snag-0909-1",
+          "basis": "the number of non-null Screens, matching the entries StatusScreensScreen.SetButtons creates",
+          "context": "character-sheet tab",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "StatusScreensScreen.SetButtons filters null transforms before constructing its ButtonBar data"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "tab.change",
+    "trigger": "automatic",
+    "command": "tab",
+    "dependencies": [
+      "collection.lifetime",
+      "fields.label.value.display",
+      "fields.label.value.text",
+      "fields.index.value.integer",
+      "fields.index.value.display",
+      "fields.count.value.display"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.label.value.display}, {fields.index.value.display} of {fields.count.value.display}",
+    "semantic_key": "{collection.lifetime}:{fields.index.value.integer}:{fields.label.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "menu",
+    "provenance": {
+      "author": "snag-0909-1 (brief-20260909-3a5b)",
+      "basis": "opening the character sheet and changing CurrentScreen must announce the tab even when the tab has no list; it does not answer the read key, which remains available to the active row detail or semantic list",
+      "context": "character-sheet navigation",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "StatusScreensScreen.NextPage and PrevPage change CurrentScreen and call UpdateActiveScreen; BlazonTabs observes the settled value from the ticker"
+        }
+      ]
+    }
+  }
+}

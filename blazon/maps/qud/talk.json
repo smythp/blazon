@@ -1,0 +1,97 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.talk",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.talk",
+    "collection_kind": "qud.talk.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp), kind reconciled by speck-0903 (brief-20260903-zclu)",
+      "basis": "ConversationUI.Render computes coloured choice strings, lets RenderNodeEvent rewrite the title, renders the node through DisplayTextEvent, and passes those final values to Popup.ShowConversation; the mod reads that overload's Title, Intro, and Options arguments, replacing this instance per rendered conversation page and ending it when the conversation ends. The kind string is the mod's constant verbatim",
+      "context": "Caves of Qud build 24626113 Unity 6000.0.77f1",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "tools/qud/mod/blazon/BlazonBridge.cs BeginTalkPage names the collection kind qud.talk.state; BlazonPatches.cs prefixes the Popup.ShowConversation IRenderable overload"
+        },
+        {
+          "kind": "source-audit",
+          "record": "finding-20260903-pi7o evidence: repos/qud/decomp/XRL.UI/ConversationUI.cs:135-157 — fields Speaker, CurrentNode, LastChoice, CurrentChoices, and SelectedChoice"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "speaker",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Speaker",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "Popup.ShowConversation's Title after ConversationUI.Render has called GetTitle and allowed RenderNodeEvent to rewrite it, markup stripped by the mod. Emitted only when nonempty (an empty text value cannot travel as a field); the Voice depends on it, so a page whose final title strips to nothing goes silent rather than speaking the body unattributed - GetTitle falls back to the speaker's display name, so a live empty title should not occur, and the hazard is recorded in QUD.md",
+          "context": "who is speaking",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs emits the speaker field only when Popup.ShowConversation's final Title strips nonempty"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-pi7o evidence: repos/qud/decomp/XRL.UI/ConversationUI.cs:135-157 — fields Speaker, CurrentNode, LastChoice, CurrentChoices, and SelectedChoice"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Says",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "Popup.ShowConversation's Intro argument after CurrentNode.GetDisplayText(true) has run DisplayTextEvent, markup stripped by the mod; a line made only of dashes is visual separation and is omitted",
+          "context": "conversation page body",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonPatches.cs normalizes Popup.ShowConversation's Intro with BlazonMarkup.NormalizeTalkBody before BeginTalkPage"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-pi7o evidence: repos/qud/decomp/XRL.UI/ConversationUI.cs:514-535 — Render converts CurrentChoices to strings, passes CurrentNode.GetDisplayText to Popup.ShowConversation, and sends the returned index to Select"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "talk.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.speaker.value.display",
+      "fields.speaker.value.text",
+      "fields.body.value.display",
+      "fields.body.value.text"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.speaker.value.display}. {fields.body.value.display}",
+    "semantic_key": "{fields.speaker.value.text}:{fields.body.value.text}",
+    "delivery": "interrupt_no_repeat",
+    "category": "dialogue",
+    "provenance": {
+      "author": "percival-0903 (brief-20260903-9jnp)",
+      "basis": "entering a conversation or advancing to a new node reads who is speaking and what they say; the read key reads it again. The map id sorts after look and popup on purpose: in modern mode a conversation renders through the generic popup, and when both collections are live the read key answers with the popup body, so the two Sources should not both be current for one page",
+      "context": "conversation pages, per brief-20260903-9jnp",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "brief-20260903-9jnp deliverable: talk.json speaker and body automatic on entry"
+        }
+      ]
+    }
+  }
+}

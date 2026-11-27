@@ -1,0 +1,1 @@
+../../../../libraries/source/Authoring.cs

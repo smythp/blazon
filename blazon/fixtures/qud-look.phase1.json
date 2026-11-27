@@ -1,0 +1,876 @@
+[
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 1,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:1",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/pointer",
+      "kind": "pointer",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Look",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "value": {
+       "type": "text",
+       "text": "pointer"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/look/1/state",
+     "kind": "qud.look.state",
+     "complete": true,
+     "subject": "qud/pointer",
+     "lifetime": {
+      "kind": "look_instance",
+      "id": "qud/look/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/look/1/field/name",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.DisplayName",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "name",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "snapjaw scavenger",
+       "display": "snapjaw scavenger"
+      }
+     },
+     {
+      "id": "qud/look/1/field/health",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.WoundLevel",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "health",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Injured",
+       "display": "Injured"
+      }
+     },
+     {
+      "id": "qud/look/1/field/attitude",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.FeelingText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "attitude",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Hostile",
+       "display": "Hostile"
+      }
+     },
+     {
+      "id": "qud/look/1/field/difficulty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "difficulty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Easy",
+       "display": "Easy"
+      }
+     },
+     {
+      "id": "qud/look/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.LongDescription",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Froth clings to the matted fur of a dogged hominid.",
+       "display": "Froth clings to the matted fur of a dogged hominid."
+      }
+     },
+     {
+      "id": "qud/look/1/field/summary_mask",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "nonempty WoundLevel, FeelingText, DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "summary_mask",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 2,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:2",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/pointer",
+      "kind": "pointer",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Look",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "value": {
+       "type": "text",
+       "text": "pointer"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/look/1/state",
+     "kind": "qud.look.state",
+     "complete": true,
+     "subject": "qud/pointer",
+     "lifetime": {
+      "kind": "look_instance",
+      "id": "qud/look/1"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/look/1/field/name",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.DisplayName",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "name",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "snapjaw scavenger",
+       "display": "snapjaw scavenger"
+      }
+     },
+     {
+      "id": "qud/look/1/field/health",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.WoundLevel",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "health",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Injured",
+       "display": "Injured"
+      }
+     },
+     {
+      "id": "qud/look/1/field/attitude",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.FeelingText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "attitude",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Hostile",
+       "display": "Hostile"
+      }
+     },
+     {
+      "id": "qud/look/1/field/difficulty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "difficulty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Easy",
+       "display": "Easy"
+      }
+     },
+     {
+      "id": "qud/look/1/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "Look.TooltipInformation.LongDescription",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "Froth clings to the matted fur of a dogged hominid.",
+       "display": "Froth clings to the matted fur of a dogged hominid."
+      }
+     },
+     {
+      "id": "qud/look/1/field/summary_mask",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/1"
+      },
+      "origin": "nonempty WoundLevel, FeelingText, DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "summary_mask",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/1/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 7,
+       "display": "7"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:1"
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 3,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:3",
+  "operations": [
+   {
+    "op": "end_lifetime",
+    "lifetime": {
+     "kind": "look_instance",
+     "id": "qud/look/1"
+    }
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 4,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:4",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/pointer",
+      "kind": "pointer",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Look",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "value": {
+       "type": "text",
+       "text": "pointer"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/look/2/state",
+     "kind": "qud.look.state",
+     "complete": true,
+     "subject": "qud/pointer",
+     "lifetime": {
+      "kind": "look_instance",
+      "id": "qud/look/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/look/2/field/name",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.DisplayName",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "name",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "bronze door",
+       "display": "bronze door"
+      }
+     },
+     {
+      "id": "qud/look/2/field/health",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.WoundLevel",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "health",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/attitude",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.FeelingText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "attitude",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/difficulty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "difficulty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.LongDescription",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "A door wrought of bronze.",
+       "display": "A door wrought of bronze."
+      }
+     },
+     {
+      "id": "qud/look/2/field/summary_mask",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "nonempty WoundLevel, FeelingText, DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "summary_mask",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "transaction",
+  "schema": "blazon.semantic-pieces/draft-1",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "sequence": 5,
+  "transaction_id": "qud-mod:fixture:pid0:random0000000000000000:transaction:5",
+  "operations": [
+   {
+    "op": "upsert",
+    "pieces": [
+     {
+      "id": "qud/pointer",
+      "kind": "pointer",
+      "lifetime": {
+       "kind": "game_session",
+       "id": "qud-mod:fixture:pid0:random0000000000000000"
+      },
+      "origin": "XRL.UI.Look",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "value": {
+       "type": "text",
+       "text": "pointer"
+      }
+     }
+    ]
+   },
+   {
+    "op": "replace",
+    "collection": {
+     "id": "qud/look/2/state",
+     "kind": "qud.look.state",
+     "complete": true,
+     "subject": "qud/pointer",
+     "lifetime": {
+      "kind": "look_instance",
+      "id": "qud/look/2"
+     }
+    },
+    "pieces": [
+     {
+      "id": "qud/look/2/field/name",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.DisplayName",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "name",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "bronze door",
+       "display": "bronze door"
+      }
+     },
+     {
+      "id": "qud/look/2/field/health",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.WoundLevel",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "health",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/attitude",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.FeelingText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "attitude",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/difficulty",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "difficulty",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": " ",
+       "display": " "
+      }
+     },
+     {
+      "id": "qud/look/2/field/body",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "Look.TooltipInformation.LongDescription",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "body",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "text",
+       "text": "A door wrought of bronze.",
+       "display": "A door wrought of bronze."
+      }
+     },
+     {
+      "id": "qud/look/2/field/summary_mask",
+      "kind": "field",
+      "lifetime": {
+       "kind": "look_instance",
+       "id": "qud/look/2"
+      },
+      "origin": "nonempty WoundLevel, FeelingText, DifficultyText",
+      "authority": "game",
+      "currency": "current",
+      "provenance": {
+       "source": "CavesOfQud",
+       "build": "steam-24626113+blazon",
+       "hook": "XRL.UI.Look.GenerateTooltipInformation(GameObject)"
+      },
+      "key": "summary_mask",
+      "authority_scope": "collection",
+      "relationships": {
+       "collection": "qud/look/2/state",
+       "subject": "qud/pointer"
+      },
+      "value": {
+       "type": "integer",
+       "integer": 0,
+       "display": "0"
+      }
+     }
+    ]
+   }
+  ],
+  "resync": true
+ },
+ {
+  "type": "input",
+  "action": "read_collection",
+  "source_run": "qud-mod:fixture:pid0:random0000000000000000",
+  "input_id": "qud-mod:fixture:pid0:random0000000000000000:input:2"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "cultist.en.resource-recovery",
+  "version": "0.1.0",
+  "structure": {
+    "id": "cultist.resource.recovery",
+    "collection_kind": "cultist.resource.recovery",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {"author": "Blazon Cultist source", "basis": "A visible live exhausted ElementStack changed to its exact admitted usable resource during one positive finite ExecuteHeartbeat call with unchanged quantity.", "context": "Cultist 2026.1.g.2; exact actual-assembly hook; native smoke pending.", "confirmations": [{"kind": "source-audit", "record": "tools/cultist/src/EventObservation.cs"}]},
+    "fields": [
+      {"key": "cause", "value_type": "enum", "source_label": false, "supplied_label": "Cause", "provenance": {"author": "Blazon Cultist source", "basis": "Fixed timer_decay code from the exact heartbeat call.", "context": "natural recovery", "confirmations": [{"kind": "source-audit", "record": "EventObservation.BeginRecovery"}]}},
+      {"key": "resource_id", "value_type": "enum", "source_label": false, "supplied_label": "Resource", "provenance": {"author": "Blazon Cultist source", "basis": "Exact resulting reason, passion, or health Element ID.", "context": "natural recovery", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndRecovery"}]}},
+      {"key": "resource_label", "value_type": "text", "source_label": false, "supplied_label": "Resource label", "provenance": {"author": "Cultist Simulator", "basis": "The field value is cleaned localized resulting Element.Label read only after visibility and identity checks; the structural field label is map metadata.", "context": "natural recovery", "confirmations": [{"kind": "source-audit", "record": "EventObservation.EndRecovery"}]}},
+      {"key": "from_id", "value_type": "enum", "source_label": false, "supplied_label": "Previous state", "provenance": {"author": "Blazon Cultist source", "basis": "Exact admitted exhausted Element ID; multiple only when two Passion source identities aggregate in one Update batch.", "context": "natural recovery", "confirmations": [{"kind": "source-audit", "record": "EventNotice.AddRecovery"}]}},
+      {"key": "count", "value_type": "integer", "source_label": false, "supplied_label": "Count", "provenance": {"author": "Blazon Cultist source", "basis": "Unchanged positive stack quantity, summed for the same usable resource until the next Update.", "context": "natural recovery", "confirmations": [{"kind": "source-audit", "record": "CultistPlugin.QueueRecovery"}]}}
+    ]
+  },
+  "voice": {
+    "id": "resource.recovery.event",
+    "trigger": "automatic",
+    "command": "resource_recovered",
+    "dependencies": ["collection.lifetime", "fields.cause.value.code", "fields.resource_id.value.code", "fields.resource_label.value.display", "fields.from_id.value.code", "fields.count.value.integer"],
+    "bounded_iterations": {},
+    "render": "{fields.count.value.integer} {fields.resource_label.value.display} recovered.",
+    "semantic_key": "{collection.lifetime}:{fields.resource_id.value.code}:{fields.count.value.integer}",
+    "delivery": "queue",
+    "category": "cultist.event",
+    "retain_occurrence": true,
+    "variants": [{"id": "single", "when": {"path": "fields.count.value.integer", "equals": 1}, "render": "{fields.resource_label.value.display} recovered."}],
+    "provenance": {"author": "Blazon Cultist source", "basis": "Queued event occurrence with count grammar in the map; repeated legitimate transitions use fresh lifetimes.", "context": "event production and bounded review history", "confirmations": [{"kind": "source-audit", "record": "CultistAdapter.PublishEventOccurrence"}]}
+  }
+}

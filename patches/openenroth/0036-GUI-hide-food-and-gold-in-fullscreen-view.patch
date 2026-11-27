@@ -1,0 +1,26 @@
+From 69aa4908b7d94c2c78492f5f3d9fbf6ba58b06aa Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Fri, 28 Aug 2026 22:51:48 -0400
+Subject: [PATCH] GUI: hide food and gold in fullscreen view
+
+---
+ src/GUI/UI/UIGame.cpp | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/GUI/UI/UIGame.cpp b/src/GUI/UI/UIGame.cpp
+index 7e1dc6d..0acbe8a 100644
+--- a/src/GUI/UI/UIGame.cpp
++++ b/src/GUI/UI/UIGame.cpp
+@@ -750,6 +750,9 @@ static std::string toCompactString(int value) {
+ 
+ //----- (0041AEBB) --------------------------------------------------------
+ void GameUI_DrawFoodAndGold() {
++    if (engine->config->graphics.FullscreenView.value())
++        return;
++
+     int text_y;  // esi@2
+ 
+     if (uGameState != GAME_STATE_FINAL_WINDOW) {
+-- 
+2.50.1
+

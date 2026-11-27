@@ -1,0 +1,331 @@
+From 39890491b0a3c4a65ea4bb85528605c80f9e23a8 Mon Sep 17 00:00:00 2001
+From: Patrick Smyth <patricksmyth01@gmail.com>
+Date: Sat, 29 Aug 2026 10:29:35 -0400
+Subject: [PATCH] GUI: scope fullscreen view to gameplay
+
+---
+ src/Application/GameWindowHandler.cpp         |  4 +--
+ src/Engine/Engine.cpp                         | 11 +++++++-
+ src/Engine/Engine.h                           |  2 +-
+ src/Engine/Graphics/Renderer/BaseRenderer.cpp |  4 ++-
+ src/Engine/SpellFxRenderer.cpp                |  4 ++-
+ src/GUI/UI/UIBooks.cpp                        |  2 ++
+ src/GUI/UI/UICharacter.cpp                    |  1 +
+ src/GUI/UI/UIGame.cpp                         |  2 +-
+ src/GUI/UI/UISpell.cpp                        | 28 ++++---------------
+ src/GUI/UI/UISpell.h                          | 13 +++------
+ src/GUI/UI/UISpellbook.cpp                    |  1 +
+ src/GUI/UI/UIStatusBar.cpp                    |  3 +-
+ src/Io/Mouse.cpp                              |  4 +++
+ 13 files changed, 39 insertions(+), 40 deletions(-)
+
+diff --git a/src/Application/GameWindowHandler.cpp b/src/Application/GameWindowHandler.cpp
+index 330f796..2bb48f3 100644
+--- a/src/Application/GameWindowHandler.cpp
++++ b/src/Application/GameWindowHandler.cpp
+@@ -299,9 +299,7 @@ void GameWindowHandler::OnKey(PlatformKey key) {
+     } else if (keyboardActionMapping->isBound(INPUT_ACTION_TOGGLE_FULLSCREEN_VIEW, key)) {
+         if (current_screen_type == SCREEN_GAME) {
+             engine->config->graphics.FullscreenView.toggle();
+-            render->updateViewport();
+-            if (pGUIWindow_CastTargetedSpell)
+-                pGUIWindow_CastTargetedSpell->updateViewportButtons();
++            engine->updateViewport();
+             if (mouse->_mouseLook == Io::Mouse::MouseLookState::Enabled)
+                 mouse->setPosition(pViewport.center());
+         }
+diff --git a/src/Engine/Engine.cpp b/src/Engine/Engine.cpp
+index 1aa6792..f66da3d 100644
+--- a/src/Engine/Engine.cpp
++++ b/src/Engine/Engine.cpp
+@@ -76,6 +76,7 @@
+ #include "GUI/UI/UIStatusBar.h"
+ #include "GUI/UI/UIPopup.h"
+ #include "GUI/UI/UIMessageScroll.h"
++#include "GUI/UI/UISpell.h"
+ #include "GUI/GUIMessageQueue.h"
+ #include "GUI/Overlay/OverlaySystem.h"
+ 
+@@ -187,6 +188,7 @@ void Engine::drawHUD() {
+ 
+ //----- (0044103C) --------------------------------------------------------
+ void Engine::Draw() {
++    updateViewport();
+     drawWorld();
+     drawHUD();
+     render->flushAndScale();
+@@ -196,9 +198,10 @@ void Engine::Draw() {
+ 
+ 
+ void Engine::DrawGUI() {
++    updateViewport();
+     render->ResetUIClipRect();
+ 
+-    bool fullscreenView = config->graphics.FullscreenView.value();
++    bool fullscreenView = config->graphics.FullscreenView.value() && current_screen_type == SCREEN_GAME;
+ 
+     if (!fullscreenView)
+         GameUI_DrawRightPanelFrames();
+@@ -307,6 +310,12 @@ void Engine::DrawGUI() {
+     }
+ }
+ 
++void Engine::updateViewport() {
++    render->updateViewport();
++    if (pGUIWindow_CastTargetedSpell)
++        pGUIWindow_CastTargetedSpell->updateViewportButtons();
++}
++
+ //----- (0047A815) --------------------------------------------------------
+ void Engine::DrawParticles() {
+     particle_engine->Draw();
+diff --git a/src/Engine/Engine.h b/src/Engine/Engine.h
+index ebd6926..b1f93e2 100644
+--- a/src/Engine/Engine.h
++++ b/src/Engine/Engine.h
+@@ -97,6 +97,7 @@ class Engine {
+     void drawHUD();
+     void drawOverlay();
+     void DrawGUI();
++    void updateViewport();
+     void ResetCursor_Palettes_LODs_Level_Audio_SFT_Windows();
+     void SecondaryInitialization();
+     void _461103_load_level_sub();
+@@ -218,4 +219,3 @@ bool _44100D_should_alter_right_panel();
+ void startMapTransition(const MapDestination &destination);
+ 
+ void TeleportToNWCDungeon();
+-
+diff --git a/src/Engine/Graphics/Renderer/BaseRenderer.cpp b/src/Engine/Graphics/Renderer/BaseRenderer.cpp
+index a1dc816..a6ade83 100644
+--- a/src/Engine/Graphics/Renderer/BaseRenderer.cpp
++++ b/src/Engine/Graphics/Renderer/BaseRenderer.cpp
+@@ -29,6 +29,8 @@
+ #include "Engine/EngineGlobals.h"
+ #include "Engine/Random/Random.h"
+ 
++#include "GUI/GUIWindow.h"
++
+ #include "Library/Logger/Logger.h"
+ 
+ #include "Utility/Math/TrigLut.h"
+@@ -590,7 +592,7 @@ void BaseRenderer::updateRenderDimensions() {
+ 
+ void BaseRenderer::updateViewport() {
+     // Set viewport from config values (inclusive TL/BR coordinates).
+-    bool fullscreenView = config->graphics.FullscreenView.value();
++    bool fullscreenView = config->graphics.FullscreenView.value() && current_screen_type == SCREEN_GAME;
+     int tlX = fullscreenView ? 0 : config->graphics.ViewPortX1.value();  // 8 in vanilla
+     int tlY = fullscreenView ? 0 : config->graphics.ViewPortY1.value();  // 8 in vanilla
+     int brX = fullscreenView ? outputRender.w - 1 : outputRender.w - config->graphics.ViewPortX2.value();  // 468 in vanilla
+diff --git a/src/Engine/SpellFxRenderer.cpp b/src/Engine/SpellFxRenderer.cpp
+index 022e9a3..87bdb82 100644
+--- a/src/Engine/SpellFxRenderer.cpp
++++ b/src/Engine/SpellFxRenderer.cpp
+@@ -24,6 +24,8 @@
+ 
+ #include "Engine/Tables/IconFrameTable.h"
+ 
++#include "GUI/GUIWindow.h"
++
+ //----- (004A7063) --------------------------------------------------------
+ Color ModulateColor(Color diffuse, float multiplier) {
+     float alpha = multiplier * diffuse.a;
+@@ -1170,7 +1172,7 @@ void SpellFxRenderer::DrawPlayerBuffAnims() {
+             continue;
+         }
+ 
+-        if (!render->config->graphics.FullscreenView.value()) {
++        if (!render->config->graphics.FullscreenView.value() || current_screen_type != SCREEN_GAME) {
+             GraphicsImage *icon = pIconsFrameTable->animationFrame(buff->uSpellIconID, buff->uSpellAnimTimeElapsed);
+             render->DrawQuad2D(icon, {pPlayerPortraitsXCoords_For_PlayerBuffAnimsDrawing[i], 385});
+         }
+diff --git a/src/GUI/UI/UIBooks.cpp b/src/GUI/UI/UIBooks.cpp
+index 1468d57..6d6ab99 100644
+--- a/src/GUI/UI/UIBooks.cpp
++++ b/src/GUI/UI/UIBooks.cpp
+@@ -1,6 +1,7 @@
+ #include <cstdlib>
+ #include <memory>
+ 
++#include "Engine/Engine.h"
+ #include "Engine/Localization.h"
+ #include "Engine/AssetsManager.h"
+ #include "Engine/Graphics/Renderer/Renderer.h"
+@@ -78,6 +79,7 @@ GUIWindow_Book::GUIWindow_Book() : GUIWindow(WINDOW_Book, {0, 0}, render->GetRen
+     initializeFonts();
+     CreateButton({475, 445}, {158, 34}, BUTTON_TYPE_NORMAL, 0, UIMSG_Escape, 0, INPUT_ACTION_INVALID, localization->str(LSTR_EXIT_DIALOGUE));
+     current_screen_type = SCREEN_BOOKS;
++    engine->updateViewport();
+     gameTimer->setPaused(true);
+ }
+ 
+diff --git a/src/GUI/UI/UICharacter.cpp b/src/GUI/UI/UICharacter.cpp
+index 2eb57b3..8604f47 100644
+--- a/src/GUI/UI/UICharacter.cpp
++++ b/src/GUI/UI/UICharacter.cpp
+@@ -556,6 +556,7 @@ GUIWindow_CharacterRecord::GUIWindow_CharacterRecord(int uActiveCharacter, Scree
+     bRingsShownInCharScreen = false;
+     CharacterUI_LoadPaperdollTextures();
+     current_screen_type = screen;
++    engine->updateViewport();
+ 
+     pCharacterScreen_StatsBtn = CreateButton(pViewport.topLeft() + Pointi(12, 308),
+                                              paperdoll_dbrds[9]->size(), BUTTON_TYPE_NORMAL, 0,
+diff --git a/src/GUI/UI/UIGame.cpp b/src/GUI/UI/UIGame.cpp
+index 30513b2..40d6822 100644
+--- a/src/GUI/UI/UIGame.cpp
++++ b/src/GUI/UI/UIGame.cpp
+@@ -753,7 +753,7 @@ void GameUI_DrawFoodAndGold() {
+     int text_y;  // esi@2
+ 
+     if (uGameState != GAME_STATE_FINAL_WINDOW) {
+-        if (!engine->config->graphics.FullscreenView.value()) {
++        if (!engine->config->graphics.FullscreenView.value() || current_screen_type != SCREEN_GAME) {
+             text_y = _44100D_should_alter_right_panel() != 0 ? 381 : 322;
+ 
+             GUIWindow::DrawText(assets->pFontSmallnum.get(), {0, text_y}, uGameUIFontMain, fmt::format("\r087{}", toCompactString(pParty->GetFood())), pPrimaryWindow->frameRect, 0, uGameUIFontShadow);
+diff --git a/src/GUI/UI/UISpell.cpp b/src/GUI/UI/UISpell.cpp
+index ca5ba24..15d7a92 100644
+--- a/src/GUI/UI/UISpell.cpp
++++ b/src/GUI/UI/UISpell.cpp
+@@ -26,10 +26,8 @@ TargetedSpellUI_Hirelings::TargetedSpellUI_Hirelings(Pointi position, Sizei dime
+     : TargetedSpellUI(WINDOW_CastSpell, position, dimensions, spellInfo, hint) {
+     CreateButton({469, 178}, ui_btn_npc_left->size(), BUTTON_TYPE_NORMAL, 0, UIMSG_ScrollNPCPanel, 0, INPUT_ACTION_INVALID, "", {ui_btn_npc_left});
+     CreateButton({626, 178}, ui_btn_npc_right->size(), BUTTON_TYPE_NORMAL, 0, UIMSG_ScrollNPCPanel, 1, INPUT_ACTION_INVALID, "", {ui_btn_npc_right});
+-    addChromeTargetButton(
+-        CreateButton({491, 149}, {64, 74}, BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_Hireling, 0, INPUT_ACTION_SELECT_NPC_1));
+-    addChromeTargetButton(
+-        CreateButton({561, 149}, {64, 74}, BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_Hireling, 1, INPUT_ACTION_SELECT_NPC_2));
++    CreateButton({491, 149}, {64, 74}, BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_Hireling, 0, INPUT_ACTION_SELECT_NPC_1);
++    CreateButton({561, 149}, {64, 74}, BUTTON_TYPE_NORMAL, 0, UIMSG_CastSpell_Hireling, 1, INPUT_ACTION_SELECT_NPC_2);
+ }
+ 
+ TargetedSpellUI_Character::TargetedSpellUI_Character(Pointi position, Sizei dimensions, CastSpellInfo *spellInfo, std::string_view hint)
+@@ -57,29 +55,15 @@ void TargetedSpellUI::createViewportButton(UIMessageType message) {
+     _viewportButton = CreateButton(pViewport.topLeft(), pViewport.size(), BUTTON_TYPE_NORMAL, 0, message, 0);
+ }
+ 
+-void TargetedSpellUI::addChromeTargetButton(GUIButton *button) {
+-    _chromeTargetButtons.push_back({button, button->rect});
+-    if (engine->config->graphics.FullscreenView.value())
+-        button->rect = {};
+-}
+-
+ void TargetedSpellUI::updateViewportButtons() {
+     if (_viewportButton)
+         _viewportButton->rect = Recti(pViewport.x + frameRect.x, pViewport.y + frameRect.y, pViewport.w + 1, pViewport.h + 1);
+-
+-    bool fullscreenView = engine->config->graphics.FullscreenView.value();
+-    for (ChromeTargetButton &target : _chromeTargetButtons)
+-        target.button->rect = fullscreenView ? Recti{} : target.rect;
+ }
+ 
+ void TargetedSpellUI::CreateButtonsTargetCharacters() {
+     // TODO(pskelton): why is position / size different to normal character buttons
+-    addChromeTargetButton(
+-        CreateButton({52, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 0, INPUT_ACTION_SELECT_CHAR_1));
+-    addChromeTargetButton(
+-        CreateButton({165, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 1, INPUT_ACTION_SELECT_CHAR_2));
+-    addChromeTargetButton(
+-        CreateButton({280, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 2, INPUT_ACTION_SELECT_CHAR_3));
+-    addChromeTargetButton(
+-        CreateButton({390, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 3, INPUT_ACTION_SELECT_CHAR_4));
++    CreateButton({52, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 0, INPUT_ACTION_SELECT_CHAR_1);
++    CreateButton({165, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 1, INPUT_ACTION_SELECT_CHAR_2);
++    CreateButton({280, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 2, INPUT_ACTION_SELECT_CHAR_3);
++    CreateButton({390, 422}, {35, 0}, BUTTON_TYPE_CHARACTER, 0, UIMSG_CastSpell_TargetCharacter, 3, INPUT_ACTION_SELECT_CHAR_4);
+ }
+diff --git a/src/GUI/UI/UISpell.h b/src/GUI/UI/UISpell.h
+index 0b9667f..b5ab391 100644
+--- a/src/GUI/UI/UISpell.h
++++ b/src/GUI/UI/UISpell.h
+@@ -1,8 +1,6 @@
+ #pragma once
+ 
+ #include <string>
+-#include <vector>
+-
+ #include "GUI/GUIWindow.h"
+ 
+ struct CastSpellInfo;
+@@ -15,21 +13,18 @@ class TargetedSpellUI : public GUIWindow {
+         return _spellInfo;
+     }
+ 
++    GUIButton *viewportButton() const {
++        return _viewportButton;
++    }
++
+     void updateViewportButtons();
+     void CreateButtonsTargetCharacters();
+ 
+  protected:
+-    void addChromeTargetButton(GUIButton *button);
+     void createViewportButton(UIMessageType message);
+ 
+  private:
+-    struct ChromeTargetButton {
+-        GUIButton *button;
+-        Recti rect;
+-    };
+-
+     CastSpellInfo *_spellInfo = nullptr;
+-    std::vector<ChromeTargetButton> _chromeTargetButtons;
+     GUIButton *_viewportButton = nullptr;
+ };
+ 
+diff --git a/src/GUI/UI/UISpellbook.cpp b/src/GUI/UI/UISpellbook.cpp
+index f90d586..0ab5a38 100644
+--- a/src/GUI/UI/UISpellbook.cpp
++++ b/src/GUI/UI/UISpellbook.cpp
+@@ -85,6 +85,7 @@ SpellId spellbookSelectedSpell;
+ 
+ GUIWindow_Spellbook::GUIWindow_Spellbook() : GUIWindow(WINDOW_SpellBook, {0, 0}, render->GetRenderDimensions()) {
+     current_screen_type = SCREEN_SPELL_BOOK;
++    engine->updateViewport();
+     gameTimer->setPaused(true);
+ 
+     initializeTextures();
+diff --git a/src/GUI/UI/UIStatusBar.cpp b/src/GUI/UI/UIStatusBar.cpp
+index 8992081..6d7ed59 100644
+--- a/src/GUI/UI/UIStatusBar.cpp
++++ b/src/GUI/UI/UIStatusBar.cpp
+@@ -12,6 +12,7 @@
+ #include "Engine/Graphics/Renderer/Renderer.h"
+ 
+ #include "GUI/GUIFont.h"
++#include "GUI/GUIWindow.h"
+ 
+ #include "GUI/UI/UIGame.h"
+ 
+@@ -24,7 +25,7 @@ const std::string &StatusBar::get() {
+ }
+ 
+ void StatusBar::draw() {
+-    if (render->config->graphics.FullscreenView.value())
++    if (render->config->graphics.FullscreenView.value() && current_screen_type == SCREEN_GAME)
+         return;
+ 
+     render->DrawQuad2D(game_ui_statusbar, {0, 352});
+diff --git a/src/Io/Mouse.cpp b/src/Io/Mouse.cpp
+index 300103f..8bb906c 100644
+--- a/src/Io/Mouse.cpp
++++ b/src/Io/Mouse.cpp
+@@ -245,9 +245,13 @@ void Io::Mouse::UI_OnMouseLeftClick() {
+             // Block regular UI if targeted spell casting is active
+             checkWindowList = &targetedSpellUI;
+         }
++        bool fullscreenTargeting = engine->config->graphics.FullscreenView.value() &&
++                                   current_screen_type == SCREEN_GAME && pGUIWindow_CastTargetedSpell;
+         for (GUIWindow *win : *checkWindowList) {
+             if (win->Contains(x, y)) {
+                 for (GUIButton *control : win->vButtons) {
++                    if (fullscreenTargeting && control != pGUIWindow_CastTargetedSpell->viewportButton())
++                        continue;
+                     if (control->uButtonType == BUTTON_TYPE_NORMAL) {
+                         if (control->Contains(x, y)) {
+                             control->field_2C_is_pushed = true;
+-- 
+2.50.1
+

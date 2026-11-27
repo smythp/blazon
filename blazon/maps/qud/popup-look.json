@@ -1,0 +1,226 @@
+{
+  "schema": "blazon.phase1-map/draft-1",
+  "id": "qud.en.popup-look",
+  "version": "0.1.0",
+  "structure": {
+    "id": "qud.popup-look",
+    "collection_kind": "qud.popup.look.state",
+    "subject_kind": "game",
+    "focus_required": false,
+    "provenance": {
+      "author": "corkboard-0916",
+      "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+      "context": "issue-20260919-9osf",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "key": "name",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Name",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the finalized display name with knowledge, confusion, and article applied, markup stripped by the mod",
+          "context": "looked-at object name",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:353-354 emits the name text field from TooltipInformation.DisplayName"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-hczq evidence: repos/qud/decomp/XRL.World/GameObject.cs:6908-6998 GameObject.GetDisplayName constructs the name through GetDisplayNameEvent, modifiers, adjunct nouns, articles, and capitalization"
+            }
+          ]
+        }
+      },
+      {
+        "key": "body",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Description",
+        "provenance": {
+          "author": "percival-0903 (brief-20260903-9jnp)",
+          "basis": "the composed long description, markup stripped by the mod",
+          "context": "looked-at object description",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "tools/qud/mod/blazon/BlazonBridge.cs:355-356 emits the body text field from TooltipInformation.LongDescription"
+            },
+            {
+              "kind": "source-audit",
+              "record": "finding-20260903-hczq evidence: repos/qud/decomp/XRL.World.Parts/Description.cs:161-263 Description.GetLongDescription and GetLongDescription(StringBuilder) append Short, physical features, equipment, gender, and effects"
+            }
+          ]
+        }
+      },
+      {
+        "key": "health",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Health",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+          "context": "issue-20260919-9osf",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+            }
+          ]
+        }
+      },
+      {
+        "key": "attitude",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Attitude",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+          "context": "issue-20260919-9osf",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+            }
+          ]
+        }
+      },
+      {
+        "key": "difficulty",
+        "value_type": "text",
+        "source_label": false,
+        "supplied_label": "Difficulty",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+          "context": "issue-20260919-9osf",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+            }
+          ]
+        }
+      },
+      {
+        "key": "summary_mask",
+        "value_type": "integer",
+        "source_label": false,
+        "supplied_label": "Available summary fields",
+        "provenance": {
+          "author": "corkboard-0916",
+          "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+          "context": "issue-20260919-9osf",
+          "confirmations": [
+            {
+              "kind": "source-audit",
+              "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "voice": {
+    "id": "popup-look.read",
+    "trigger": "automatic",
+    "command": "read_collection",
+    "dependencies": [
+      "fields.name.value.display",
+      "fields.name.value.text",
+      "fields.health.value.display",
+      "fields.health.value.text",
+      "fields.attitude.value.display",
+      "fields.attitude.value.text",
+      "fields.difficulty.value.display",
+      "fields.difficulty.value.text",
+      "fields.body.value.display",
+      "fields.body.value.text",
+      "fields.summary_mask.value.integer"
+    ],
+    "bounded_iterations": {},
+    "render": "{fields.name.value.display}. {fields.body.value.display}",
+    "semantic_key": "{fields.name.value.text}:{fields.health.value.text}:{fields.attitude.value.text}:{fields.difficulty.value.text}:{fields.body.value.text}",
+    "delivery": "interrupt",
+    "category": "popup",
+    "provenance": {
+      "author": "corkboard-0916",
+      "basis": "Native TooltipInformation fields; user requested name, health, other summary, description last. No inferred stats.",
+      "context": "issue-20260919-9osf",
+      "confirmations": [
+        {
+          "kind": "source-audit",
+          "record": "Look.cs:256-268; BlazonPatchLook and BlazonBridge.LookFields"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": "summary-1",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 1
+        },
+        "render": "{fields.name.value.display}. {fields.health.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-2",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 2
+        },
+        "render": "{fields.name.value.display}. {fields.attitude.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-3",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 3
+        },
+        "render": "{fields.name.value.display}. {fields.health.value.display}. {fields.attitude.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-4",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 4
+        },
+        "render": "{fields.name.value.display}. {fields.difficulty.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-5",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 5
+        },
+        "render": "{fields.name.value.display}. {fields.health.value.display}. {fields.difficulty.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-6",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 6
+        },
+        "render": "{fields.name.value.display}. {fields.attitude.value.display}. {fields.difficulty.value.display}. {fields.body.value.display}"
+      },
+      {
+        "id": "summary-7",
+        "when": {
+          "path": "fields.summary_mask.value.integer",
+          "equals": 7
+        },
+        "render": "{fields.name.value.display}. {fields.health.value.display}. {fields.attitude.value.display}. {fields.difficulty.value.display}. {fields.body.value.display}"
+      }
+    ]
+  }
+}
