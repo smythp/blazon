@@ -109,7 +109,34 @@ kill_all() {
   while IFS= read -r pid; do
     [ -n "$pid" ] && pids+=("$pid")
   done <<< "$lines"
-  [ "${#pids[@]}" -eq 0 ] || kill "${pids[@]}"
+  [ "${#pids[@]}" -eq 0 ] || kill -s "$2" "${pids[@]}"
+}
+
+# Pids from the list $1 that the lister command "${@:2}" still reports. Only
+# these are signalled again, so a pid reused by another program is left alone.
+survivors() {
+  local before="$1"; shift
+  "$@" | grep -Fx -f <(echo "$before") || true
+}
+
+# Delivering SIGTERM is not exit: a hung game stayed up while stop reported
+# it stopped. Wait up to 5 s for the pids $2 to leave the listing "${@:3}",
+# SIGKILL any still listed, wait 2 s more, and report stopped only once none
+# remain. Otherwise name the survivors and fail.
+stop_procs() {
+  local label="$1" first="$2" left="$2" phase tries forced=""
+  shift 2
+  for phase in TERM:50 KILL:20; do
+    tries=${phase#*:}
+    kill_all "$left" "${phase%:*}" || true
+    while left=$(survivors "$first" "$@"); [ -n "$left" ] && [ "$tries" -gt 0 ]; do
+      tries=$((tries - 1)); sleep 0.1
+    done
+    [ -n "$left" ] || { echo "stopped $label ($(join_pids "$first"))$forced"; return 0; }
+    forced=" with SIGKILL after 5 s"
+  done
+  echo "$label still running after SIGKILL ($(join_pids "$left"))" >&2
+  return 1
 }
 
 describe_pids() {
@@ -184,16 +211,17 @@ case "${1:-start}" in
     status ;;
   stop)
     lock_mutation
+    failed=0
     gp=$(game_pids)
     if [ -n "$gp" ]; then
-      kill_all "$gp" && echo "stopped game ($(join_pids "$gp"))"
+      stop_procs game "$gp" game_pids || failed=1
     else
       echo "game not running"
     fi
     if [ "${2:-}" = all ]; then
       rt=$(pids_of blazon.runtime "$RUNTIME_SOCK" || true)
       if [ -n "$rt" ]; then
-        kill_all "$rt" && echo "stopped blazon.runtime ($(join_pids "$rt"))"
+        stop_procs blazon.runtime "$rt" pids_of blazon.runtime "$RUNTIME_SOCK" || failed=1
       fi
       rm -f "$RUNTIME_SOCK"
       others=$(ps -eo pid,args | match_procs_without_socket blazon.runtime "$RUNTIME_SOCK" || true)
@@ -202,11 +230,12 @@ case "${1:-start}" in
       else
         sp=$(pids_of blazon.speaker "$SPEAKER_SOCK" || true)
         if [ -n "$sp" ]; then
-          kill_all "$sp" && echo "stopped blazon.speaker ($(join_pids "$sp"))"
+          stop_procs blazon.speaker "$sp" pids_of blazon.speaker "$SPEAKER_SOCK" || failed=1
         fi
         rm -f "$SPEAKER_SOCK"
       fi
-    fi ;;
+    fi
+    exit "$failed" ;;
   status) status ;;
   logs) exec tail -f "$PLAYER_LOG" ;;
   match)

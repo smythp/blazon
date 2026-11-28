@@ -10,8 +10,10 @@ driven here with fabricated `ps -eo pid,args` tables - no live processes.
 from __future__ import annotations
 
 import os
+import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -124,7 +126,7 @@ def run_sh(*args: str, env: dict[str, str] | None = None) -> subprocess.Complete
         capture_output=True,
         text=True,
         env=env,
-        timeout=5,
+        timeout=15,
     )
 
 
@@ -160,6 +162,37 @@ class RunnerLivenessTests(unittest.TestCase):
         environment["BLAZON_REPO"] = "/elsewhere/blazon"
         completed = run_sh("repo", env=environment)
         self.assertEqual(completed.stdout.strip(), "/elsewhere/blazon")
+
+
+class RunnerStopTests(unittest.TestCase):
+    # A hung CoQ.x86_64 stayed up after stop sent SIGTERM and printed
+    # "stopped game". The stand-in game is this test's own unreaped child, so
+    # its pid cannot be reused, and the fake pgrep first on PATH lists only it.
+    def stop_stand_in(self, ignore_term: bool, list_zombie: bool = False):
+        directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        code = "import signal,time\n" + ("signal.signal(signal.SIGTERM, signal.SIG_IGN)\n" * ignore_term)
+        game = subprocess.Popen([sys.executable, "-c", code + "print(flush=True)\ntime.sleep(60)"],
+                                stdout=subprocess.PIPE)
+        self.addCleanup(lambda: (game.stdout.close(), game.poll() is None and (game.kill(), game.wait())))
+        game.stdout.readline()
+        (directory / "pgrep").write_text(
+            '#!/bin/sh\n[ "$*" = "-x CoQ.x86_64" ] || exit 2\ncase $(ps -o stat= -p %d) in %s) echo %d ;; esac\n'
+            % (game.pid, "*" if list_zombie else "''|Z*) ;; *", game.pid))
+        (directory / "pgrep").chmod(0o755)
+        environment = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}",
+                       "QUD_RUN_LOCKFILE": str(directory / "lock"), "XDG_STATE_HOME": str(directory)}
+        completed = run_sh("stop", env=environment)
+        return completed.returncode, game.wait(timeout=1), completed.stdout + completed.stderr, game.pid
+
+    def test_stop_waits_for_exit_and_kills_a_game_that_ignores_sigterm(self) -> None:
+        status, code, output, pid = self.stop_stand_in(ignore_term=False)
+        self.assertEqual((status, code, output), (0, -signal.SIGTERM, f"stopped game ({pid})\n"))
+        status, code, output, pid = self.stop_stand_in(ignore_term=True)
+        self.assertEqual((status, code, output), (0, -signal.SIGKILL, f"stopped game ({pid}) with SIGKILL after 5 s\n"))
+
+    def test_stop_fails_while_the_game_is_still_listed(self) -> None:
+        status, code, output, pid = self.stop_stand_in(ignore_term=True, list_zombie=True)
+        self.assertEqual((status, code, output), (1, -signal.SIGKILL, f"game still running after SIGKILL ({pid})\n"))
 
 
 if __name__ == "__main__":
